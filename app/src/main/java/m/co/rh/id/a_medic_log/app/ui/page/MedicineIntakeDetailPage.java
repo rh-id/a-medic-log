@@ -121,9 +121,9 @@ public class MedicineIntakeDetailPage extends BaseDetailPage implements Toolbar.
                         .observeOn(AndroidSchedulers.mainThread())
                         .subscribe(s -> {
                             if (s != null && !s.isEmpty()) {
-                                inputDescription.setError(s);
+                                inputTakenDateTime.setError(s);
                             } else {
-                                inputDescription.setError(null);
+                                inputTakenDateTime.setError(null);
                             }
                         }));
         mRxDisposer.add("MedicineIntakeDetailPage.createView_onInputDescriptionValidated",

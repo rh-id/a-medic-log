@@ -242,8 +242,14 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
             return;
         }
         Context context = mSvProvider.getContext();
-        mTextAdherencePercent.setText(context.getString(R.string.adherence_percent,
-                adherenceReport.adherencePercent));
+        // taken+missed == 0 means no scheduled doses in range (a PRN-only
+        // profile has no adherence to express), "0%" would be misleading
+        if (adherenceReport.totalTaken + adherenceReport.totalMissed == 0) {
+            mTextAdherencePercent.setText("—");
+        } else {
+            mTextAdherencePercent.setText(context.getString(R.string.adherence_percent,
+                    adherenceReport.adherencePercent));
+        }
         if (adherenceReport.totalExtra > 0) {
             mTextAdherenceTakenMissed.setText(context.getString(R.string.adherence_taken_missed_extra_format,
                     context.getString(R.string.adherence_taken), adherenceReport.totalTaken,
