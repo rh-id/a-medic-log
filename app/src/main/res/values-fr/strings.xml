@@ -232,6 +232,8 @@
     <string name="pdf_report_adherence_overall">Global : %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d pris · %2$d manqués · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d pris · %2$d manqués · %3$d supplémentaires · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d pris · %2$d manqués</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d pris · %2$d manqués · %3$d supplémentaires</string>
     <string name="pdf_report_adherence_empty">Aucune dose prévue sur cette période</string>
     <string name="pdf_report_adherence_window_note">Pris = une prise enregistrée à ±3 heures de l\'heure de dose prévue. Données saisies par le patient.</string>
     <string name="pdf_report_section_intakes">Historique des prises</string>

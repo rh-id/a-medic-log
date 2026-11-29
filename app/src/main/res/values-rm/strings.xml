@@ -232,6 +232,8 @@
     <string name="pdf_report_adherence_overall">Total: %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d prendì · %2$d manchà · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d prendì · %2$d manchà · %3$d extra · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d prendì · %2$d manchà</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d prendì · %2$d manchà · %3$d extra</string>
     <string name="pdf_report_adherence_empty">Naginas dosas planisadas en quest interval</string>
     <string name="pdf_report_adherence_window_note">Prendì = ina prenda registrada entaifer ±3 uras dal temp da la dosa planisada. Datas generadas dal pazient.</string>
     <string name="pdf_report_section_intakes">Cronologia da prenda</string>

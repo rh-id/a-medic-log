@@ -232,6 +232,8 @@
     <string name="pdf_report_adherence_overall">Samtals: %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d tekið · %2$d ekki tekið · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d tekið · %2$d ekki tekið · %3$d auka · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d tekið · %2$d ekki tekið</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d tekið · %2$d ekki tekið · %3$d auka</string>
     <string name="pdf_report_adherence_empty">Engar áætlaðar skammtar á þessu tímabili</string>
     <string name="pdf_report_adherence_window_note">Tekið = inntak skráð innan ±3 klukkustunda frá áætluðum skammtatíma. Gögn skráð af sjúklingi.</string>
     <string name="pdf_report_section_intakes">Saga lyfjatöku</string>

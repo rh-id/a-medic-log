@@ -232,6 +232,8 @@
     <string name="pdf_report_adherence_overall">Gesamt: %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d genommen · %2$d verpasst · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d genommen · %2$d verpasst · %3$d zusätzlich · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d genommen · %2$d verpasst</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d genommen · %2$d verpasst · %3$d zusätzlich</string>
     <string name="pdf_report_adherence_empty">Keine geplanten Dosen in diesem Zeitraum</string>
     <string name="pdf_report_adherence_window_note">Genommen = eine Einnahme, die innerhalb von ±3 Stunden um die geplante Dosiszeit protokolliert wurde. Vom Patienten erfasste Daten.</string>
     <string name="pdf_report_section_intakes">Einnahmenverlauf</string>

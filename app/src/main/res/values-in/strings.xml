@@ -227,6 +227,8 @@
     <string name="pdf_report_adherence_overall">Keseluruhan: %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d dikonsumsi · %2$d terlewat · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d dikonsumsi · %2$d terlewat · %3$d tambahan · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d dikonsumsi · %2$d terlewat</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d dikonsumsi · %2$d terlewat · %3$d tambahan</string>
     <string name="pdf_report_adherence_empty">Tidak ada dosis terjadwal pada periode ini</string>
     <string name="pdf_report_adherence_window_note">Dikonsumsi = pemasukan obat yang dicatat dalam ±3 jam dari waktu dosis terjadwal. Data yang diinput pasien.</string>
     <string name="pdf_report_section_intakes">Riwayat pemasukan obat</string>

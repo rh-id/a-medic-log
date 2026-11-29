@@ -233,6 +233,8 @@
     <string name="pdf_report_adherence_overall">Overall: %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d taken · %2$d missed · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d taken · %2$d missed · %3$d extra · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d taken · %2$d missed</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d taken · %2$d missed · %3$d extra</string>
     <string name="pdf_report_adherence_empty">No scheduled doses in this period</string>
     <string name="pdf_report_adherence_window_note">Taken = an intake logged within ±3 hours of the scheduled dose time. Patient-generated data.</string>
     <string name="pdf_report_section_intakes">Intake history</string>

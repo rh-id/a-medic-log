@@ -232,6 +232,8 @@
     <string name="pdf_report_adherence_overall">Totalt: %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d tatt · %2$d savnet · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d tatt · %2$d savnet · %3$d ekstra · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d tatt · %2$d savnet</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d tatt · %2$d savnet · %3$d ekstra</string>
     <string name="pdf_report_adherence_empty">Ingen planlagte doser i denne perioden</string>
     <string name="pdf_report_adherence_window_note">Tatt = et inntak loggført innen ±3 timer fra planlagt dosetidspunkt. Pasientgenererte data.</string>
     <string name="pdf_report_section_intakes">Inntakshistorikk</string>

@@ -232,6 +232,8 @@
     <string name="pdf_report_adherence_overall">Totalt: %s</string>
     <string name="pdf_report_adherence_counts_format">%1$d teke · %2$d savnad · %3$d%%</string>
     <string name="pdf_report_adherence_counts_extra_format">%1$d teke · %2$d savnad · %3$d ekstra · %4$d%%</string>
+    <string name="pdf_report_adherence_counts_no_percent_format">%1$d teke · %2$d savnad</string>
+    <string name="pdf_report_adherence_counts_extra_no_percent_format">%1$d teke · %2$d savnad · %3$d ekstra</string>
     <string name="pdf_report_adherence_empty">Ingen planlagte dosar i denne perioda</string>
     <string name="pdf_report_adherence_window_note">Teke = eit inntak loggført innan ±3 timar frå planlagt dosetidspunkt. Pasientgenererte data.</string>
     <string name="pdf_report_section_intakes">Inntakshistorikk</string>

@@ -398,6 +398,18 @@ public class PdfReportExporter {
     }
 
     private String formatAdherenceCounts(int taken, int missed, int extra, int adherencePercent) {
+        if (taken + missed == 0) {
+            // no scheduled doses in range (PRN medicines), a percent would
+            // misleadingly read 0%: omit the percent segment entirely
+            if (extra > 0) {
+                return mAppContext.getString(
+                        R.string.pdf_report_adherence_counts_extra_no_percent_format,
+                        taken, missed, extra);
+            }
+            return mAppContext.getString(
+                    R.string.pdf_report_adherence_counts_no_percent_format,
+                    taken, missed);
+        }
         if (extra > 0) {
             return mAppContext.getString(
                     R.string.pdf_report_adherence_counts_extra_format,
