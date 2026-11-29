@@ -184,6 +184,15 @@
     <string name="today_all_done">Semua selesai</string>
     <string name="today_more_profiles">%1$d profil lainnya</string>
     <string name="today_show_less">Tampilkan lebih sedikit</string>
+    <string name="home_prn_section_title">Catat cepat</string>
+    <string name="home_prn_section_subtitle">Obat tanpa pengingat</string>
+    <string name="home_prn_confirm_title">Catat %s sekarang?</string>
+    <string name="home_prn_confirm_profile_format">Untuk %s</string>
+    <string name="home_prn_confirm_description_hint">Deskripsi</string>
+    <string name="home_prn_log_other">Catat obat lain…</string>
+    <string name="home_prn_picker_title">Catat obat lain</string>
+    <string name="home_prn_log">Catat</string>
+    <string name="home_prn_more_medicines">%1$d obat lainnya</string>
     <string name="settings_app_lock">Kunci aplikasi</string>
     <string name="settings_app_lock_summary_available">Wajibkan sidik jari, wajah, atau kunci layar untuk membuka aplikasi</string>
     <string name="settings_app_lock_summary_no_authentication">Perlu kunci layar (PIN, pola, atau kata sandi) atau biometrik yang disiapkan di perangkat ini</string>

@@ -189,6 +189,15 @@
     <string name="today_all_done">Alles erledigt</string>
     <string name="today_more_profiles">%1$d weitere Profile</string>
     <string name="today_show_less">Weniger anzeigen</string>
+    <string name="home_prn_section_title">Schnell-Eintrag</string>
+    <string name="home_prn_section_subtitle">Medikamente ohne Erinnerungen</string>
+    <string name="home_prn_confirm_title">%s jetzt eintragen?</string>
+    <string name="home_prn_confirm_profile_format">Für %s</string>
+    <string name="home_prn_confirm_description_hint">Beschreibung</string>
+    <string name="home_prn_log_other">Anderes Medikament eintragen…</string>
+    <string name="home_prn_picker_title">Anderes Medikament eintragen</string>
+    <string name="home_prn_log">Eintragen</string>
+    <string name="home_prn_more_medicines">%1$d weitere Medikamente</string>
     <string name="settings_app_lock">App-Sperre</string>
     <string name="settings_app_lock_summary_available">Fingerabdruck, Gesicht oder Ihre Displaysperre zum Öffnen der App erforderlich</string>
     <string name="settings_app_lock_summary_no_authentication">Erfordert eine auf diesem Gerät eingerichtete Displaysperre (PIN, Muster oder Passwort) oder Biometrie</string>

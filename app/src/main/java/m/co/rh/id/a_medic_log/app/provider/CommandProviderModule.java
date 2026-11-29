@@ -27,6 +27,7 @@ import m.co.rh.id.a_medic_log.app.provider.command.PagedMedicinesCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.PagedNoteItemsCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.PagedProfileItemsCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.QueryMedicineCmd;
+import m.co.rh.id.a_medic_log.app.provider.command.QueryPrnMedicinesCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.UpdateMedicineCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.UpdateMedicineIntakeCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.UpdateMedicineReminderCmd;
@@ -55,6 +56,7 @@ public class CommandProviderModule implements ProviderModule {
         providerRegistry.registerLazy(UpdateMedicineCmd.class, () -> new UpdateMedicineCmd(provider));
         providerRegistry.registerLazy(DeleteMedicineCmd.class, () -> new DeleteMedicineCmd(provider));
         providerRegistry.registerLazy(QueryMedicineCmd.class, () -> new QueryMedicineCmd(provider));
+        providerRegistry.registerLazy(QueryPrnMedicinesCmd.class, () -> new QueryPrnMedicinesCmd(provider));
         providerRegistry.registerLazy(NewMedicineReminderCmd.class, () -> new NewMedicineReminderCmd(provider));
         providerRegistry.registerLazy(UpdateMedicineReminderCmd.class, () -> new UpdateMedicineReminderCmd(provider));
         providerRegistry.registerLazy(DeleteMedicineReminderCmd.class, () -> new DeleteMedicineReminderCmd(provider));

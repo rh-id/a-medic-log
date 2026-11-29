@@ -46,6 +46,8 @@ import m.co.rh.id.a_medic_log.app.ui.page.NoteAttachmentDetailPage;
 import m.co.rh.id.a_medic_log.app.ui.page.NoteDetailPage;
 import m.co.rh.id.a_medic_log.app.ui.page.NoteTagDetailSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.page.NotesPage;
+import m.co.rh.id.a_medic_log.app.ui.page.PrnQuickLogConfirmSVDialog;
+import m.co.rh.id.a_medic_log.app.ui.page.PrnQuickLogPickerSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.page.ProfileDetailPage;
 import m.co.rh.id.a_medic_log.app.ui.page.ProfileSelectPage;
 import m.co.rh.id.a_medic_log.app.ui.page.ProfilesPage;
@@ -136,6 +138,8 @@ public class AppProviderModule implements ProviderModule {
         navMap.put(Routes.COMMON_CREATE_FILE_DIALOG, (args, activity) -> new CreateFileSVDialog());
         navMap.put(Routes.COMMON_IMAGEVIEW, (args, activity) -> new ImageViewPage());
         navMap.put(Routes.COMMON_PDF_RANGE_DIALOG, (args, activity) -> new PdfReportRangeSVDialog());
+        navMap.put(Routes.PRN_QUICK_LOG_CONFIRM_DIALOG, (args, activity) -> new PrnQuickLogConfirmSVDialog());
+        navMap.put(Routes.PRN_QUICK_LOG_PICKER_DIALOG, (args, activity) -> new PrnQuickLogPickerSVDialog());
         navMap.putAll(provider.get(NavExtDialogConfig.class).getNavMap());
         NavConfiguration.Builder<Activity, StatefulView> navBuilder =
                 new NavConfiguration.Builder(Routes.SPLASH_PAGE, navMap);

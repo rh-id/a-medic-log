@@ -189,6 +189,15 @@
     <string name="today_all_done">Alt tatt</string>
     <string name="today_more_profiles">%1$d flere profiler</string>
     <string name="today_show_less">Vis mindre</string>
+    <string name="home_prn_section_title">Hurtigregistrering</string>
+    <string name="home_prn_section_subtitle">Medisiner uten påminnelser</string>
+    <string name="home_prn_confirm_title">Registrere %s nå?</string>
+    <string name="home_prn_confirm_profile_format">For %s</string>
+    <string name="home_prn_confirm_description_hint">Beskrivelse</string>
+    <string name="home_prn_log_other">Registrere en annen medisin…</string>
+    <string name="home_prn_picker_title">Registrere en annen medisin</string>
+    <string name="home_prn_log">Registrer</string>
+    <string name="home_prn_more_medicines">%1$d flere medisiner</string>
     <string name="settings_app_lock">Applås</string>
     <string name="settings_app_lock_summary_available">Krever fingeravtrykk, ansikt eller skjermlåsen din for å åpne appen</string>
     <string name="settings_app_lock_summary_no_authentication">Krever en skjermlås (PIN-kode, mønster eller passord) eller biometri satt opp på enheten</string>

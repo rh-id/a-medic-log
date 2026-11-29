@@ -189,6 +189,15 @@
     <string name="today_all_done">Allt klárað</string>
     <string name="today_more_profiles">%1$d prófílar í viðbót</string>
     <string name="today_show_less">Sýna minna</string>
+    <string name="home_prn_section_title">Flýtiskráning</string>
+    <string name="home_prn_section_subtitle">Lyf án lyfminninga</string>
+    <string name="home_prn_confirm_title">Skrá %s núna?</string>
+    <string name="home_prn_confirm_profile_format">Fyrir %s</string>
+    <string name="home_prn_confirm_description_hint">Lýsing</string>
+    <string name="home_prn_log_other">Skrá annað lyf…</string>
+    <string name="home_prn_picker_title">Skrá annað lyf</string>
+    <string name="home_prn_log">Skrá</string>
+    <string name="home_prn_more_medicines">%1$d lyf í viðbót</string>
     <string name="settings_app_lock">Forritunarlás</string>
     <string name="settings_app_lock_summary_available">Krefst fingrafars, andlits eða skjálæsingar til að opna forritið</string>
     <string name="settings_app_lock_summary_no_authentication">Krefst skjálæsingar (PIN-númer, mynstur eða lykilorð) eða líffæraauðkennis uppsett á tækinu</string>

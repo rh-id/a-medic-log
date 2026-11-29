@@ -33,6 +33,11 @@
                     android:layout_height="wrap_content" />
 
                 <FrameLayout
+                    android:id="@+id/container_prn_quick_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <FrameLayout
                     android:id="@+id/container_promo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />

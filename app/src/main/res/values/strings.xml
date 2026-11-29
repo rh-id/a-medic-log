@@ -191,6 +191,15 @@
     <string name="today_all_done">All done</string>
     <string name="today_more_profiles">%1$d more profiles</string>
     <string name="today_show_less">Show less</string>
+    <string name="home_prn_section_title">Quick log</string>
+    <string name="home_prn_section_subtitle">Medicines without reminders</string>
+    <string name="home_prn_confirm_title">Log %s now?</string>
+    <string name="home_prn_confirm_profile_format">For %s</string>
+    <string name="home_prn_confirm_description_hint">Description</string>
+    <string name="home_prn_log_other">Log other medicine…</string>
+    <string name="home_prn_picker_title">Log other medicine</string>
+    <string name="home_prn_log">Log</string>
+    <string name="home_prn_more_medicines">%1$d more medicines</string>
     <string name="settings_app_lock">App lock</string>
     <string name="settings_app_lock_summary_available">Require fingerprint, face, or your screen lock to open the app</string>
     <string name="settings_app_lock_summary_no_authentication">Requires a screen lock (PIN, pattern or password) or biometrics set up on this device</string>

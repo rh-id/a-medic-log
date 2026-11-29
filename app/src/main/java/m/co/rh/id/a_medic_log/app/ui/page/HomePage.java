@@ -37,6 +37,7 @@ import m.co.rh.id.a_medic_log.app.rx.RxDisposer;
 import m.co.rh.id.a_medic_log.app.rx.RxUtils;
 import m.co.rh.id.a_medic_log.app.ui.component.AppBarSV;
 import m.co.rh.id.a_medic_log.app.ui.component.PromoBannerSV;
+import m.co.rh.id.a_medic_log.app.ui.component.report.PrnQuickLogSV;
 import m.co.rh.id.a_medic_log.app.ui.component.report.TodayCardSV;
 import m.co.rh.id.a_medic_log.app.ui.page.common.PdfReportRangeSVDialog;
 import m.co.rh.id.a_medic_log.app.util.UiUtils;
@@ -79,6 +80,8 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
     private AppBarSV mAppBarSV;
     @NavInject
     private TodayCardSV mTodayCardSV;
+    @NavInject
+    private PrnQuickLogSV mPrnQuickLogSV;
     @NavInject
     private PromoBannerSV mPromoBannerSV;
     private boolean mIsDrawerOpen;
@@ -132,6 +135,7 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
     public HomePage() {
         mAppBarSV = new AppBarSV();
         mTodayCardSV = new TodayCardSV();
+        mPrnQuickLogSV = new PrnQuickLogSV();
         mPromoBannerSV = new PromoBannerSV();
         mReminderNavigationGate = new SerialBehaviorSubject<>(true);
     }
@@ -194,6 +198,8 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
         containerAppBar.addView(mAppBarSV.buildView(activity, container));
         ViewGroup containerToday = view.findViewById(R.id.container_today);
         containerToday.addView(mTodayCardSV.buildView(activity, (ViewGroup) view));
+        ViewGroup containerPrnQuickLog = view.findViewById(R.id.container_prn_quick_log);
+        containerPrnQuickLog.addView(mPrnQuickLogSV.buildView(activity, (ViewGroup) view));
         ViewGroup containerPromo = view.findViewById(R.id.container_promo);
         containerPromo.addView(mPromoBannerSV.buildView(activity, (ViewGroup) view));
         Button addProfileButton = view.findViewById(R.id.button_add_profile);
@@ -262,6 +268,10 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
         if (mTodayCardSV != null) {
             mTodayCardSV.dispose(activity);
             mTodayCardSV = null;
+        }
+        if (mPrnQuickLogSV != null) {
+            mPrnQuickLogSV.dispose(activity);
+            mPrnQuickLogSV = null;
         }
         if (mPromoBannerSV != null) {
             mPromoBannerSV.dispose(activity);

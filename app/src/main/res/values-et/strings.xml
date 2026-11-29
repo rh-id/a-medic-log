@@ -189,6 +189,15 @@
     <string name="today_all_done">Kõik võetud</string>
     <string name="today_more_profiles">%1$d profiili veel</string>
     <string name="today_show_less">Kuva vähem</string>
+    <string name="home_prn_section_title">Kiirsisestus</string>
+    <string name="home_prn_section_subtitle">Ravimid ilma meeldetuletusteta</string>
+    <string name="home_prn_confirm_title">Sisestada %s kohe?</string>
+    <string name="home_prn_confirm_profile_format">Isikule %s</string>
+    <string name="home_prn_confirm_description_hint">Kirjeldus</string>
+    <string name="home_prn_log_other">Sisesta teine ravim…</string>
+    <string name="home_prn_picker_title">Sisesta teine ravim</string>
+    <string name="home_prn_log">Sisesta</string>
+    <string name="home_prn_more_medicines">%1$d ravimit veel</string>
     <string name="settings_app_lock">Rakenduse lukustus</string>
     <string name="settings_app_lock_summary_available">Nõuab rakenduse avamiseks sõrmejälge, nägu või ekraanilukku</string>
     <string name="settings_app_lock_summary_no_authentication">Nõuab seadmesse seadistatud ekraanilukku (PIN-kood, muster või parool) või biomeetriat</string>

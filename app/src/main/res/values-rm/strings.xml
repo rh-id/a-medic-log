@@ -189,6 +189,15 @@
     <string name="today_all_done">Tut prendì</string>
     <string name="today_more_profiles">%1$d profils pli</string>
     <string name="today_show_less">Mussa main</string>
+    <string name="home_prn_section_title">Annotaziun svelta</string>
+    <string name="home_prn_section_subtitle">Medikaments senza Erinner</string>
+    <string name="home_prn_confirm_title">Annotar %s ussa?</string>
+    <string name="home_prn_confirm_profile_format">Per %s</string>
+    <string name="home_prn_confirm_description_hint">Descripziun</string>
+    <string name="home_prn_log_other">Annotar in auter medikament…</string>
+    <string name="home_prn_picker_title">Annotar in auter medikament</string>
+    <string name="home_prn_log">Annotar</string>
+    <string name="home_prn_more_medicines">%1$d medikaments pli</string>
     <string name="settings_app_lock">Bloccada da l\'app</string>
     <string name="settings_app_lock_summary_available">Exiga dalv l\'digit, la fatscha u la bloccada da l\'ecran per avrir l\'app</string>
     <string name="settings_app_lock_summary_no_authentication">Basegna d\'ina bloccada da l\'ecran (PIN, muster u pled-clav) u da biometria configurada sin quest apparat</string>

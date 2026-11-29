@@ -19,6 +19,7 @@ import m.co.rh.id.a_medic_log.app.provider.component.MedicineReminderEventHandle
 import m.co.rh.id.a_medic_log.app.provider.component.PdfReportExporter;
 import m.co.rh.id.a_medic_log.app.provider.component.ProfileExportDataGenerator;
 import m.co.rh.id.a_medic_log.app.provider.notifier.MedicineChangeNotifier;
+import m.co.rh.id.a_medic_log.app.provider.notifier.MedicineIntakeChangeNotifier;
 import m.co.rh.id.a_medic_log.app.provider.notifier.MedicineReminderChangeNotifier;
 import m.co.rh.id.a_medic_log.app.provider.notifier.NoteChangeNotifier;
 import m.co.rh.id.a_medic_log.app.provider.notifier.ProfileChangeNotifier;
@@ -107,6 +108,7 @@ public class ExportImportTestProviderModule implements ProviderModule {
         providerRegistry.registerAsync(NoteChangeNotifier.class, NoteChangeNotifier::new);
         providerRegistry.registerAsync(MedicineChangeNotifier.class, MedicineChangeNotifier::new);
         providerRegistry.registerAsync(MedicineReminderChangeNotifier.class, MedicineReminderChangeNotifier::new);
+        providerRegistry.registerAsync(MedicineIntakeChangeNotifier.class, MedicineIntakeChangeNotifier::new);
         providerRegistry.registerAsync(WorkManager.class, () -> WorkManager.getInstance(provider.getContext()));
         providerRegistry.registerAsync(AppSharedPreferences.class, () -> new AppSharedPreferences(provider));
         // registered before MedicineReminderEventHandler, the handler resolves it lazily;

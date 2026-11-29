@@ -189,6 +189,15 @@
     <string name="today_all_done">Tutto preso</string>
     <string name="today_more_profiles">Altri %1$d profili</string>
     <string name="today_show_less">Mostra meno</string>
+    <string name="home_prn_section_title">Registrazione rapida</string>
+    <string name="home_prn_section_subtitle">Medicinali senza promemoria</string>
+    <string name="home_prn_confirm_title">Registrare %s adesso?</string>
+    <string name="home_prn_confirm_profile_format">Per %s</string>
+    <string name="home_prn_confirm_description_hint">Descrizione</string>
+    <string name="home_prn_log_other">Registrare un altro medicinale…</string>
+    <string name="home_prn_picker_title">Registrare un altro medicinale</string>
+    <string name="home_prn_log">Registra</string>
+    <string name="home_prn_more_medicines">Altri %1$d medicinali</string>
     <string name="settings_app_lock">Blocco app</string>
     <string name="settings_app_lock_summary_available">Richiede impronta, volto o blocco schermo per aprire l\'app</string>
     <string name="settings_app_lock_summary_no_authentication">Richiede un blocco schermo (PIN, sequenza o password) o dati biometrici configurati su questo dispositivo</string>

@@ -189,6 +189,15 @@
     <string name="today_all_done">Tout est pris</string>
     <string name="today_more_profiles">%1$d autres profils</string>
     <string name="today_show_less">Afficher moins</string>
+    <string name="home_prn_section_title">Saisie rapide</string>
+    <string name="home_prn_section_subtitle">Médicaments sans rappels</string>
+    <string name="home_prn_confirm_title">Enregistrer %s maintenant ?</string>
+    <string name="home_prn_confirm_profile_format">Pour %s</string>
+    <string name="home_prn_confirm_description_hint">Description</string>
+    <string name="home_prn_log_other">Enregistrer un autre médicament…</string>
+    <string name="home_prn_picker_title">Enregistrer un autre médicament</string>
+    <string name="home_prn_log">Enregistrer</string>
+    <string name="home_prn_more_medicines">%1$d autres médicaments</string>
     <string name="settings_app_lock">Verrouillage de l\'application</string>
     <string name="settings_app_lock_summary_available">Exige vos empreintes, votre visage ou votre verrouillage de l\'écran pour ouvrir l\'application</string>
     <string name="settings_app_lock_summary_no_authentication">Nécessite un verrouillage de l\'écran (code, schéma ou mot de passe) ou la biométrie configurés sur cet appareil</string>
