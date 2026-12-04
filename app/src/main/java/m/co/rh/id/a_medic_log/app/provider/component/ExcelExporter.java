@@ -43,6 +43,7 @@ public class ExcelExporter {
     private static final String HEADER_DESCRIPTION = "Description";
     private static final String HEADER_NOTE_ENTRY_DATE = "Note entry date";
     private static final String HEADER_REMINDERS = "Reminders";
+    private static final String HEADER_IMAGE_FILE = "Image file";
     private static final String HEADER_MEDICINE = "Medicine";
     private static final String HEADER_TAKEN_DATE_TIME = "Taken date-time";
 
@@ -141,8 +142,9 @@ public class ExcelExporter {
         sheet.setColumnWidth(1, COLUMN_WIDTH_WIDE);
         sheet.setColumnWidth(2, COLUMN_WIDTH_NARROW);
         sheet.setColumnWidth(3, COLUMN_WIDTH_NARROW);
+        sheet.setColumnWidth(4, COLUMN_WIDTH_NARROW);
         writeHeaderRow(sheet, headerCellStyle, HEADER_NAME, HEADER_DESCRIPTION,
-                HEADER_NOTE_ENTRY_DATE, HEADER_REMINDERS);
+                HEADER_NOTE_ENTRY_DATE, HEADER_REMINDERS, HEADER_IMAGE_FILE);
         int rowIndex = 1;
         for (ProfileExportData.NoteExportData noteExportData : exportData.getNotes()) {
             for (ProfileExportData.MedicineExportData medicineExportData : noteExportData.getMedicines()) {
@@ -152,6 +154,7 @@ public class ExcelExporter {
                 createCell(row, 2, ExportFormatUtils.formatIsoDateTime(
                         noteExportData.getNote().entryDateTime), null);
                 createCell(row, 3, joinReminders(medicineExportData.getReminders()), null);
+                createCell(row, 4, medicineExportData.getMedicine().imageFileName, null);
             }
         }
     }

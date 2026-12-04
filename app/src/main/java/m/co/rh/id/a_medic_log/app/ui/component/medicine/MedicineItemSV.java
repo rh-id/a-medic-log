@@ -2,11 +2,13 @@ package m.co.rh.id.a_medic_log.app.ui.component.medicine;
 
 import android.app.Activity;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.util.TypedValue;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.content.res.AppCompatResources;
@@ -35,6 +37,7 @@ import m.co.rh.id.a_medic_log.app.provider.notifier.MedicineIntakeChangeNotifier
 import m.co.rh.id.a_medic_log.app.rx.RxDisposer;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
+import m.co.rh.id.a_medic_log.base.provider.FileHelper;
 import m.co.rh.id.a_medic_log.base.state.MedicineState;
 import m.co.rh.id.anavigator.StatefulView;
 import m.co.rh.id.anavigator.component.RequireComponent;
@@ -47,6 +50,7 @@ public class MedicineItemSV extends StatefulView<Activity> implements RequireCom
     private transient RxDisposer mRxDisposer;
     private transient MedicineIntakeChangeNotifier mMedicineIntakeChangeNotifier;
     private transient QueryMedicineCmd mQueryMedicineCmd;
+    private transient FileHelper mFileHelper;
     private SerialBehaviorSubject<MedicineState> mMedicineStateSubject;
     private SerialOptionalBehaviorSubject<MedicineIntake> mLastMedicineIntakeSubject;
     private DateFormat mDateTimeFormat;
@@ -70,6 +74,7 @@ public class MedicineItemSV extends StatefulView<Activity> implements RequireCom
         mRxDisposer = mSvProvider.get(RxDisposer.class);
         mMedicineIntakeChangeNotifier = mSvProvider.get(MedicineIntakeChangeNotifier.class);
         mQueryMedicineCmd = mSvProvider.get(QueryMedicineCmd.class);
+        mFileHelper = mSvProvider.get(FileHelper.class);
     }
 
     @Override
@@ -79,6 +84,7 @@ public class MedicineItemSV extends StatefulView<Activity> implements RequireCom
         TextView nameText = rootLayout.findViewById(R.id.text_name);
         TextView descriptionText = rootLayout.findViewById(R.id.text_description);
         TextView lastIntakeText = rootLayout.findViewById(R.id.text_last_intake);
+        ImageView medicineImage = rootLayout.findViewById(R.id.image_medicine_image);
         Button editButton = rootLayout.findViewById(R.id.button_edit);
         editButton.setOnClickListener(this);
         Button deleteButton = rootLayout.findViewById(R.id.button_delete);
@@ -94,6 +100,16 @@ public class MedicineItemSV extends StatefulView<Activity> implements RequireCom
                                 .subscribe(medicineState -> {
                                     nameText.setText(medicineState.getMedicineName());
                                     descriptionText.setText(medicineState.getMedicineDescription());
+                                    String imageFileName = medicineState.getMedicine().imageFileName;
+                                    if (imageFileName != null && !imageFileName.isEmpty()) {
+                                        medicineImage.setImageURI(Uri.fromFile(
+                                                mFileHelper.getMedicineImageThumbnail(imageFileName)));
+                                        medicineImage.setVisibility(View.VISIBLE);
+                                    } else {
+                                        // recycled rows must not show the previous image
+                                        medicineImage.setImageDrawable(null);
+                                        medicineImage.setVisibility(View.GONE);
+                                    }
                                     if (medicineState.getMedicineId() != null) {
                                         moreAction.setVisibility(View.VISIBLE);
                                     } else {

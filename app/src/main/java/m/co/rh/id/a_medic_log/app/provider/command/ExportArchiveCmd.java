@@ -47,8 +47,8 @@ import m.co.rh.id.aprovider.ProviderValue;
  * Exports selected profiles with all of their notes, attachments, medicines, reminders
  * and intakes into a ZIP archive containing an export.json manifest (archive metadata
  * plus the per-profile content counts note_count, medicine_count, reminder_count and
- * attachment_count), one profiles/&lt;id&gt;.json entry per profile and the raw
- * attachment files.
+ * attachment_count), one profiles/&lt;id&gt;.json entry per profile, the raw
+ * attachment files and the raw medicine image files.
  */
 public class ExportArchiveCmd {
     private static final String TAG = ExportArchiveCmd.class.getName();
@@ -56,7 +56,7 @@ public class ExportArchiveCmd {
     /**
      * Current version of the export format written to the export.json manifest
      */
-    public static final int FORMAT_VERSION = 1;
+    public static final int FORMAT_VERSION = 2;
 
     private static final String EXPORT_FILE_NAME = "export.zip";
     private static final String ENTRY_EXPORT_JSON = "export.json";
@@ -64,6 +64,8 @@ public class ExportArchiveCmd {
     private static final String ENTRY_PROFILE_JSON_SUFFIX = ".json";
     private static final String ENTRY_IMAGE_PREFIX = "attachments/image/";
     private static final String ENTRY_THUMBNAIL_PREFIX = "attachments/image/thumbnail/";
+    private static final String ENTRY_MEDICINE_IMAGE_PREFIX = "medicine_image/";
+    private static final String ENTRY_MEDICINE_IMAGE_THUMBNAIL_PREFIX = "medicine_image/thumbnail/";
 
     private static final String KEY_FORMAT_VERSION = "format_version";
     private static final String KEY_APP_VERSION = "app_version";
@@ -88,6 +90,7 @@ public class ExportArchiveCmd {
     private static final String KEY_FILE_NAME = "file_name";
     private static final String KEY_MEDICINES = "medicines";
     private static final String KEY_DESCRIPTION = "description";
+    private static final String KEY_IMAGE_FILE_NAME = "image_file_name";
     private static final String KEY_REMINDERS = "reminders";
     private static final String KEY_START_DATE_TIME = "start_date_time";
     private static final String KEY_REMINDER_ENABLED = "reminder_enabled";
@@ -154,7 +157,9 @@ public class ExportArchiveCmd {
                     new BufferedOutputStream(new FileOutputStream(outFile)))) {
                 writeManifest(zipOutputStream, exportDataList);
                 writeProfileEntries(zipOutputStream, exportDataList);
-                writeAttachmentEntries(zipOutputStream, exportDataList);
+                Set<String> writtenEntryNames = new HashSet<>();
+                writeAttachmentEntries(zipOutputStream, exportDataList, writtenEntryNames);
+                writeMedicineImageEntries(zipOutputStream, exportDataList, writtenEntryNames);
             }
             success = true;
             return outFile;
@@ -358,6 +363,9 @@ public class ExportArchiveCmd {
         json.put(KEY_ID, toEpoch(medicine.id));
         json.put(KEY_NAME, medicine.name);
         json.put(KEY_DESCRIPTION, medicine.description);
+        // nullable image reference, a medicine without an image is written as JSON null
+        json.put(KEY_IMAGE_FILE_NAME, medicine.imageFileName == null
+                ? JSONObject.NULL : medicine.imageFileName);
         json.put(KEY_CREATED_DATE_TIME, toEpoch(medicine.createdDateTime));
         json.put(KEY_UPDATED_DATE_TIME, toEpoch(medicine.updatedDateTime));
         JSONArray reminderArray = new JSONArray();
@@ -403,8 +411,8 @@ public class ExportArchiveCmd {
     }
 
     private void writeAttachmentEntries(ZipOutputStream zipOutputStream,
-                                        List<ProfileExportData> exportDataList) throws IOException {
-        Set<String> writtenEntryNames = new HashSet<>();
+                                        List<ProfileExportData> exportDataList,
+                                        Set<String> writtenEntryNames) throws IOException {
         for (ProfileExportData exportData : exportDataList) {
             for (ProfileExportData.NoteExportData noteExportData : exportData.getNotes()) {
                 for (ProfileExportData.NoteAttachmentExportData attachmentExportData : noteExportData.getAttachments()) {
@@ -418,6 +426,31 @@ public class ExportArchiveCmd {
                         writeZipFileEntry(zipOutputStream, ENTRY_THUMBNAIL_PREFIX + fileName,
                                 mFileHelper.getNoteAttachmentThumbnail(fileName), writtenEntryNames);
                     }
+                }
+            }
+        }
+    }
+
+    /**
+     * Writes the raw medicine image and thumbnail entries of every exported
+     * medicine that carries an image_file_name. Missing files are skipped with
+     * an error log (the same fail-soft behavior as the attachment entries),
+     * the medicine JSON keeps referencing the name either way.
+     */
+    private void writeMedicineImageEntries(ZipOutputStream zipOutputStream,
+                                           List<ProfileExportData> exportDataList,
+                                           Set<String> writtenEntryNames) throws IOException {
+        for (ProfileExportData exportData : exportDataList) {
+            for (ProfileExportData.NoteExportData noteExportData : exportData.getNotes()) {
+                for (ProfileExportData.MedicineExportData medicineExportData : noteExportData.getMedicines()) {
+                    String fileName = medicineExportData.getMedicine().imageFileName;
+                    if (fileName == null || fileName.isEmpty()) {
+                        continue;
+                    }
+                    writeZipFileEntry(zipOutputStream, ENTRY_MEDICINE_IMAGE_PREFIX + fileName,
+                            mFileHelper.getMedicineImage(fileName), writtenEntryNames);
+                    writeZipFileEntry(zipOutputStream, ENTRY_MEDICINE_IMAGE_THUMBNAIL_PREFIX + fileName,
+                            mFileHelper.getMedicineImageThumbnail(fileName), writtenEntryNames);
                 }
             }
         }

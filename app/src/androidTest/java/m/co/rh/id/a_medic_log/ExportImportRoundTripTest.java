@@ -14,8 +14,10 @@ import static m.co.rh.id.a_medic_log.ExportImportTestUtils.createProfile;
 import static m.co.rh.id.a_medic_log.ExportImportTestUtils.profileEntryName;
 import static m.co.rh.id.a_medic_log.ExportImportTestUtils.readZipEntryText;
 import static m.co.rh.id.a_medic_log.ExportImportTestUtils.writeBytes;
+import static m.co.rh.id.a_medic_log.ExportImportTestUtils.zipEntryNames;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.net.Uri;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -27,6 +29,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -83,6 +86,7 @@ public class ExportImportRoundTripTest {
     private ExportArchiveCmd mExportArchiveCmd;
     private ImportArchiveCmd mImportArchiveCmd;
     private final List<String> mCreatedAttachmentFileNames = new ArrayList<>();
+    private final List<String> mCreatedMedicineImageFileNames = new ArrayList<>();
     private final List<File> mCreatedTempFiles = new ArrayList<>();
 
     @Before
@@ -112,10 +116,14 @@ public class ExportImportRoundTripTest {
         for (String fileName : mCreatedAttachmentFileNames) {
             mFileHelper.deleteNoteAttachmentImage(fileName);
         }
+        for (String fileName : mCreatedMedicineImageFileNames) {
+            mFileHelper.deleteMedicineImage(fileName);
+        }
         for (File tempFile : mCreatedTempFiles) {
             tempFile.delete();
         }
         mCreatedAttachmentFileNames.clear();
+        mCreatedMedicineImageFileNames.clear();
         mCreatedTempFiles.clear();
         mAppDatabase.close();
         mProvider.dispose();
@@ -374,6 +382,73 @@ public class ExportImportRoundTripTest {
         }
         assertEquals(2, fileNameList.size());
         assertEquals(fileNameList.size(), fileNames.size());
+    }
+
+    @Test
+    public void roundTripWithMedicineImage_remapsImageFilesAndReference() throws IOException {
+        // arrange: profile with a note and a medicine that carries a real image
+        Profile originalProfile = createProfile(mProfileDao, "Image Profile", "about image");
+        Note originalNote = createNote(mNoteDao, originalProfile.id, "image note");
+        Medicine originalMedicine = createMedicine(mMedicineDao, originalNote.id, "Image Med", "10mg");
+        String originalImageFileName = createMedicineImage("original-image.jpg");
+        originalMedicine.imageFileName = originalImageFileName;
+        mMedicineDao.update(originalMedicine);
+
+        File exportFile = mExportArchiveCmd.export(null).blockingGet();
+        mCreatedTempFiles.add(exportFile);
+        // assert: the archive carries the raw image and thumbnail entries
+        Set<String> entryNames = new HashSet<>(zipEntryNames(exportFile));
+        assertTrue(entryNames.contains("medicine_image/" + originalImageFileName));
+        assertTrue(entryNames.contains("medicine_image/thumbnail/" + originalImageFileName));
+
+        // act: wipe the database then import everything back
+        mAppDatabase.clearAllTables();
+        ImportArchiveCmd.ImportResult importResult = mImportArchiveCmd
+                .importProfiles(Uri.fromFile(exportFile), null).blockingGet();
+
+        // assert: the medicine row is restored with a regenerated id and a
+        // remapped unique image file name
+        assertEquals(1, importResult.medicineCount);
+        List<Profile> profiles = mProfileDao.findProfiles();
+        assertEquals(1, profiles.size());
+        List<Note> importedNotes = mNoteDao.findNotesByProfileId(profiles.get(0).id);
+        assertEquals(1, importedNotes.size());
+        List<Medicine> importedMedicines = mMedicineDao.findMedicinesByNoteId(importedNotes.get(0).id);
+        assertEquals(1, importedMedicines.size());
+        Medicine importedMedicine = importedMedicines.get(0);
+        assertNotEquals(originalMedicine.id, importedMedicine.id);
+        String importedImageFileName = importedMedicine.imageFileName;
+        assertNotNull(importedImageFileName);
+        assertNotEquals(originalImageFileName, importedImageFileName);
+        assertTrue(importedImageFileName.endsWith(".jpg"));
+        // assert: the remapped image files exist in the FileHelper image dirs
+        File importedImage = mFileHelper.getMedicineImage(importedImageFileName);
+        File importedThumbnail = mFileHelper.getMedicineImageThumbnail(importedImageFileName);
+        assertTrue(importedImage.exists());
+        assertTrue(importedThumbnail.exists());
+        assertFalse(importedImage.getAbsolutePath()
+                .equals(mFileHelper.getMedicineImage(originalImageFileName).getAbsolutePath()));
+        mCreatedMedicineImageFileNames.add(importedImageFileName);
+        // assert: the image file name lookup finds the restored medicine
+        assertEquals(importedMedicine.id,
+                mMedicineDao.findMedicineByImageFileName(importedImageFileName).id);
+    }
+
+    /**
+     * Writes a small real JPEG through the ImageHelper pipeline into the
+     * FileHelper medicine image and thumbnail directories under the given name.
+     */
+    private String createMedicineImage(String fileName) throws IOException {
+        Bitmap bitmap = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888);
+        File tempSource = mFileHelper.createTempFile(fileName);
+        mCreatedTempFiles.add(tempSource);
+        try (FileOutputStream fileOutputStream = new FileOutputStream(tempSource)) {
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
+        }
+        mFileHelper.createMedicineImage(Uri.fromFile(tempSource), fileName);
+        mFileHelper.createMedicineImageThumbnail(Uri.fromFile(tempSource), fileName);
+        mCreatedMedicineImageFileNames.add(fileName);
+        return fileName;
     }
 
     private NoteTag createNoteTag(Long noteId, String tag) {

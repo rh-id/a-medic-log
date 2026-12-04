@@ -5,7 +5,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 public class DbMigration {
     public static Migration[] getAll() {
-        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6};
+        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7};
     }
 
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
@@ -169,6 +169,13 @@ public class DbMigration {
             // reminders that already exist are treated as if they were enabled at creation
             database.execSQL("UPDATE `medicine_reminder` SET `last_enabled_date_time` = `created_date_time` " +
                     "WHERE `last_enabled_date_time` IS NULL");
+        }
+    };
+
+    public static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE `medicine` ADD COLUMN `image_file_name` TEXT");
         }
     };
 }

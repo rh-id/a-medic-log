@@ -32,6 +32,7 @@ public class CsvArchiveExporter {
     private static final String HEADER_DESCRIPTION = "Description";
     private static final String HEADER_NOTE_ENTRY_DATE = "Note entry date";
     private static final String HEADER_REMINDERS = "Reminders";
+    private static final String HEADER_IMAGE_FILE = "Image file";
     private static final String HEADER_MEDICINE = "Medicine";
     private static final String HEADER_TAKEN_DATE_TIME = "Taken date-time";
 
@@ -89,14 +90,16 @@ public class CsvArchiveExporter {
             throws IOException {
         zipOutputStream.putNextEntry(new ZipEntry(FILE_MEDICINES_CSV));
         StringBuilder csv = new StringBuilder();
-        appendCsvLine(csv, HEADER_NAME, HEADER_DESCRIPTION, HEADER_NOTE_ENTRY_DATE, HEADER_REMINDERS);
+        appendCsvLine(csv, HEADER_NAME, HEADER_DESCRIPTION, HEADER_NOTE_ENTRY_DATE,
+                HEADER_REMINDERS, HEADER_IMAGE_FILE);
         for (ProfileExportData.NoteExportData noteExportData : exportData.getNotes()) {
             for (ProfileExportData.MedicineExportData medicineExportData : noteExportData.getMedicines()) {
                 appendCsvLine(csv,
                         medicineExportData.getMedicine().name,
                         medicineExportData.getMedicine().description,
                         ExportFormatUtils.formatIsoDateTime(noteExportData.getNote().entryDateTime),
-                        joinReminders(medicineExportData.getReminders()));
+                        joinReminders(medicineExportData.getReminders()),
+                        medicineExportData.getMedicine().imageFileName);
             }
         }
         writeCsvEntry(zipOutputStream, csv);

@@ -248,4 +248,10 @@
     <string name="companion_promo_button_github">Lihat di GitHub</string>
     <string name="companion_promo_dismiss">Tutup</string>
     <string name="error_no_app_to_open_link">Tidak ada aplikasi untuk membuka tautan</string>
+    <string name="title_medicine_image">Gambar</string>
+    <string name="menu_add_medicine_image">Tambah gambar</string>
+    <string name="menu_change_medicine_image">Ubah gambar</string>
+    <string name="menu_remove_medicine_image">Hapus gambar</string>
+    <string name="confirm_remove_medicine_image">Hapus gambar obat?</string>
+    <string name="cd_medicine_image">Gambar obat</string>
 </resources>

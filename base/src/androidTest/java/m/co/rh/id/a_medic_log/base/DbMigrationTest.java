@@ -92,4 +92,32 @@ public class DbMigrationTest {
         }
         migrated.close();
     }
+
+    @Test
+    public void migrate6To7() throws IOException {
+        // Create version 6 of the database with a medicine row.
+        SupportSQLiteDatabase db = helper.createDatabase(TEST_DB, 6);
+        db.execSQL("INSERT INTO `medicine` (`note_id`, `name`, `description`, " +
+                "`created_date_time`, `updated_date_time`) " +
+                "VALUES (NULL, 'test medicine', NULL, 1000, 1000)");
+        db.close();
+
+        // Run the 6 to 7 migration, Room validates the resulting schema.
+        SupportSQLiteDatabase migrated = helper.runMigrationsAndValidate(TEST_DB, 7, true,
+                DbMigration.MIGRATION_6_7);
+        // the new image_file_name column exists and holds NULL for pre-existing rows
+        Cursor cursor = migrated.query("SELECT `image_file_name` FROM `medicine` WHERE `id` = 1");
+        assertTrue(cursor.moveToFirst());
+        assertTrue(cursor.isNull(0));
+        cursor.close();
+        // an image reference can be written through the new column
+        migrated.execSQL("INSERT INTO `medicine` (`note_id`, `name`, `description`, " +
+                "`image_file_name`, `created_date_time`, `updated_date_time`) " +
+                "VALUES (NULL, 'image medicine', NULL, 'image.jpg', 2000, 2000)");
+        Cursor imageCursor = migrated.query("SELECT `image_file_name` FROM `medicine` WHERE `id` = 2");
+        assertTrue(imageCursor.moveToFirst());
+        assertEquals("image.jpg", imageCursor.getString(0));
+        imageCursor.close();
+        migrated.close();
+    }
 }

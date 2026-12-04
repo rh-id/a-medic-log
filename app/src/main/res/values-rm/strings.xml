@@ -253,4 +253,10 @@
     <string name="companion_promo_button_github">Mussar sin GitHub</string>
     <string name="companion_promo_dismiss">Zuppar</string>
     <string name="error_no_app_to_open_link">Nagina app per avrir il link</string>
+    <string name="title_medicine_image">Maletg</string>
+    <string name="menu_add_medicine_image">Agiuntar il maletg</string>
+    <string name="menu_change_medicine_image">Midar il maletg</string>
+    <string name="menu_remove_medicine_image">Allontanar il maletg</string>
+    <string name="confirm_remove_medicine_image">Allontanar il maletg dal medicament?</string>
+    <string name="cd_medicine_image">Maletg dal medicament</string>
 </resources>

@@ -39,6 +39,12 @@ public class Medicine implements Serializable, Cloneable {
     @ColumnInfo(name = "description")
     public String description;
 
+    /**
+     * file name of the medicine image inside the FileHelper image directory, nullable
+     */
+    @ColumnInfo(name = "image_file_name")
+    public String imageFileName;
+
     @TypeConverters({Converter.class})
     @ColumnInfo(name = "created_date_time")
     public Date createdDateTime;
@@ -66,6 +72,8 @@ public class Medicine implements Serializable, Cloneable {
         if (name != null ? !name.equals(medicine.name) : medicine.name != null) return false;
         if (description != null ? !description.equals(medicine.description) : medicine.description != null)
             return false;
+        if (imageFileName != null ? !imageFileName.equals(medicine.imageFileName) : medicine.imageFileName != null)
+            return false;
         if (createdDateTime != null ? !createdDateTime.equals(medicine.createdDateTime) : medicine.createdDateTime != null)
             return false;
         return updatedDateTime != null ? updatedDateTime.equals(medicine.updatedDateTime) : medicine.updatedDateTime == null;
@@ -77,6 +85,7 @@ public class Medicine implements Serializable, Cloneable {
         result = 31 * result + (noteId != null ? noteId.hashCode() : 0);
         result = 31 * result + (name != null ? name.hashCode() : 0);
         result = 31 * result + (description != null ? description.hashCode() : 0);
+        result = 31 * result + (imageFileName != null ? imageFileName.hashCode() : 0);
         result = 31 * result + (createdDateTime != null ? createdDateTime.hashCode() : 0);
         result = 31 * result + (updatedDateTime != null ? updatedDateTime.hashCode() : 0);
         return result;

@@ -29,7 +29,7 @@ import m.co.rh.id.a_medic_log.base.room.converter.LinkedHashSetConverter;
 @Database(entities = {Profile.class, Note.class, NoteTag.class, NoteAttachment.class,
         NoteAttachmentFile.class, Medicine.class, MedicineReminder.class, MedicineIntake.class
         , AndroidNotification.class, MedicineDoseOccurrence.class},
-        version = 6)
+        version = 7)
 @TypeConverters({LinkedHashSetConverter.class})
 public abstract class AppDatabase extends RoomDatabase {
 

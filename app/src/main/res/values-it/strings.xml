@@ -253,4 +253,10 @@
     <string name="companion_promo_button_github">Vedi su GitHub</string>
     <string name="companion_promo_dismiss">Nascondi</string>
     <string name="error_no_app_to_open_link">Nessuna app trovata per aprire il collegamento</string>
+    <string name="title_medicine_image">Immagine</string>
+    <string name="menu_add_medicine_image">Aggiungi immagine</string>
+    <string name="menu_change_medicine_image">Modifica immagine</string>
+    <string name="menu_remove_medicine_image">Rimuovi immagine</string>
+    <string name="confirm_remove_medicine_image">Rimuovere l\'immagine del medicinale?</string>
+    <string name="cd_medicine_image">Immagine del medicinale</string>
 </resources>

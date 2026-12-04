@@ -18,6 +18,9 @@ public abstract class MedicineDao {
     @Query("SELECT * FROM medicine WHERE id = :id")
     public abstract Medicine findMedicineById(long id);
 
+    @Query("SELECT * FROM medicine WHERE image_file_name = :fileName LIMIT 1")
+    public abstract Medicine findMedicineByImageFileName(String fileName);
+
     @Query("SELECT name FROM medicine WHERE name LIKE '%'||:search||'%' " +
             "GROUP BY name ORDER BY MAX(created_date_time) DESC, MAX(id) DESC LIMIT :limit")
     public abstract List<String> searchDistinctMedicineNames(String search, int limit);

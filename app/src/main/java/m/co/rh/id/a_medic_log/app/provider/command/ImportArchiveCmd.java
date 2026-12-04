@@ -61,9 +61,10 @@ import m.co.rh.id.aprovider.Provider;
 
 /**
  * Imports profiles from an export ZIP archive created by {@link ExportArchiveCmd}.
- * Import is crash-safe: attachment files are extracted and copied first,
- * then all database inserts run in a single transaction. If anything fails,
- * the copied attachment files are deleted and no data is committed.
+ * Import is crash-safe: attachment files and medicine images are extracted and
+ * copied first, then all database inserts run in a single transaction. If
+ * anything fails, the copied attachment and medicine image files are deleted
+ * and no data is committed.
  */
 public class ImportArchiveCmd {
     private static final String TAG = ImportArchiveCmd.class.getName();
@@ -73,6 +74,8 @@ public class ImportArchiveCmd {
     private static final String ENTRY_PROFILE_JSON_SUFFIX = ".json";
     private static final String ENTRY_IMAGE_PREFIX = "attachments/image/";
     private static final String ENTRY_THUMBNAIL_PREFIX = "attachments/image/thumbnail/";
+    private static final String ENTRY_MEDICINE_IMAGE_PREFIX = "medicine_image/";
+    private static final String ENTRY_MEDICINE_IMAGE_THUMBNAIL_PREFIX = "medicine_image/thumbnail/";
 
     /**
      * Maximum size of a JSON entry (export.json or profiles/&lt;id&gt;.json) read
@@ -103,6 +106,7 @@ public class ImportArchiveCmd {
     private static final String KEY_FILE_NAME = "file_name";
     private static final String KEY_MEDICINES = "medicines";
     private static final String KEY_DESCRIPTION = "description";
+    private static final String KEY_IMAGE_FILE_NAME = "image_file_name";
     private static final String KEY_REMINDERS = "reminders";
     private static final String KEY_START_DATE_TIME = "start_date_time";
     private static final String KEY_REMINDER_ENABLED = "reminder_enabled";
@@ -194,14 +198,22 @@ public class ImportArchiveCmd {
         Map<String, String> newFileNames = new LinkedHashMap<>();
         Map<String, File> imageTempFiles = new LinkedHashMap<>();
         Map<String, File> thumbnailTempFiles = new LinkedHashMap<>();
+        Map<String, String> newImageFileNames = new LinkedHashMap<>();
+        Map<String, File> medicineImageTempFiles = new LinkedHashMap<>();
+        Map<String, File> medicineImageThumbnailTempFiles = new LinkedHashMap<>();
         List<File> tempFiles = new ArrayList<>();
         List<String> copiedFileNames = new ArrayList<>();
+        List<String> copiedImageFileNames = new ArrayList<>();
         List<NoteState> noteStates = new ArrayList<>();
         try {
             extractAttachmentFiles(zipUri, selectedProfileRecords, newFileNames,
                     imageTempFiles, thumbnailTempFiles, tempFiles);
             copyExtractedAttachmentFiles(selectedProfileRecords, newFileNames,
                     imageTempFiles, thumbnailTempFiles, copiedFileNames);
+            extractMedicineImageFiles(zipUri, selectedProfileRecords, newImageFileNames,
+                    medicineImageTempFiles, medicineImageThumbnailTempFiles, tempFiles);
+            copyExtractedMedicineImageFiles(selectedProfileRecords, newImageFileNames,
+                    medicineImageTempFiles, medicineImageThumbnailTempFiles, copiedImageFileNames);
             mAppDatabase.runInTransaction(() ->
                     insertProfileRecords(selectedProfileRecords, noteStates, importResult));
             // emit events only after the transaction committed successfully,
@@ -215,9 +227,12 @@ public class ImportArchiveCmd {
             }
             return importResult;
         } catch (Exception e) {
-            mLogger.e(TAG, "Import failed, deleting copied attachment files", e);
+            mLogger.e(TAG, "Import failed, deleting copied attachment and medicine image files", e);
             for (String copiedFileName : copiedFileNames) {
                 mFileHelper.deleteNoteAttachmentImage(copiedFileName);
+            }
+            for (String copiedImageFileName : copiedImageFileNames) {
+                mFileHelper.deleteMedicineImage(copiedImageFileName);
             }
             throw e;
         } finally {
@@ -507,6 +522,13 @@ public class ImportArchiveCmd {
         medicine.id = medicineJson.optLong(KEY_ID);
         medicine.name = medicineJson.optString(KEY_NAME);
         medicine.description = medicineJson.optString(KEY_DESCRIPTION);
+        // tolerant image read: an absent key (v1 archive) or a JSON null keeps null,
+        // an explicitly present value is taken as-is
+        if (medicineJson.has(KEY_IMAGE_FILE_NAME) && !medicineJson.isNull(KEY_IMAGE_FILE_NAME)) {
+            medicine.imageFileName = medicineJson.optString(KEY_IMAGE_FILE_NAME);
+        } else {
+            medicine.imageFileName = null;
+        }
         medicine.createdDateTime = parseDate(medicineJson, KEY_CREATED_DATE_TIME);
         medicine.updatedDateTime = parseDate(medicineJson, KEY_UPDATED_DATE_TIME);
         List<MedicineReminder> reminders = new ArrayList<>();
@@ -682,6 +704,107 @@ public class ImportArchiveCmd {
                         copiedFileNames.add(newFileName);
                         noteAttachmentFile.fileName = newFileName;
                     }
+                }
+            }
+        }
+    }
+
+    /**
+     * First medicine image pass of the import, reads the ZIP and extracts every
+     * medicine image and thumbnail entry of the selected profiles into temp files
+     * named with a new unique file name (the .jpg extension is preserved).
+     */
+    private void extractMedicineImageFiles(Uri zipUri, List<ProfileRecord> selectedProfileRecords,
+                                           Map<String, String> newImageFileNames,
+                                           Map<String, File> medicineImageTempFiles,
+                                           Map<String, File> medicineImageThumbnailTempFiles,
+                                           List<File> tempFiles) throws IOException {
+        for (ProfileRecord profileRecord : selectedProfileRecords) {
+            for (NoteRecord noteRecord : profileRecord.notes) {
+                for (MedicineRecord medicineRecord : noteRecord.medicines) {
+                    String originalFileName = medicineRecord.medicine.imageFileName;
+                    if (originalFileName == null || originalFileName.isEmpty()
+                            || newImageFileNames.containsKey(originalFileName)) {
+                        continue;
+                    }
+                    newImageFileNames.put(originalFileName, generateUniqueFileName(originalFileName));
+                }
+            }
+        }
+        if (newImageFileNames.isEmpty()) {
+            return;
+        }
+        try (InputStream inputStream = openInputStream(zipUri);
+             BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream);
+             ZipInputStream zipInputStream = new ZipInputStream(bufferedInputStream)) {
+            ZipEntry zipEntry;
+            while ((zipEntry = zipInputStream.getNextEntry()) != null) {
+                String entryName = zipEntry.getName();
+                String originalFileName;
+                boolean isThumbnail;
+                // check thumbnail prefix first, it is contained in the image prefix path
+                if (entryName.startsWith(ENTRY_MEDICINE_IMAGE_THUMBNAIL_PREFIX)) {
+                    originalFileName = entryName.substring(ENTRY_MEDICINE_IMAGE_THUMBNAIL_PREFIX.length());
+                    isThumbnail = true;
+                } else if (entryName.startsWith(ENTRY_MEDICINE_IMAGE_PREFIX)) {
+                    originalFileName = entryName.substring(ENTRY_MEDICINE_IMAGE_PREFIX.length());
+                    isThumbnail = false;
+                } else {
+                    continue;
+                }
+                if (!newImageFileNames.containsKey(originalFileName)) {
+                    continue;
+                }
+                Map<String, File> targetTempFiles = isThumbnail ? medicineImageThumbnailTempFiles : medicineImageTempFiles;
+                if (targetTempFiles.containsKey(originalFileName)) {
+                    continue;
+                }
+                File tempFile = mFileHelper.createTempFile(newImageFileNames.get(originalFileName));
+                tempFiles.add(tempFile);
+                copyStreamToFile(zipInputStream, tempFile);
+                targetTempFiles.put(originalFileName, tempFile);
+            }
+        }
+    }
+
+    /**
+     * Second medicine image pass of the import, raw copies every extracted temp
+     * file into the medicine image and thumbnail directories, then renames the
+     * in-memory medicine image references to their new unique file names.
+     * A medicine whose image entry is missing from the archive keeps no image
+     * reference (logged, the medicine itself is still imported); a missing
+     * thumbnail falls back to the image bytes.
+     */
+    private void copyExtractedMedicineImageFiles(List<ProfileRecord> selectedProfileRecords,
+                                                 Map<String, String> newImageFileNames,
+                                                 Map<String, File> medicineImageTempFiles,
+                                                 Map<String, File> medicineImageThumbnailTempFiles,
+                                                 List<String> copiedImageFileNames) throws IOException {
+        for (ProfileRecord profileRecord : selectedProfileRecords) {
+            for (NoteRecord noteRecord : profileRecord.notes) {
+                for (MedicineRecord medicineRecord : noteRecord.medicines) {
+                    Medicine medicine = medicineRecord.medicine;
+                    String originalFileName = medicine.imageFileName;
+                    if (originalFileName == null || originalFileName.isEmpty()) {
+                        continue;
+                    }
+                    File imageTempFile = medicineImageTempFiles.get(originalFileName);
+                    if (imageTempFile == null) {
+                        mLogger.e(TAG, "Skipping import of medicine image with missing image entry: "
+                                + originalFileName);
+                        medicine.imageFileName = null;
+                        continue;
+                    }
+                    File thumbnailTempFile = medicineImageThumbnailTempFiles.get(originalFileName);
+                    if (thumbnailTempFile == null) {
+                        mLogger.e(TAG, "Missing thumbnail entry for medicine image: "
+                                + originalFileName + ", using the image as thumbnail");
+                        thumbnailTempFile = imageTempFile;
+                    }
+                    String newFileName = newImageFileNames.get(originalFileName);
+                    mFileHelper.copyToMedicineImageDirs(imageTempFile, thumbnailTempFile, newFileName);
+                    copiedImageFileNames.add(newFileName);
+                    medicine.imageFileName = newFileName;
                 }
             }
         }

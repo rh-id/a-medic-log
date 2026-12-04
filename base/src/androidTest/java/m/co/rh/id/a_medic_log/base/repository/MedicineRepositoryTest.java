@@ -317,6 +317,26 @@ public class MedicineRepositoryTest {
     }
 
     @Test
+    public void updateMedicine_preservesImageFileName() {
+        Note note = new Note();
+        note.content = "note with image medicine";
+        note.id = mNoteDao.insert(note);
+        Medicine medicine = new Medicine();
+        medicine.name = "image medicine";
+        medicine.noteId = note.id;
+        medicine.imageFileName = "image-file.jpg";
+        mMedicineRepository.insertMedicine(medicine, new ArrayList<>());
+
+        // the update path persists the whole entity inside its transaction,
+        // the image reference must survive it untouched
+        mMedicineRepository.updateMedicine(medicine, new ArrayList<>());
+
+        Medicine stored = mMedicineDao.findMedicineById(medicine.id);
+        assertEquals("image medicine", stored.name);
+        assertEquals("image-file.jpg", stored.imageFileName);
+    }
+
+    @Test
     public void queryMedicineCounts_countsStateRemindersAndOwnedIntakes() {
         Medicine medicine = insertMedicine("medicine with intake", 2);
         mMedicineIntakeDao.insert(createMedicineIntake(medicine.id));

@@ -254,4 +254,10 @@
     <string name="companion_promo_button_github">View on GitHub</string>
     <string name="companion_promo_dismiss">Dismiss</string>
     <string name="error_no_app_to_open_link">No app found to open the link</string>
+    <string name="title_medicine_image">Image</string>
+    <string name="menu_add_medicine_image">Add image</string>
+    <string name="menu_change_medicine_image">Change image</string>
+    <string name="menu_remove_medicine_image">Remove image</string>
+    <string name="confirm_remove_medicine_image">Remove medicine image?</string>
+    <string name="cd_medicine_image">Medicine image</string>
 </resources>

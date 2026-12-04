@@ -138,6 +138,11 @@ public class PagedMedicinesCmd {
             if (medicine.id != null) {
                 medicineRow.medicineIds.add(medicine.id);
             }
+            // medicines arrive newest-first, so the first member of the group
+            // that carries an image wins (the representative is that first member)
+            if (medicineRow.imageFileName == null && medicine.imageFileName != null) {
+                medicineRow.imageFileName = medicine.imageFileName;
+            }
         }
         applyReminders(rowMap, profileId);
         applyLastIntakes(rowMap, profileId);

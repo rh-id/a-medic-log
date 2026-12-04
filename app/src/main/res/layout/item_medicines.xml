@@ -6,6 +6,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
+    <ImageView
+        android:id="@+id/image_medicine_image"
+        android:layout_width="90dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="@dimen/text_margin"
+        android:layout_marginTop="@dimen/text_margin"
+        android:contentDescription="@string/cd_medicine_image"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/text_last_intake"
         android:layout_width="0dp"
@@ -19,7 +30,7 @@
         android:visibility="gone"
         app:drawableTint="@color/daynight_black_white"
         app:layout_constraintEnd_toStartOf="@id/container_action"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="12 Jan 2022, 13:00" />
 
@@ -33,7 +44,7 @@
         android:maxLines="1"
         android:textSize="18sp"
         app:layout_constraintEnd_toStartOf="@id/container_action"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toBottomOf="@id/text_last_intake"
         tools:text="Meds 1" />
 
@@ -47,7 +58,7 @@
         android:maxLines="3"
         android:textSize="18sp"
         app:layout_constraintEnd_toStartOf="@id/container_action"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toBottomOf="@id/text_name"
         tools:text="Cough medicine" />
 
@@ -65,7 +76,7 @@
         android:visibility="gone"
         app:drawableTint="@color/daynight_black_white"
         app:layout_constraintEnd_toStartOf="@id/container_action"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toBottomOf="@id/text_description"
         tools:text="2 on / 1 off"
         tools:visibility="visible" />
@@ -82,7 +93,7 @@
         android:textSize="18sp"
         android:visibility="gone"
         app:layout_constraintEnd_toStartOf="@id/container_action"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toBottomOf="@id/text_reminders_summary"
         tools:text="7d: 92% (Taken 23 / Missed 2)"
         tools:visibility="visible" />

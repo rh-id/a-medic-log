@@ -7,10 +7,22 @@
     android:layout_height="wrap_content">
 
 
+    <ImageView
+        android:id="@+id/image_medicine_image"
+        android:layout_width="90dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="@dimen/text_margin"
+        android:layout_marginTop="@dimen/text_margin"
+        android:contentDescription="@string/cd_medicine_image"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/text_last_intake"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/text_margin"
         android:drawableEnd="@drawable/ic_check_black"
         android:ellipsize="end"
         android:maxLines="3"
@@ -18,6 +30,7 @@
         android:visibility="gone"
         app:drawableTint="@color/daynight_black_white"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toBottomOf="@id/text_description"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="12 Jan 2022, 13:00" />
@@ -33,7 +46,7 @@
         android:textSize="18sp"
         app:layout_constraintBottom_toTopOf="@id/text_description"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toBottomOf="@id/text_last_intake"
         tools:text="Meds 1" />
 
@@ -49,7 +62,7 @@
         android:textSize="18sp"
         app:layout_constraintBottom_toTopOf="@id/text_name"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/image_medicine_image"
         app:layout_constraintTop_toBottomOf="@id/text_name"
         tools:text="Cough medicine" />
 

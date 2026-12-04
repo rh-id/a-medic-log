@@ -3,6 +3,8 @@ package m.co.rh.id.a_medic_log.app.provider.component;
 import android.app.Notification;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 
 import androidx.annotation.RequiresPermission;
 import androidx.core.app.NotificationManagerCompat;
@@ -11,6 +13,7 @@ import androidx.work.ExistingWorkPolicy;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
 
+import java.io.File;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.concurrent.ExecutorService;
@@ -37,6 +40,7 @@ import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
 import m.co.rh.id.a_medic_log.base.entity.Note;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
+import m.co.rh.id.a_medic_log.base.provider.FileHelper;
 import m.co.rh.id.a_medic_log.base.repository.AndroidNotificationRepository;
 import m.co.rh.id.alogger.ILogger;
 import m.co.rh.id.aprovider.Provider;
@@ -44,6 +48,7 @@ import m.co.rh.id.aprovider.ProviderValue;
 
 public class AppNotificationHandler {
     private static final String TAG = AppNotificationHandler.class.getName();
+    private static final int MAX_NOTIFICATION_IMAGE_DIMENSION = 512;
 
     private final Context mAppContext;
     private final ProviderValue<ILogger> mLogger;
@@ -57,6 +62,7 @@ public class AppNotificationHandler {
     private final ProviderValue<UpdateMedicineReminderCmd> mUpdateMedicineReminderCmd;
     private final ProviderValue<MedicineReminderEventHandler> mMedicineReminderEventHandler;
     private final ProviderValue<WorkManager> mWorkManager;
+    private final ProviderValue<FileHelper> mFileHelper;
     private final MedicineReminderNotificationBuilder mNotificationBuilder;
     private final ReentrantLock mLock;
     private QueueSubject<MedicineReminder> mMedicineReminderSubject;
@@ -74,6 +80,7 @@ public class AppNotificationHandler {
         mUpdateMedicineReminderCmd = provider.lazyGet(UpdateMedicineReminderCmd.class);
         mMedicineReminderEventHandler = provider.lazyGet(MedicineReminderEventHandler.class);
         mWorkManager = provider.lazyGet(WorkManager.class);
+        mFileHelper = provider.lazyGet(FileHelper.class);
         mNotificationBuilder = new MedicineReminderNotificationBuilder(mAppContext);
         mLock = new ReentrantLock();
         mMedicineReminderSubject = new QueueSubject<>();
@@ -91,8 +98,10 @@ public class AppNotificationHandler {
             Profile profile = mProfileDao.get().findProfileById(note.profileId);
             String title = mAppContext.getString(R.string.notification_title_medicine_reminder, profile.name, medicine.name);
             String content = medicineReminder.message;
+            Bitmap imageBitmap = decodeMedicineImage(medicine.imageFileName);
             Notification notification = mNotificationBuilder
-                    .buildMedicineReminderNotification(title, content, androidNotification.requestId);
+                    .buildMedicineReminderNotification(title, content, androidNotification.requestId,
+                            imageBitmap);
 
             NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(mAppContext);
             notificationManagerCompat.notify(androidNotification.groupKey,
@@ -102,6 +111,62 @@ public class AppNotificationHandler {
             mLogger.get().d(TAG, "Failed to post medicine reminder: " + e.getMessage(), e);
         } finally {
             mLock.unlock();
+        }
+    }
+
+    /**
+     * Decodes the medicine image (preferring the full image and falling back to
+     * its thumbnail) bounded to {@link #MAX_NOTIFICATION_IMAGE_DIMENSION} px on
+     * the longest edge so BigPictureStyle stays sharp without exceeding Binder
+     * IPC limits. Fails soft to null on missing or unreadable files.
+     */
+    private Bitmap decodeMedicineImage(String imageFileName) {
+        if (imageFileName == null || imageFileName.isEmpty()) {
+            return null;
+        }
+        try {
+            File imageFile = mFileHelper.get().getMedicineImage(imageFileName);
+            if (imageFile == null || !imageFile.exists()) {
+                imageFile = mFileHelper.get().getMedicineImageThumbnail(imageFileName);
+                if (imageFile == null || !imageFile.exists()) {
+                    return null;
+                }
+            }
+            String filePath = imageFile.getAbsolutePath();
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(filePath, options);
+            if (options.outWidth <= 0 || options.outHeight <= 0) {
+                return null;
+            }
+            int inSampleSize = 1;
+            int halfLongestEdge = Math.max(options.outWidth, options.outHeight) / 2;
+            while ((halfLongestEdge / inSampleSize) >= MAX_NOTIFICATION_IMAGE_DIMENSION) {
+                inSampleSize *= 2;
+            }
+            options.inJustDecodeBounds = false;
+            options.inSampleSize = inSampleSize;
+            Bitmap bitmap = BitmapFactory.decodeFile(filePath, options);
+            if (bitmap == null) {
+                return null;
+            }
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int longestEdge = Math.max(width, height);
+            if (longestEdge > MAX_NOTIFICATION_IMAGE_DIMENSION) {
+                double scale = (double) MAX_NOTIFICATION_IMAGE_DIMENSION / longestEdge;
+                int targetWidth = Math.max(1, (int) Math.round(width * scale));
+                int targetHeight = Math.max(1, (int) Math.round(height * scale));
+                Bitmap scaled = Bitmap.createScaledBitmap(bitmap, targetWidth, targetHeight, true);
+                if (scaled != bitmap) {
+                    bitmap.recycle();
+                }
+                bitmap = scaled;
+            }
+            return bitmap;
+        } catch (Exception e) {
+            mLogger.get().d(TAG, "Failed to decode medicine image: " + e.getMessage(), e);
+            return null;
         }
     }
 

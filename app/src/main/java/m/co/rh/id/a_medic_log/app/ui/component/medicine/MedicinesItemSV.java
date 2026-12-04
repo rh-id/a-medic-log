@@ -1,10 +1,12 @@
 package m.co.rh.id.a_medic_log.app.ui.component.medicine;
 
 import android.app.Activity;
+import android.net.Uri;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.widget.PopupMenu;
@@ -25,6 +27,7 @@ import m.co.rh.id.a_medic_log.app.provider.StatefulViewProvider;
 import m.co.rh.id.a_medic_log.app.rx.RxDisposer;
 import m.co.rh.id.a_medic_log.app.ui.page.NoteDetailPage;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
+import m.co.rh.id.a_medic_log.base.provider.FileHelper;
 import m.co.rh.id.alogger.ILogger;
 import m.co.rh.id.anavigator.StatefulView;
 import m.co.rh.id.anavigator.annotation.NavInject;
@@ -34,8 +37,8 @@ import m.co.rh.id.aprovider.Provider;
 
 /**
  * Row item of the medicines page, it renders the aggregated
- * {@link MedicineRow} as-is (name, last intake, reminder on/off summary and
- * the 7-day adherence line) and never queries the database itself.
+ * {@link MedicineRow} as-is (image, name, last intake, reminder on/off
+ * summary and the 7-day adherence line) and never queries the database itself.
  */
 public class MedicinesItemSV extends StatefulView<Activity> implements RequireComponent<Provider>, View.OnClickListener, PopupMenu.OnMenuItemClickListener {
 
@@ -45,6 +48,7 @@ public class MedicinesItemSV extends StatefulView<Activity> implements RequireCo
     private transient Provider mSvProvider;
     private transient ILogger mLogger;
     private transient RxDisposer mRxDisposer;
+    private transient FileHelper mFileHelper;
     private SerialBehaviorSubject<MedicineRow> mMedicineRowSubject;
     private DateFormat mDateTimeFormat;
     private transient MedicinesOnRowClick mMedicinesOnRowClick;
@@ -64,6 +68,7 @@ public class MedicinesItemSV extends StatefulView<Activity> implements RequireCo
         mSvProvider = provider.get(StatefulViewProvider.class);
         mLogger = mSvProvider.get(ILogger.class);
         mRxDisposer = mSvProvider.get(RxDisposer.class);
+        mFileHelper = mSvProvider.get(FileHelper.class);
     }
 
     @Override
@@ -75,6 +80,7 @@ public class MedicinesItemSV extends StatefulView<Activity> implements RequireCo
         TextView lastIntakeText = rootLayout.findViewById(R.id.text_last_intake);
         TextView remindersSummaryText = rootLayout.findViewById(R.id.text_reminders_summary);
         TextView adherenceText = rootLayout.findViewById(R.id.text_adherence);
+        ImageView medicineImage = rootLayout.findViewById(R.id.image_medicine_image);
         Button deleteButton = rootLayout.findViewById(R.id.button_delete);
         deleteButton.setOnClickListener(this);
         Button moreAction = rootLayout.findViewById(R.id.button_more_action);
@@ -86,6 +92,16 @@ public class MedicinesItemSV extends StatefulView<Activity> implements RequireCo
                                 .observeOn(AndroidSchedulers.mainThread())
                                 .subscribe(medicineRow -> {
                                     nameText.setText(medicineRow.medicine.name);
+                                    String imageFileName = medicineRow.imageFileName;
+                                    if (imageFileName != null && !imageFileName.isEmpty()) {
+                                        medicineImage.setImageURI(Uri.fromFile(
+                                                mFileHelper.getMedicineImageThumbnail(imageFileName)));
+                                        medicineImage.setVisibility(View.VISIBLE);
+                                    } else {
+                                        // recycled rows must not show the previous image
+                                        medicineImage.setImageDrawable(null);
+                                        medicineImage.setVisibility(View.GONE);
+                                    }
                                     if (medicineRow.medicine.description == null
                                             || medicineRow.medicine.description.isEmpty()) {
                                         descriptionText.setText(null);

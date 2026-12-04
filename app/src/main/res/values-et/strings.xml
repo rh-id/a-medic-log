@@ -253,4 +253,10 @@
     <string name="companion_promo_button_github">Vaata GitHubis</string>
     <string name="companion_promo_dismiss">Peida</string>
     <string name="error_no_app_to_open_link">Linki avamiseks ei leitud rakendust</string>
+    <string name="title_medicine_image">Pilt</string>
+    <string name="menu_add_medicine_image">Lisa pilt</string>
+    <string name="menu_change_medicine_image">Muuda pilti</string>
+    <string name="menu_remove_medicine_image">Eemalda pilt</string>
+    <string name="confirm_remove_medicine_image">Eemalda ravimi pilt?</string>
+    <string name="cd_medicine_image">Ravimi pilt</string>
 </resources>

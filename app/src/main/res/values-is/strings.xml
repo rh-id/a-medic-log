@@ -253,4 +253,10 @@
     <string name="companion_promo_button_github">Skoða á GitHub</string>
     <string name="companion_promo_dismiss">Fela</string>
     <string name="error_no_app_to_open_link">Engin forrit fundust til að opna tengilinn</string>
+    <string name="title_medicine_image">Mynd</string>
+    <string name="menu_add_medicine_image">Bæta við mynd</string>
+    <string name="menu_change_medicine_image">Skipta um mynd</string>
+    <string name="menu_remove_medicine_image">Fjarlægja mynd</string>
+    <string name="confirm_remove_medicine_image">Fjarlægja lyfjamynd?</string>
+    <string name="cd_medicine_image">Lyfjamynd</string>
 </resources>

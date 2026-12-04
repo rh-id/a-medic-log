@@ -12,6 +12,14 @@
     android:paddingEnd="@dimen/text_margin"
     android:paddingBottom="10dp">
 
+    <ImageView
+        android:id="@+id/image_prn_medicine_image"
+        android:layout_width="48dp"
+        android:layout_height="30dp"
+        android:layout_marginEnd="8dp"
+        android:contentDescription="@string/cd_medicine_image"
+        android:visibility="gone" />
+
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/text_prn_medicine_name"
         android:layout_width="0dp"

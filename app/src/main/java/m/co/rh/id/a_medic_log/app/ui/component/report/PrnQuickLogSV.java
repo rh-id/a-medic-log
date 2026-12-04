@@ -2,9 +2,11 @@ package m.co.rh.id.a_medic_log.app.ui.component.report;
 
 import android.app.Activity;
 import android.content.Context;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.transition.AutoTransition;
@@ -35,6 +37,7 @@ import m.co.rh.id.a_medic_log.app.ui.page.PrnQuickLogConfirmSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.page.PrnQuickLogPickerSVDialog;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
+import m.co.rh.id.a_medic_log.base.provider.FileHelper;
 import m.co.rh.id.alogger.ILogger;
 import m.co.rh.id.anavigator.StatefulView;
 import m.co.rh.id.anavigator.component.INavigator;
@@ -70,6 +73,7 @@ public class PrnQuickLogSV extends StatefulView<Activity> implements RequireNavi
     private transient MedicineChangeNotifier mMedicineChangeNotifier;
     private transient ProfileChangeNotifier mProfileChangeNotifier;
     private transient NoteChangeNotifier mNoteChangeNotifier;
+    private transient FileHelper mFileHelper;
     // View related
     private transient ViewGroup mHomeContent;
     private transient View mCardView;
@@ -95,6 +99,7 @@ public class PrnQuickLogSV extends StatefulView<Activity> implements RequireNavi
         mMedicineChangeNotifier = mSvProvider.get(MedicineChangeNotifier.class);
         mProfileChangeNotifier = mSvProvider.get(ProfileChangeNotifier.class);
         mNoteChangeNotifier = mSvProvider.get(NoteChangeNotifier.class);
+        mFileHelper = mSvProvider.get(FileHelper.class);
     }
 
     @Override
@@ -326,8 +331,19 @@ public class PrnQuickLogSV extends StatefulView<Activity> implements RequireNavi
                 .inflate(R.layout.item_prn_medicine, mContainerPrnRows, false);
         MaterialTextView textName = rowView.findViewById(R.id.text_prn_medicine_name);
         MaterialTextView textProfile = rowView.findViewById(R.id.text_prn_medicine_profile);
+        ImageView medicineImage = rowView.findViewById(R.id.image_prn_medicine_image);
         textName.setText(medicine.name);
         textProfile.setText(profile.name);
+        String imageFileName = medicine.imageFileName;
+        if (imageFileName != null && !imageFileName.isEmpty()) {
+            medicineImage.setImageURI(Uri.fromFile(
+                    mFileHelper.getMedicineImageThumbnail(imageFileName)));
+            medicineImage.setVisibility(View.VISIBLE);
+        } else {
+            // recycled rows must not show the previous image
+            medicineImage.setImageDrawable(null);
+            medicineImage.setVisibility(View.GONE);
+        }
         rowView.setOnClickListener(view -> mNavigator.push(Routes.PRN_QUICK_LOG_CONFIRM_DIALOG,
                 PrnQuickLogConfirmSVDialog.Args.with(medicine, profile.name)));
         return rowView;

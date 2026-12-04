@@ -2,6 +2,7 @@ package m.co.rh.id.a_medic_log.app.ui.page;
 
 import android.app.Activity;
 import android.content.Context;
+import android.net.Uri;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.MenuItem;
@@ -10,18 +11,24 @@ import android.view.ViewGroup;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.io.File;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 import java.util.function.Function;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Single;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 import m.co.rh.id.a_medic_log.R;
 import m.co.rh.id.a_medic_log.app.constants.Routes;
 import m.co.rh.id.a_medic_log.app.provider.command.DeleteMedicineReminderCmd;
@@ -36,9 +43,12 @@ import m.co.rh.id.a_medic_log.app.ui.component.adapter.SuggestionAdapter;
 import m.co.rh.id.a_medic_log.app.ui.component.medicine.reminder.MedicineReminderItemSV;
 import m.co.rh.id.a_medic_log.app.ui.component.medicine.reminder.MedicineReminderRecyclerViewAdapter;
 import m.co.rh.id.a_medic_log.app.rx.RxUtils;
+import m.co.rh.id.a_medic_log.app.ui.page.common.CreateFileSVDialog;
+import m.co.rh.id.a_medic_log.app.ui.page.common.ImageViewPage;
 import m.co.rh.id.a_medic_log.app.util.SimpleTextWatcher;
 import m.co.rh.id.a_medic_log.app.util.UiUtils;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
+import m.co.rh.id.a_medic_log.base.provider.FileHelper;
 import m.co.rh.id.a_medic_log.base.state.MedicineState;
 import m.co.rh.id.anavigator.NavRoute;
 import m.co.rh.id.anavigator.annotation.NavInject;
@@ -47,6 +57,7 @@ import m.co.rh.id.aprovider.Provider;
 public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenuItemClickListener, MedicineReminderItemSV.OnEditClick, MedicineReminderItemSV.OnEnableSwitchClick, MedicineReminderItemSV.OnDeleteClick, View.OnClickListener {
     private static final String TAG = MedicineDetailPage.class.getName();
     private transient ExecutorService mExecutorService;
+    private transient FileHelper mFileHelper;
     private transient MedicineReminderChangeNotifier mMedicineReminderChangeNotifier;
     private transient NewMedicineCmd mNewMedicineCmd;
     private transient QueryMedicineCmd mQueryMedicineCmd;
@@ -55,6 +66,10 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
     private transient NotificationPermissionGate mNotificationPermissionGate;
     private transient MedicineReminderRecyclerViewAdapter mMedicineReminderRecyclerViewAdapter;
     private transient Function<String, Single<LinkedHashSet<String>>> mSuggestionQuery;
+    private transient ImageView mImageViewMedicineImage;
+    private transient Button mButtonAddMedicineImage;
+    private transient Button mButtonRemoveMedicineImage;
+    private transient ArrayList<String> mSupersededImageFileNames;
 
     @NavInject
     private AppBarSV mAppBarSv;
@@ -68,6 +83,7 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
     protected void onProvideComponent(Provider provider) {
         boolean isUpdate = isUpdate();
         mExecutorService = provider.get(ExecutorService.class);
+        mFileHelper = mSvProvider.get(FileHelper.class);
         mMedicineReminderChangeNotifier = mSvProvider.get(MedicineReminderChangeNotifier.class);
         if (isUpdate) {
             mNewMedicineCmd = mSvProvider.get(UpdateMedicineCmd.class);
@@ -78,6 +94,9 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
         mUpdateMedicineReminderCmd = mSvProvider.get(UpdateMedicineReminderCmd.class);
         mDeleteMedicineReminderCmd = mSvProvider.get(DeleteMedicineReminderCmd.class);
         mNotificationPermissionGate = mSvProvider.get(NotificationPermissionGate.class);
+        if (mSupersededImageFileNames == null) {
+            mSupersededImageFileNames = new ArrayList<>();
+        }
         if (mAppBarSv == null) {
             mAppBarSv = new AppBarSV(R.menu.page_medicine_detail);
         }
@@ -115,6 +134,15 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
                 (activity, android.R.layout.select_dialog_item, mSuggestionQuery));
         EditText inputDescription = rootLayout.findViewById(R.id.input_text_description);
         inputDescription.addTextChangedListener(mDescriptionTextWatcher);
+        ImageView medicineImage = rootLayout.findViewById(R.id.image_medicine_image);
+        medicineImage.setOnClickListener(this);
+        Button addMedicineImageButton = rootLayout.findViewById(R.id.button_add_medicine_image);
+        addMedicineImageButton.setOnClickListener(this);
+        Button removeMedicineImageButton = rootLayout.findViewById(R.id.button_remove_medicine_image);
+        removeMedicineImageButton.setOnClickListener(this);
+        mImageViewMedicineImage = medicineImage;
+        mButtonAddMedicineImage = addMedicineImageButton;
+        mButtonRemoveMedicineImage = removeMedicineImageButton;
         Button addMedicineReminderButton = rootLayout.findViewById(R.id.button_add_medicine_reminder);
         addMedicineReminderButton.setOnClickListener(this);
         RecyclerView medicineReminderRecyclerView = rootLayout.findViewById(R.id.recyclerView_medicine_reminder);
@@ -125,6 +153,7 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
                         .subscribe(medicine -> {
                             inputName.setText(medicine.name);
                             inputDescription.setText(medicine.description);
+                            renderMedicineImage(medicine.imageFileName);
                         }));
         mRxDisposer.add("MedicineDetailPage.createView_onInputNameValidated",
                 mNewMedicineCmd.getNameValid()
@@ -176,6 +205,10 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
             mMedicineReminderRecyclerViewAdapter.dispose(activity);
             mMedicineReminderRecyclerViewAdapter = null;
         }
+        mImageViewMedicineImage = null;
+        mButtonAddMedicineImage = null;
+        mButtonRemoveMedicineImage = null;
+        mSupersededImageFileNames = null;
         mNameTextWatcher = null;
         mDescriptionTextWatcher = null;
         mSuggestionQuery = null;
@@ -197,7 +230,12 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
                     }
                     RxUtils.executeAndLog(mRxDisposer, "MedicineDetailPage.onMenuItemClick_saveNewMedicine",
                             mNewMedicineCmd.execute(mMedicineState), mLogger, TAG, successMessage,
-                            medicineState -> mNavigator.pop(Result.with(mMedicineState)));
+                            medicineState -> {
+                                // the save committed, the DB row no longer
+                                // references the replaced image files
+                                deleteSupersededImageFiles();
+                                mNavigator.pop(Result.with(mMedicineState));
+                            });
                 } else {
                     String error = mNewMedicineCmd.getValidationError();
                     mLogger.i(TAG, error);
@@ -227,6 +265,107 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
                             addNewMedicineReminder(result.getMedicineReminder());
                         }
                     });
+        } else if (id == R.id.button_add_medicine_image) {
+            mNavigator.push(Routes.COMMON_CREATE_FILE_DIALOG,
+                    (navigator, navRoute, activity, currentView) -> {
+                        CreateFileSVDialog.Result result = CreateFileSVDialog.Result.of(navRoute);
+                        if (result != null) {
+                            addMedicineImage(result.getFile());
+                        }
+                    });
+        } else if (id == R.id.button_remove_medicine_image) {
+            Context context = mSvProvider.getContext();
+            UiUtils.showConfirmDialog(mNavigator, context.getString(R.string.title_confirm),
+                    context.getString(R.string.confirm_remove_medicine_image),
+                    this::confirmRemoveMedicineImage);
+        } else if (id == R.id.image_medicine_image) {
+            String imageFileName = mMedicineState.getMedicine().imageFileName;
+            if (imageFileName != null && !imageFileName.isEmpty()) {
+                mNavigator.push(Routes.COMMON_IMAGEVIEW,
+                        ImageViewPage.Args.withFile(mFileHelper.getMedicineImage(imageFileName)));
+            }
+        }
+    }
+
+    private void addMedicineImage(File file) {
+        // the replaced image's name is captured before the async copy so the
+        // old files can be deleted once the medicine save commits
+        String oldFileName = mMedicineState.getMedicine().imageFileName;
+        mRxDisposer.add("MedicineDetailPage.addMedicineImage",
+                Single.fromCallable(() -> {
+                    String fileName = UUID.randomUUID().toString() + ".jpg";
+                    Future<File> imageFile = mExecutorService.submit(() ->
+                            mFileHelper.createMedicineImage(Uri.fromFile(file), fileName));
+                    Future<File> thumbnailFile = mExecutorService.submit(() ->
+                            mFileHelper.createMedicineImageThumbnail(Uri.fromFile(file), fileName));
+                    thumbnailFile.get();
+                    imageFile.get();
+                    return fileName;
+                }).subscribeOn(Schedulers.from(mExecutorService))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe((fileName, throwable) -> {
+                    if (throwable != null) {
+                        RxUtils.logError(mLogger, TAG, throwable);
+                    } else {
+                        recordSupersededImageFileName(oldFileName);
+                        mMedicineState.getMedicine().imageFileName = fileName;
+                        renderMedicineImage(fileName);
+                    }
+                }));
+    }
+
+    private void confirmRemoveMedicineImage() {
+        String oldFileName = mMedicineState.getMedicine().imageFileName;
+        mMedicineState.getMedicine().imageFileName = null;
+        renderMedicineImage(null);
+        recordSupersededImageFileName(oldFileName);
+    }
+
+    private void recordSupersededImageFileName(String oldFileName) {
+        if (mSupersededImageFileNames == null
+                || oldFileName == null || oldFileName.isEmpty()) {
+            return;
+        }
+        if (!mSupersededImageFileNames.contains(oldFileName)) {
+            mSupersededImageFileNames.add(oldFileName);
+        }
+    }
+
+    /**
+     * Pair-deletes the superseded image files after the medicine save committed.
+     * Deleting them earlier would leave the DB row (still referencing the old
+     * name until save) pointing at missing files when the page is abandoned
+     * without saving; a superseded list never committed is left for the
+     * startup orphan sweep.
+     */
+    private void deleteSupersededImageFiles() {
+        if (mSupersededImageFileNames == null || mSupersededImageFileNames.isEmpty()) {
+            return;
+        }
+        ArrayList<String> supersededImageFileNames = new ArrayList<>(mSupersededImageFileNames);
+        mSupersededImageFileNames.clear();
+        mExecutorService.execute(() -> {
+            for (String fileName : supersededImageFileNames) {
+                mFileHelper.deleteMedicineImage(fileName);
+            }
+        });
+    }
+
+    private void renderMedicineImage(String imageFileName) {
+        if (mImageViewMedicineImage == null) {
+            return;
+        }
+        if (imageFileName != null && !imageFileName.isEmpty()) {
+            mImageViewMedicineImage.setImageURI(
+                    Uri.fromFile(mFileHelper.getMedicineImageThumbnail(imageFileName)));
+            mImageViewMedicineImage.setVisibility(View.VISIBLE);
+            mButtonRemoveMedicineImage.setVisibility(View.VISIBLE);
+            mButtonAddMedicineImage.setText(R.string.menu_change_medicine_image);
+        } else {
+            mImageViewMedicineImage.setImageDrawable(null);
+            mImageViewMedicineImage.setVisibility(View.GONE);
+            mButtonRemoveMedicineImage.setVisibility(View.GONE);
+            mButtonAddMedicineImage.setText(R.string.menu_add_medicine_image);
         }
     }
 

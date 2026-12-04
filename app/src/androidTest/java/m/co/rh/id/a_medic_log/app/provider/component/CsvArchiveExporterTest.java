@@ -91,7 +91,7 @@ public class CsvArchiveExporterTest {
             assertTrue(profileCsv.content.startsWith("\uFEFFName,John Doe\r\n"));
             assertTrue(profileCsv.content.contains("Description,test about\r\n"));
             assertTrue(notesCsv.content.startsWith("\uFEFFEntry date,Content,Tags\r\n"));
-            assertTrue(medicinesCsv.content.startsWith("\uFEFFName,Description,Note entry date,Reminders\r\n"));
+            assertTrue(medicinesCsv.content.startsWith("\uFEFFName,Description,Note entry date,Reminders,Image file\r\n"));
             assertTrue(intakesCsv.content.startsWith("\uFEFFMedicine,Taken date-time,Description\r\n"));
 
             // assert: RFC-4180 escaping, a field with comma/quote/newline is quoted

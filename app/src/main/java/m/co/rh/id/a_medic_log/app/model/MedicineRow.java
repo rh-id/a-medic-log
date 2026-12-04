@@ -22,6 +22,11 @@ public class MedicineRow implements Serializable {
      * ids of every grouped medicine, the representative id comes first
      */
     public ArrayList<Long> medicineIds;
+    /**
+     * image file name of the first (newest-first) group member that has one,
+     * null when no member of the group has an image
+     */
+    public String imageFileName;
     public int remindersOn;
     public int remindersOff;
     /**

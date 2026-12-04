@@ -253,4 +253,10 @@
     <string name="companion_promo_button_github">Se på GitHub</string>
     <string name="companion_promo_dismiss">Skjul</string>
     <string name="error_no_app_to_open_link">Fant ingen app for å åpne lenken</string>
+    <string name="title_medicine_image">Bilde</string>
+    <string name="menu_add_medicine_image">Legg til bilde</string>
+    <string name="menu_change_medicine_image">Endre bilde</string>
+    <string name="menu_remove_medicine_image">Fjern bilde</string>
+    <string name="confirm_remove_medicine_image">Fjerne legemiddelbildet?</string>
+    <string name="cd_medicine_image">Legemiddelbilde</string>
 </resources>

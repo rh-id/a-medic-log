@@ -119,12 +119,21 @@ public class CreateFileSVDialog extends StatefulViewDialog<Activity> implements 
     @Override
     public void onActivityResult(View currentView, Activity activity, INavigator navigator, int requestCode, int resultCode, Intent data) {
         if (requestCode == REQUEST_CODE_IMAGE_BROWSE && resultCode == Activity.RESULT_OK) {
+            if (data == null || data.getData() == null) {
+                getNavigator().pop();
+                return;
+            }
             Uri fullPhotoUri = data.getData();
             returnResult(fullPhotoUri);
         } else if (requestCode == REQUEST_CODE_TAKE_PHOTO && resultCode == Activity.RESULT_OK) {
             Uri fullPhotoUri = Uri.fromFile(mTempCameraFile);
             returnResult(fullPhotoUri);
             mTempCameraFile = null;
+        } else if (requestCode == REQUEST_CODE_TAKE_PHOTO && resultCode == Activity.RESULT_CANCELED) {
+            if (mTempCameraFile != null) {
+                mTempCameraFile.delete();
+                mTempCameraFile = null;
+            }
         }
     }
 

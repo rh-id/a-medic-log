@@ -253,4 +253,10 @@
     <string name="companion_promo_button_github">Sjå på GitHub</string>
     <string name="companion_promo_dismiss">Gøym</string>
     <string name="error_no_app_to_open_link">Fann ingen app for å opna lenkja</string>
+    <string name="title_medicine_image">Bilete</string>
+    <string name="menu_add_medicine_image">Legg til bilete</string>
+    <string name="menu_change_medicine_image">Endra bilete</string>
+    <string name="menu_remove_medicine_image">Fjern bilete</string>
+    <string name="confirm_remove_medicine_image">Fjerne legemiddelbiletet?</string>
+    <string name="cd_medicine_image">Legemiddelbilete</string>
 </resources>

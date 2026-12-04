@@ -31,6 +31,8 @@ public class FileHelper {
     private File mTempFileRoot;
     private File mNoteAttachmentFileImageParent;
     private File mNoteAttachmentFileThumbnailParent;
+    private File mMedicineImageParent;
+    private File mMedicineImageThumbnailParent;
 
     public FileHelper(Provider provider) {
         mAppContext = provider.getContext().getApplicationContext();
@@ -45,6 +47,10 @@ public class FileHelper {
         mNoteAttachmentFileImageParent.mkdirs();
         mNoteAttachmentFileThumbnailParent = new File(fileDir, "app/note/attachment/image/thumbnail");
         mNoteAttachmentFileThumbnailParent.mkdirs();
+        mMedicineImageParent = new File(fileDir, "app/note/medicine/image");
+        mMedicineImageParent.mkdirs();
+        mMedicineImageThumbnailParent = new File(fileDir, "app/note/medicine/image/thumbnail");
+        mMedicineImageThumbnailParent.mkdirs();
     }
 
     public File createTempFile(String fileName) throws IOException {
@@ -170,6 +176,51 @@ public class FileHelper {
         }
     }
 
+    public File createMedicineImage(Uri content, String fileName) throws IOException {
+        File outFile = new File(mMedicineImageParent, fileName);
+        try {
+            outFile.createNewFile();
+            mImageHelper.copyImage(content, outFile, 1280, 720);
+            return outFile;
+        } catch (Exception e) {
+            outFile.delete();
+            throw e;
+        }
+    }
+
+    public File getMedicineImage(String fileName) {
+        return new File(mMedicineImageParent, fileName);
+    }
+
+    public File createMedicineImageThumbnail(Uri content, String fileName) throws IOException {
+        File outFile = new File(mMedicineImageThumbnailParent, fileName);
+        try {
+            outFile.createNewFile();
+            mImageHelper.copyImage(content, outFile, 320, 180);
+            return outFile;
+        } catch (Exception e) {
+            outFile.delete();
+            throw e;
+        }
+    }
+
+    public File getMedicineImageThumbnail(String fileName) {
+        return new File(mMedicineImageThumbnailParent, fileName);
+    }
+
+    public void deleteMedicineImage(String fileName) {
+        if (fileName != null && !fileName.isEmpty()) {
+            File file = new File(mMedicineImageParent, fileName);
+            file.delete();
+            File thumbnail = new File(mMedicineImageThumbnailParent, fileName);
+            thumbnail.delete();
+        }
+    }
+
+    public File getMedicineImageParent() {
+        return mMedicineImageParent;
+    }
+
     public File createImageTempFile() throws IOException {
         File parent = new File(mTempFileRoot, UUID.randomUUID().toString());
         parent.mkdirs();
@@ -210,6 +261,29 @@ public class FileHelper {
     public void copyToAttachmentDirs(File sourceImage, File sourceThumbnail, String newFileName) throws IOException {
         File imageFile = new File(mNoteAttachmentFileImageParent, newFileName);
         File thumbnailFile = new File(mNoteAttachmentFileThumbnailParent, newFileName);
+        try {
+            copyFile(sourceImage, imageFile);
+            copyFile(sourceThumbnail, thumbnailFile);
+        } catch (IOException e) {
+            imageFile.delete();
+            thumbnailFile.delete();
+            throw e;
+        }
+    }
+
+    /**
+     * Raw copy the source medicine image and thumbnail files into the medicine
+     * image and thumbnail directories using newFileName as the file name.
+     * No re-encoding is done, the bytes are copied as-is.
+     *
+     * @param sourceImage     source file of the full image
+     * @param sourceThumbnail source file of the thumbnail
+     * @param newFileName     new unique file name to use for both the image and the thumbnail
+     * @throws IOException when failed to copy either file
+     */
+    public void copyToMedicineImageDirs(File sourceImage, File sourceThumbnail, String newFileName) throws IOException {
+        File imageFile = new File(mMedicineImageParent, newFileName);
+        File thumbnailFile = new File(mMedicineImageThumbnailParent, newFileName);
         try {
             copyFile(sourceImage, imageFile);
             copyFile(sourceThumbnail, thumbnailFile);
