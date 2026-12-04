@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Uued funktsioonid:
+* Ravimite pildid: iga ravimi juurde saab visuaalseks eristamiseks pildi lisada — meeldetuletustes kuvatakse seda laiendatud pildina ning ravimite lehel, märkuste ridadel ja kiirsisestuses näidatakse pisipilte
+* Kiirsisestus avalehel: vajadusel (PRN) võetavaid ravimeid ilma meeldetuletusteta saab sisestada kahe puudutusega, grupeerituna profiilide kaupa
+
+Parandused:
+* Vastuvõtu vormis kuvatakse võtmise kuupäeva ja kellaaja valideerimisviga nüüd kuupäeva ja kellaaja väljal, mitte kirjelduse juures
+* Järgimise aruanne ja PDF-i raport ei näita enam vajadusel võetavate ravimite puhul, kellel perioodis planeeritud annuseid pole, eksitavat 0%

@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Features:
+* Medicine images: add an image to each medicine for visual identification — reminders show it as an expanded picture, and the Medicines page, note rows and the quick log show thumbnails
+* Quick log on Home: log as-needed (PRN) medicines without reminders in two taps, grouped per profile
+
+Fixes:
+* The validation error for the taken date-time in the intake form now appears on the date-time field instead of the description
+* Adherence report and PDF report no longer show a misleading 0% for as-needed medicines with no scheduled doses in range

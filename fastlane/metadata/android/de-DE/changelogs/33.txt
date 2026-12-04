@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Neuheiten:
+* Medikamentenbilder: jedes Medikament lässt sich zur visuellen Unterscheidung mit einem Bild versehen — Erinnerungen zeigen es als erweitertes Bild, die Medikamente-Seite, Notizzeilen und der Schnell-Eintrag zeigen Vorschauen
+* Schnell-Eintrag auf dem Startbildschirm: Medikamente bei Bedarf (PRN) ohne Erinnerungen lassen sich gruppiert nach Profil mit zwei Fingertipps erfassen
+
+Fehlerbehebungen:
+* Der Validierungsfehler für Einnahme-Datum und -Uhrzeit im Einnahmeformular erscheint nun beim Datums-/Uhrzeit-Feld statt bei der Beschreibung
+* Therapietreue-Bericht und PDF-Bericht zeigen für Medikamente bei Bedarf ohne geplante Dosen im Zeitraum keinen irreführenden 0 % mehr

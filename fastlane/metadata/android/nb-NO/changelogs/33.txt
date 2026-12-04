@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Nyheter:
+* Medisinbilder: legg til et bilde på hver medisin for visuell identifikasjon — påminnelser viser det som et utvidet bilde, og medisinsiden, notatlinjer og hurtigregistrering viser miniatyrbilder
+* Hurtigregistrering på hjemskjermen: registrer medisiner ved behov (PRN) uten påminnelser med to trykk, gruppert per profil
+
+Feilrettinger:
+* Valideringsfeilen for inntakstidspunktet i inntaksskjemaet vises nå på dato- og klokkeslettfeltet i stedet for beskrivelsen
+* Etterlevelsesrapporten og PDF-rapporten viser ikke lenger en villedende 0 % for medisiner ved behov uten planlagte doser i perioden

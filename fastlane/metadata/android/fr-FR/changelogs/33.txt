@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Nouveautés :
+* Images des médicaments : ajoutez une image à chaque médicament pour l'identifier d'un coup d'œil — les rappels l'affichent en image agrandie et la page Médicaments, les lignes de notes et la saisie rapide montrent des vignettes
+* Saisie rapide sur l'accueil : consignez en deux touches les médicaments à prendre si besoin (PRN) sans rappels, regroupés par profil
+
+Corrections :
+* Dans le formulaire de prise, l'erreur de validation de la date et de l'heure de prise s'affiche désormais sur le champ date et heure au lieu de la description
+* Le rapport d'observance et le rapport PDF n'affichent plus un 0 % trompeur pour les médicaments si besoin sans doses programmées sur la période

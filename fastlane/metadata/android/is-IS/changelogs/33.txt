@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Nýjungar:
+* Lyfjamyndir: hægt er að bæta mynd við hvert lyf til að auðkenna það sjónrænt — lyfminningar sýna hana sem stækkaða mynd og lyfjasíðan, minnispunktalínur og flýtiskráning sýna smámyndir
+* Flýtiskráning á heimaskjá: skráðu lyf eftir þörfum (PRN) án lyfminninga með tveimur snertingum, flokkuð eftir sniðum
+
+Villuleiðréttingar:
+* Villuskilaboð um dagsetningu og tíma intöku birtast nú á dagsetningar- og tímasvæðinu í stað minnispunktsins
+* Eftirfylgniskýrslan og PDF-skýrslan sýna ekki lengur villandi 0% fyrir lyf eftir þörfum án áætlaðra skammta í tímabilinu

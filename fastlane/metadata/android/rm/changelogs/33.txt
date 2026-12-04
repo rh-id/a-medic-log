@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Nova funcziuns:
+* Maletgs da medikaments: agiuntar in maletg a mintga medicament per identificar quel visualmain — las erinner mussan el sco maletg extendì, e la pagina da medikaments, las lingias da notas e l'annotaziun svelta mussan miniaturas
+* Annotaziun svelta sin l'ecran principal: registrar medicaments sin basegn (PRN) senza Erinner cun duas smatgadas, gruppads per profil
+
+Correcturas:
+* L'errur da validaziun dal data e temp da prenda cumpara uss sin il champ data e temp empè da la descripziun
+* Il rapport d'observanza ed il rapport PDF mussan betg pli in 0% fallà per medicaments sin basegn senza dosas planisadas en il period

@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Fitur Baru:
+* Gambar obat: tambahkan gambar pada setiap obat untuk identifikasi visual — notifikasi pengingat menampilkannya sebagai gambar yang diperluas, dan Halaman Obat, baris catatan, serta catat cepat menampilkan thumbnail
+* Catat cepat di layar utama: catat obat bila perlu (PRN) tanpa pengingat hanya dengan dua ketukan, dikelompokkan per profil
+
+Perbaikan:
+* Pesan validasi tanggal-waktu minum pada formulir pencatatan kini muncul di kolom tanggal-waktu, bukan di deskripsi
+* Laporan kepatuhan dan laporan PDF tidak lagi menampilkan 0% yang menyesatkan untuk obat bila perlu tanpa dosis terjadwal dalam rentang waktu

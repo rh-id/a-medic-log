@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Nytt:
+* Medisinbilete: legg til eit bilete på kvar medisin for visuell identifikasjon — påminningar viser det som eit utvida bilete, og medisinsida, notatlinjer og snøggregistrering viser miniatyrbilete
+* Snøggregistrering på heimeskjermen: registrer medisinar ved behov (PRN) utan påminningar med to trykk, grupperte per profil
+
+Feilrettingar:
+* Valideringsfeilen for inntakstidspunktet i inntaksskjemaet visast no på dato- og klokkeslettfeltet i staden for skildringa
+* Etterlevnadsrapporten og PDF-rapporten viser ikkje lenger ein villande 0 % for medisinar ved behov utan planlagde dosar i perioden

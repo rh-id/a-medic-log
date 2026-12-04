@@ -1,0 +1,9 @@
+Release 2.5.0+33
+
+Novità:
+* Immagini dei medicinali: aggiungi un'immagine a ogni medicinale per identificarlo a colpo d'occhio — i promemoria la mostrano come immagine estesa e la pagina Medicinali, le righe delle note e la registrazione rapida mostrano le miniature
+* Registrazione rapida nella schermata principale: registra in due tocchi i medicinali al bisogno (PRN) senza promemoria, raggruppati per profilo
+
+Correzioni:
+* Nel modulo di assunzione, l'errore di validazione della data e dell'ora di assunzione ora appare sul campo data e ora invece che sulla descrizione
+* Il report di aderenza e il report PDF non mostrano più un fuorviante 0% per i medicinali al bisogno senza dosi programmate nel periodo
