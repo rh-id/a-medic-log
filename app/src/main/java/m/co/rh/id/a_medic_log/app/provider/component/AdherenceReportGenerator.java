@@ -59,6 +59,19 @@ public class AdherenceReportGenerator {
      * @return one report per requested range, by position
      */
     public ArrayList<AdherenceReport> generate(long profileId, List<Integer> rangeDays) {
+        return generate(profileId, rangeDays, Collections.emptyList());
+    }
+
+    /**
+     * Same as {@link #generate(long, List)} but the ranges listed in
+     * {@code inProgressRangeDays} are calculated in calendar/in-progress mode
+     * (a due dose whose ±3h window is still open and has no intake is
+     * IN_PROGRESS instead of MISSED). All ranges share one catch-up, one
+     * profile lookup and one medicine map; the occurrence and intake queries
+     * re-run per range (each needs its own [from,to] bounds).
+     */
+    public ArrayList<AdherenceReport> generate(long profileId, List<Integer> rangeDays,
+                                               List<Integer> inProgressRangeDays) {
         Date now = new Date();
         // record any occurrences the reminder commands have not yet
         // generated (e.g. doses of the last hours since the last app run),
@@ -92,8 +105,11 @@ public class AdherenceReportGenerator {
                             profileId,
                             from - AdherenceCalculator.WINDOW_MILLIS,
                             to + AdherenceCalculator.WINDOW_MILLIS);
+            boolean inProgressMode = inProgressRangeDays != null
+                    && inProgressRangeDays.contains(rangeDay);
             reports.add(AdherenceCalculator.calculate(profileId, rangeDay, now,
-                    occurrencesInRange, intakesInRangeWidened, medicineMap, profile));
+                    occurrencesInRange, intakesInRangeWidened, medicineMap, profile,
+                    AdherenceCalculator.WINDOW_MILLIS, inProgressMode));
         }
         return reports;
     }

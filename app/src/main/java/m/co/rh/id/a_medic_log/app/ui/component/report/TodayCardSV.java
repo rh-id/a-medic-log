@@ -234,9 +234,9 @@ public class TodayCardSV extends StatefulView<Activity> implements RequireNaviga
         MaterialTextView textDetail = rowView.findViewById(R.id.text_today_detail);
         int colorRes;
         if (status.status == TodayStatus.STATUS_MISSED) {
-            colorRes = R.color.adherence_missed;
+            colorRes = R.color.adherence_dot_missed;
         } else if (status.status == TodayStatus.STATUS_IN_PROGRESS) {
-            colorRes = R.color.adherence_taken;
+            colorRes = R.color.adherence_dot_taken;
         } else {
             colorRes = R.color.today_done;
         }

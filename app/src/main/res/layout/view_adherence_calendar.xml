@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/text_margin"
+    android:paddingTop="@dimen/text_margin"
+    android:paddingEnd="@dimen/text_margin"
+    android:paddingBottom="@dimen/text_margin">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_previous"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/adherence_previous"
+            android:padding="0dp"
+            android:text="@string/adherence_previous_year_short" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_period_label"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAllCaps="false"
+            tools:text="March 2026" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_next"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/adherence_next"
+            android:padding="0dp"
+            android:text="@string/adherence_next_year_short" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_today"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:text="@string/adherence_today" />
+    </LinearLayout>
+
+    <!-- Bounded, independently scrolling sibling of the summary NestedScrollView. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/calendar_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:nestedScrollingEnabled="true"
+        android:clipToPadding="false" />
+
+</LinearLayout>

@@ -216,6 +216,12 @@ Expected doses are snapshotted: `MedicineRepository` records every scheduled dos
 
 The report pairs each expected dose with the intakes logged for the same medicine: an intake within ±3 hours of the scheduled time counts the dose as **taken** (matching runs over the whole range, so a 23:00 dose taken at 01:00 still counts), otherwise the dose is **missed**. Intakes that match no expected dose — as-needed/PRN use — are shown as **extra** and never change the percentage. The ±3-hour window is a fixed, documented constant.
 
+**Adherence is logged adherence, not confirmation of ingestion.** Taken/missed/extra are derived from the dose diary the user records in the app; there is no independent verification that a medicine was actually swallowed. The month grid and year heatmap make the same distinction: a day whose due dose is still inside its ±3-hour window with no intake yet is shown as *in progress* (neutral), not as confirmed taken or missed.
+
+### Adherence calendar
+
+The Adherence page also offers a month grid (tap a day for the per-medicine expected-vs-taken breakdown with scheduled and logged times). A day is **partial** when it has both a taken and a missed dose; extra (as-needed) intakes are a separate annotation and never drive the day's colour. Month navigation supports previous/next, a month picker and a Today shortcut, backed by a year of per-day data so navigating months is instant. The calendar and the day detail are computed from one full-range calculation, so cross-midnight matches and boundary extras are explained identically in both views.
+
 ### Notification permission (Android 13+)
 
 From Android 13, posting reminders requires the `POST_NOTIFICATIONS` runtime permission. The app handles it without ever blocking a save: an in-app rationale dialog explains the request before the system dialog appears (offered once per app start until confirmed; the system dialog itself fires at most once per install). Saving a new reminder or re-enabling one asks contextually while Android still allows it. A **Settings → Notifications** row shows the current grant status and offers recovery (in-place re-request or a shortcut to the system notification settings). Internally, `NotificationPermissionGate` holds the pure, unit-tested decision logic and persists the asked-flag when the system dialog fires, while `NotificationPermissionController` owns the launch-time flow from `MainActivity`'s unlocked resume, deferring the dialog until navigation has settled on the home route.

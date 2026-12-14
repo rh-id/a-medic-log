@@ -13,6 +13,8 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textview.MaterialTextView;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -46,6 +48,7 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
     private static final String TAG = AdherenceReportSV.class.getName();
     public static final int RANGE_7_DAYS = 7;
     public static final int RANGE_30_DAYS = 30;
+    public static final int RANGE_365_DAYS = 365;
 
     private long mProfileId;
     private int mRangeDays;
@@ -62,6 +65,9 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
     private transient MedicineChangeNotifier mMedicineChangeNotifier;
     private transient ProfileChangeNotifier mProfileChangeNotifier;
     private transient AdherenceReportAdapter mAdherenceReportAdapter;
+    private AdherenceCalendarSV mAdherenceCalendarSV;
+    private transient List<AdherenceReport> mLoadedReports;
+    private String mSelectedProfileName;
     // View related
     private transient LinearLayout mContainerProfilePicker;
     private transient MaterialButton mButtonSelectProfile;
@@ -72,6 +78,7 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
 
     public AdherenceReportSV() {
         mRangeDays = RANGE_7_DAYS;
+        mAdherenceCalendarSV = new AdherenceCalendarSV();
     }
 
     @Override
@@ -106,6 +113,9 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
         mContainerProfilePicker = rootLayout.findViewById(R.id.container_profile_picker);
         mButtonSelectProfile = rootLayout.findViewById(R.id.button_select_profile);
         mButtonSelectProfile.setOnClickListener(view -> showProfileSelectPage());
+        ViewGroup containerCalendar = rootLayout.findViewById(R.id.container_adherence_calendar);
+        mAdherenceCalendarSV.init(mNavigator, mSvProvider);
+        containerCalendar.addView(mAdherenceCalendarSV.buildView(activity, containerCalendar));
         RecyclerView recyclerView = rootLayout.findViewById(R.id.recyclerView);
         recyclerView.setAdapter(mAdherenceReportAdapter);
         recyclerView.addItemDecoration(new DividerItemDecoration(activity,
@@ -124,7 +134,8 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
                     ? RANGE_30_DAYS : RANGE_7_DAYS;
             if (newRangeDays != mRangeDays) {
                 mRangeDays = newRangeDays;
-                load();
+                // both summaries came from the same fetch, no reload needed
+                updateReports();
             }
         });
         mRxDisposer
@@ -151,6 +162,13 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
                                 .debounce(700, TimeUnit.MILLISECONDS)
                                 .observeOn(Schedulers.from(mExecutorService))
                                 .subscribe(profileState -> loadProfiles()));
+        // reBuildAllRoute re-runs createView WITHOUT provideComponent: restore
+        // everything the instance already holds (reports, profile name) or the
+        // rebuilt page renders empty until the next notifier event
+        if (mSelectedProfileName != null) {
+            mButtonSelectProfile.setText(mSelectedProfileName);
+        }
+        updateReports();
         return rootLayout;
     }
 
@@ -166,18 +184,34 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
                 });
     }
 
+    /**
+     * One fetch serves both summaries and the 365-day calendar. Only the
+     * calendar range uses in-progress mode; the 7/30 summaries keep their
+     * historical semantics. The catch-up and all DB reads run once.
+     */
     private void load() {
         mRxDisposer
                 .add("AdherenceReportSV_load",
-                        mGetAdherenceReportCmd.get().execute(mProfileId, mRangeDays)
+                        mGetAdherenceReportCmd.get().execute(mProfileId,
+                                Arrays.asList(RANGE_7_DAYS, RANGE_30_DAYS, RANGE_365_DAYS),
+                                Collections.singletonList(RANGE_365_DAYS))
                                 .observeOn(AndroidSchedulers.mainThread())
-                                .subscribe((adherenceReport, throwable) -> {
+                                .subscribe((reports, throwable) -> {
                                     if (throwable != null) {
                                         RxUtils.logError(mLogger, TAG, throwable);
                                         return;
                                     }
-                                    updateReport(adherenceReport);
+                                    mLoadedReports = reports;
+                                    updateReports();
                                 }));
+    }
+
+    private void updateReports() {
+        if (mLoadedReports == null || mLoadedReports.size() < 3) {
+            return;
+        }
+        updateReport(mLoadedReports.get(mRangeDays == RANGE_30_DAYS ? 1 : 0));
+        mAdherenceCalendarSV.setDays(mLoadedReports.get(2).daily);
     }
 
     /**
@@ -221,6 +255,7 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
         boolean hasProfiles = selectedProfile != null;
         mContainerProfilePicker.setVisibility(hasProfiles ? View.VISIBLE : View.GONE);
         if (hasProfiles) {
+            mSelectedProfileName = selectedProfile.name;
             mButtonSelectProfile.setText(selectedProfile.name);
         }
         load();
@@ -231,6 +266,7 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
             return;
         }
         mProfileId = profile.id == null ? 0 : profile.id;
+        mSelectedProfileName = profile.name;
         if (mButtonSelectProfile != null) {
             mButtonSelectProfile.setText(profile.name);
         }
@@ -280,5 +316,11 @@ public class AdherenceReportSV extends StatefulView<Activity> implements Require
         mContainerProfilePicker = null;
         mButtonSelectProfile = null;
         mAdherenceReportAdapter = null;
+        mLoadedReports = null;
+        mSelectedProfileName = null;
+        if (mAdherenceCalendarSV != null) {
+            mAdherenceCalendarSV.dispose(activity);
+            mAdherenceCalendarSV = null;
+        }
     }
 }

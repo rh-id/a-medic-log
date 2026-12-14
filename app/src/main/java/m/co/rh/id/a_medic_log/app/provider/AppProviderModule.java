@@ -33,6 +33,8 @@ import m.co.rh.id.a_medic_log.app.provider.notifier.NoteAttachmentFileChangeNoti
 import m.co.rh.id.a_medic_log.app.provider.notifier.NoteChangeNotifier;
 import m.co.rh.id.a_medic_log.app.provider.notifier.NoteTagChangeNotifier;
 import m.co.rh.id.a_medic_log.app.provider.notifier.ProfileChangeNotifier;
+import m.co.rh.id.a_medic_log.app.ui.component.report.AdherenceDayDetailSVDialog;
+import m.co.rh.id.a_medic_log.app.ui.component.report.AdherenceMonthPickerSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.page.AdherencePage;
 import m.co.rh.id.a_medic_log.app.ui.page.DonationsPage;
 import m.co.rh.id.a_medic_log.app.ui.page.HomePage;
@@ -135,6 +137,10 @@ public class AppProviderModule implements ProviderModule {
         navMap.put(Routes.MEDICINES_PAGE, (args, activity) -> new MedicinesPage());
         navMap.put(Routes.MEDICINE_INTAKE_DETAIL_PAGE, (args, activity) -> new MedicineIntakeDetailPage());
         navMap.put(Routes.ADHERENCE_PAGE, (args, activity) -> new AdherencePage());
+        navMap.put(Routes.ADHERENCE_DAY_DETAIL_DIALOG,
+                (args, activity) -> new AdherenceDayDetailSVDialog());
+        navMap.put(Routes.ADHERENCE_MONTH_PICKER_DIALOG,
+                (args, activity) -> new AdherenceMonthPickerSVDialog());
         navMap.put(Routes.COMMON_CREATE_FILE_DIALOG, (args, activity) -> new CreateFileSVDialog());
         navMap.put(Routes.COMMON_IMAGEVIEW, (args, activity) -> new ImageViewPage());
         navMap.put(Routes.COMMON_PDF_RANGE_DIALOG, (args, activity) -> new PdfReportRangeSVDialog());

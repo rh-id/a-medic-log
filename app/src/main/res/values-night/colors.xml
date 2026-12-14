@@ -3,8 +3,19 @@
     <color name="daynight_gray_700_white">@color/white</color>
     <color name="daynight_white_black">@color/black</color>
     <color name="daynight_black_white">@color/white</color>
-    <color name="adherence_taken">#66BB6A</color>
-    <color name="adherence_missed">#EF5350</color>
+    <color name="adherence_taken">#2E7D32</color>
+    <color name="adherence_missed">#C62828</color>
+    <color name="adherence_partial">#BF360C</color>
+    <color name="adherence_extra">#1565C0</color>
+    <color name="adherence_neutral">#616161</color>
+    <color name="adherence_cell_empty">#424242</color>
+    <!-- Original bar-chart hues kept so the existing chart is visually unchanged. -->
+    <color name="adherence_bar_taken">#66BB6A</color>
+    <color name="adherence_bar_missed">#EF5350</color>
+    <!-- Home Today-card status dots keep their original hues (no text on the
+         dot, so the darker accessible text hues are not needed there). -->
+    <color name="adherence_dot_taken">#66BB6A</color>
+    <color name="adherence_dot_missed">#EF5350</color>
     <color name="today_done">#757575</color>
     <color name="dynamic_primary_variant">@color/m3_sys_color_dynamic_dark_primary</color>
     <color name="dynamic_secondary_variant">@color/m3_sys_color_dynamic_dark_secondary</color>

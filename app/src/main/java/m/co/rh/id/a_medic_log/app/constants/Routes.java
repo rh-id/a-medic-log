@@ -20,6 +20,8 @@ public class Routes {
     public static final String MEDICINES_PAGE = "/medicines";
     public static final String MEDICINE_INTAKE_DETAIL_PAGE = "/medicineIntakes/detail";
     public static final String ADHERENCE_PAGE = "/adherence";
+    public static final String ADHERENCE_DAY_DETAIL_DIALOG = "/adherence/dayDetailDialog";
+    public static final String ADHERENCE_MONTH_PICKER_DIALOG = "/adherence/monthPickerDialog";
     public static final String COMMON_CREATE_FILE_DIALOG = "/common/createFileDialog";
     public static final String COMMON_IMAGEVIEW = "/common/imageView";
     public static final String COMMON_PDF_RANGE_DIALOG = "/common/pdfRangeDialog";

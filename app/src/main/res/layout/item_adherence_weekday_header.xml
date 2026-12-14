@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <!-- One weighted label per grid column so the weekday names line up with
+         the day cells below, starting at the locale's first day of week. -->
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_weekday_0"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="12sp"
+        tools:text="Mo" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_weekday_1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="12sp"
+        tools:text="Tu" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_weekday_2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="12sp"
+        tools:text="We" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_weekday_3"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="12sp"
+        tools:text="Th" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_weekday_4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="12sp"
+        tools:text="Fr" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_weekday_5"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="12sp"
+        tools:text="Sa" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_weekday_6"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="12sp"
+        tools:text="Su" />
+
+</LinearLayout>

@@ -431,4 +431,115 @@ public class AdherenceCalculatorTest {
         assertEquals("medicine B", reportB.perMedicine.get(0).medicineName);
         assertEquals("profile B", reportB.perMedicine.get(0).profileName);
     }
+
+    private static AdherenceReport calculateInProgress(int rangeDays, Date now,
+                                                       List<MedicineDoseOccurrence> occurrences,
+                                                       List<MedicineIntake> intakes) {
+        Profile profile = new Profile();
+        profile.id = 1L;
+        profile.name = "test profile";
+        Map<Long, Medicine> medicineMap = new HashMap<>();
+        medicineMap.put(1L, medicine(1L, 1L, "test medicine"));
+        return AdherenceCalculator.calculate(1L, rangeDays, now,
+                occurrences, intakes, medicineMap, profile,
+                AdherenceCalculator.WINDOW_MILLIS, true);
+    }
+
+    @Test
+    public void inProgressMode_dueDoseInsideWindow_isInProgress_matchingDetailParity() {
+        // 08:00 dose, now 09:00 -> window (08:00..11:00) still open, no intake
+        Date now = date(7, 9, 0);
+        List<MedicineDoseOccurrence> occurrences = Collections.singletonList(
+                occurrence(1L, 1L, date(7, 8, 0)));
+
+        AdherenceReport calendar = calculateInProgress(1, now, occurrences, Collections.emptyList());
+        AdherenceReport.DailyCount day = calendar.daily.get(0);
+        assertEquals(0, day.taken);
+        assertEquals(0, day.missed);
+        assertEquals(1, day.inProgress);
+        assertEquals(AdherenceReport.DayMarker.IN_PROGRESS, day.marker());
+        assertEquals(1, day.details.size());
+        assertEquals(AdherenceReport.DetailStatus.IN_PROGRESS, day.details.get(0).status);
+        assertEquals(date(7, 8, 0).getTime(), day.details.get(0).scheduledTimeMillis);
+        assertTrue(day.hasData());
+
+        // legacy semantics are unchanged: the same dose is simply MISSED
+        AdherenceReport legacy = calculate(1L, 1, now, occurrences, Collections.emptyList());
+        assertEquals(0, legacy.daily.get(0).inProgress);
+        assertEquals(1, legacy.daily.get(0).missed);
+        assertEquals(AdherenceReport.DetailStatus.MISSED, legacy.daily.get(0).details.get(0).status);
+    }
+
+    @Test
+    public void crossMidnight_calendarDetail_isFromTheSameFullRangeCalculation() {
+        // 23:00 dose taken at 01:00 the next day: both the cell marker and the
+        // detail row attribute the take to the occurrence's day (Sep 7)
+        Date now = date(13, 12, 0);
+        List<MedicineDoseOccurrence> occurrences = Collections.singletonList(
+                occurrence(1L, 1L, date(7, 23, 0)));
+        List<MedicineIntake> intakes = Collections.singletonList(
+                intake(1L, date(8, 1, 0)));
+
+        AdherenceReport calendar = calculateInProgress(7, now, occurrences, intakes);
+        AdherenceReport.DailyCount day = calendar.daily.get(0);
+        assertEquals(AdherenceReport.DayMarker.TAKEN, day.marker());
+        assertEquals(1, day.details.size());
+        AdherenceReport.DayMedicineDetail detail = day.details.get(0);
+        assertEquals(AdherenceReport.DetailStatus.TAKEN, detail.status);
+        assertEquals(date(7, 23, 0).getTime(), detail.scheduledTimeMillis);
+        assertEquals(date(8, 1, 0).getTime(), detail.takenTimeMillis.longValue());
+        // the following day has no row at all: the intake was consumed
+        assertTrue(calendar.daily.get(1).details.isEmpty());
+        assertEquals(0, calendar.daily.get(1).extra);
+    }
+
+    @Test
+    public void boundaryExtraAndNoData_calendarMarkerNeutral_withExtraBadge() {
+        Date now = date(13, 23, 30);
+        // occurrence Sep 13 23:00 taken at Sep 14 01:00 (widened, still matches)
+        List<MedicineDoseOccurrence> occurrences = Collections.singletonList(
+                occurrence(1L, 1L, date(13, 23, 0)));
+        List<MedicineIntake> intakes = Arrays.asList(
+                intake(1L, date(14, 1, 0)),
+                intake(1L, date(9, 15, 0))); // unscheduled -> EXTRA on Sep 9
+
+        AdherenceReport calendar = calculateInProgress(7, now, occurrences, intakes);
+        AdherenceReport.DailyCount lastDay = calendar.daily.get(6);
+        assertEquals(AdherenceReport.DayMarker.TAKEN, lastDay.marker());
+        assertEquals(0, lastDay.extra);
+        assertEquals(1, lastDay.details.size());
+
+        AdherenceReport.DailyCount extraDay = calendar.daily.get(2); // Sep 9
+        assertEquals(0, extraDay.taken);
+        assertEquals(0, extraDay.missed);
+        assertEquals(1, extraDay.extra);
+        assertEquals(AdherenceReport.DayMarker.NONE, extraDay.marker());
+        assertTrue(extraDay.hasExtra());
+        assertEquals(1, extraDay.details.size());
+        assertEquals(AdherenceReport.DetailStatus.EXTRA, extraDay.details.get(0).status);
+        assertEquals(date(9, 15, 0).getTime(), extraDay.details.get(0).takenTimeMillis.longValue());
+
+        // a day with no data at all is neutral, not "missed"
+        AdherenceReport.DailyCount emptyDay = calendar.daily.get(3); // Sep 10
+        assertEquals(AdherenceReport.DayMarker.NONE, emptyDay.marker());
+        assertFalse(emptyDay.hasData());
+        assertTrue(emptyDay.details.isEmpty());
+    }
+
+    @Test
+    public void mixedDay_calendarMarkerIsPartial() {
+        Date now = date(13, 12, 0);
+        List<MedicineDoseOccurrence> occurrences = Arrays.asList(
+                occurrence(1L, 1L, date(7, 8, 0)),
+                occurrence(1L, 1L, date(7, 20, 0)));
+        List<MedicineIntake> intakes = Collections.singletonList(
+                intake(1L, date(7, 8, 5)));
+
+        AdherenceReport calendar = calculateInProgress(7, now, occurrences, intakes);
+        AdherenceReport.DailyCount day = calendar.daily.get(0);
+        assertEquals(1, day.taken);
+        assertEquals(1, day.missed);
+        assertEquals(AdherenceReport.DayMarker.PARTIAL, day.marker());
+        assertEquals(2, day.details.size());
+    }
 }

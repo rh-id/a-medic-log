@@ -8,7 +8,7 @@
 - base: `BaseProviderModule` = WeightedThreadPool (maxWeight 5, concurrent-utils), single-thread ScheduledExecutorService, main Handler, `CompositeLogger` (Android+File+Toast), FileHelper. `DatabaseProviderModule` = Room + each of 10 DAOs registered individually (deliberate, decoupled from AppDatabase) + 5 repositories lazy.
 
 ## Navigation
-- Routes = plain strings in `app/constants/Routes.java` (`"splash"`, `"/"` = home, `/settings`, `/profiles*`, `/notes*`, `/medicines*`, `/medicineIntakes*`, `/common/*Dialog`); registered in navMap inside `AppProviderModule.getNavigator()` as `(args, activity) -> new XxxPage()` lambdas + merged `NavExtDialogConfig`.
+- Routes = plain strings in `app/constants/Routes.java` (`"splash"`, `"/"` = home, `/settings`, `/profiles*`, `/notes*`, `/medicines*`, `/medicineIntakes*`, `/adherence*` (`/adherence/dayDetailDialog`, `/adherence/monthPickerDialog`), `/common/*Dialog`); registered in navMap inside `AppProviderModule.getNavigator()` as `(args, activity) -> new XxxPage()` lambdas + merged `NavExtDialogConfig`.
 - EXCEPTION: `LicensesPage`, `LogPage` pushed with inline anonymous factories — grep `mNavigator.push((args` before assuming a page is in `Routes`.
 - `MainActivity`: back → `navigator.onBackPressed()`; `onActivityResult` forwarded; declares ALL `configChanges` — night-mode/locale change triggers debounced (100ms BehaviorSubject) `navigator.reBuildAllRoute()`, NOT activity recreation. `processNotification(intent)` on create + `onNewIntent`.
 - `SplashPage` replaces to next route after 1000ms; `HomePage` = DrawerLayout root + quick-add.

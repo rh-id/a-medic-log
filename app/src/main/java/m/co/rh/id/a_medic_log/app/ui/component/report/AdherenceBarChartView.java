@@ -49,10 +49,10 @@ public class AdherenceBarChartView extends View {
         super(context, attrs, defStyleAttr);
         mTakenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         mTakenPaint.setStyle(Paint.Style.FILL);
-        mTakenPaint.setColor(ContextCompat.getColor(context, R.color.adherence_taken));
+        mTakenPaint.setColor(ContextCompat.getColor(context, R.color.adherence_bar_taken));
         mMissedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         mMissedPaint.setStyle(Paint.Style.FILL);
-        mMissedPaint.setColor(ContextCompat.getColor(context, R.color.adherence_missed));
+        mMissedPaint.setColor(ContextCompat.getColor(context, R.color.adherence_bar_missed));
         mLabelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         mLabelPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
                 LABEL_TEXT_SIZE_SP, getResources().getDisplayMetrics()));

@@ -31,6 +31,12 @@ import m.co.rh.id.a_medic_log.base.entity.Profile;
  * excluded from both taken and missed. Intakes of the same medicine that
  * remained unconsumed after matching inside [rangeStart, rangeEnd] count as
  * EXTRA (attributed to the intake's day) but never affect the percentages.
+ * <p>
+ * A single matching pass emits both the per-day counts/markers and the
+ * per-day/per-medicine detail rows used by the calendar and its day dialog.
+ * The calendar's in-progress mode classifies a due dose whose window is still
+ * open and has no intake as IN_PROGRESS instead of MISSED; the legacy 7/30/PDF
+ * reports keep their original semantics.
  */
 public final class AdherenceCalculator {
 
@@ -91,17 +97,37 @@ public final class AdherenceCalculator {
                                             Map<Long, Medicine> medicineMap,
                                             Profile selectedProfile) {
         return calculate(profileId, rangeDays, now, occurrencesInRange,
-                intakesInRangeWidened, medicineMap, selectedProfile, WINDOW_MILLIS);
+                intakesInRangeWidened, medicineMap, selectedProfile, WINDOW_MILLIS, false);
     }
 
     /**
-     * Overload with an explicit matching window for testability
+     * Overload with an explicit matching window for testability. Legacy mode:
+     * a due dose with no intake is MISSED even while its window is still open.
      */
     public static AdherenceReport calculate(long profileId, int rangeDays, Date now,
                                             List<MedicineDoseOccurrence> occurrencesInRange,
                                             List<MedicineIntake> intakesInRangeWidened,
                                             Map<Long, Medicine> medicineMap,
                                             Profile selectedProfile, long windowMillis) {
+        return calculate(profileId, rangeDays, now, occurrencesInRange,
+                intakesInRangeWidened, medicineMap, selectedProfile, windowMillis, false);
+    }
+
+    /**
+     * Full overload. When {@code inProgressMode} is true, a dose that is due
+     * (scheduled ≤ now) but whose ±{@code windowMillis} matching window is still
+     * open and has no intake is classified IN_PROGRESS instead of MISSED, and
+     * future doses are excluded as usual. This mode is used only by the
+     * calendar/heatmap and its day-detail dialog, so both read the very same
+     * day cells and detail rows. The legacy 7/30/PDF reports keep their
+     * semantics by passing false.
+     */
+    public static AdherenceReport calculate(long profileId, int rangeDays, Date now,
+                                            List<MedicineDoseOccurrence> occurrencesInRange,
+                                            List<MedicineIntake> intakesInRangeWidened,
+                                            Map<Long, Medicine> medicineMap,
+                                            Profile selectedProfile, long windowMillis,
+                                            boolean inProgressMode) {
         AdherenceReport report = new AdherenceReport();
         report.rangeDays = rangeDays;
 
@@ -169,7 +195,7 @@ public final class AdherenceCalculator {
             medicineAdherence.medicineId = medicine.id;
             medicineAdherence.medicineName = medicine.name;
             medicineAdherence.profileName = selectedProfile == null ? null : selectedProfile.name;
-            matchMedicine(occurrences, intakes, now, windowMillis,
+            matchMedicine(occurrences, intakes, now, windowMillis, inProgressMode,
                     rangeStartMillis, rangeEndMillis, medicineAdherence, dailyMap);
             if (medicineAdherence.taken == 0 && medicineAdherence.missed == 0
                     && medicineAdherence.extra == 0) {
@@ -201,9 +227,16 @@ public final class AdherenceCalculator {
      * so cross-midnight intakes attribute to the occurrence's day. Remaining
      * unconsumed intakes inside [rangeStartMillis, rangeEndMillis] count as
      * EXTRA on the intake's day; the widened fetch bounds never count as extra.
+     * <p>
+     * The SAME pass fills per-day detail rows for the calendar and its day
+     * dialog. In in-progress mode a due dose whose window is still open and
+     * that has no intake is IN_PROGRESS instead of MISSED (but is still shown
+     * as a detail row), so the heatmap marker and the dialog agree by
+     * construction. Legacy mode keeps the historical MISSED semantics.
      */
     private static void matchMedicine(List<MedicineDoseOccurrence> occurrences,
                                       List<MedicineIntake> intakes, Date now, long windowMillis,
+                                      boolean inProgressMode,
                                       long rangeStartMillis, long rangeEndMillis,
                                       AdherenceReport.MedicineAdherence medicineAdherence,
                                       Map<Long, AdherenceReport.DailyCount> dailyMap) {
@@ -212,6 +245,7 @@ public final class AdherenceCalculator {
         List<MedicineIntake> sortedIntakes = new ArrayList<>(intakes);
         sortedIntakes.sort(Comparator.comparing(o -> o.takenDateTime));
         boolean[] consumed = new boolean[sortedIntakes.size()];
+        long nowMillis = now.getTime();
         for (MedicineDoseOccurrence occurrence : sortedOccurrences) {
             // occurrences after now are not yet due, excluded from taken/missed
             if (occurrence.scheduledDateTime.after(now)) {
@@ -233,15 +267,32 @@ public final class AdherenceCalculator {
             AdherenceReport.DailyCount dailyCount = dailyMap.get(
                     startOfDayMillis(occurrence.scheduledDateTime));
             if (nearestIdx != -1 && nearestDiff <= windowMillis) {
+                MedicineIntake takenIntake = sortedIntakes.get(nearestIdx);
                 consumed[nearestIdx] = true;
                 medicineAdherence.taken++;
                 if (dailyCount != null) {
                     dailyCount.taken++;
+                    addDetail(dailyCount, medicineAdherence,
+                            occurrence.scheduledDateTime.getTime(), takenIntake.takenDateTime.getTime(),
+                            AdherenceReport.DetailStatus.TAKEN);
+                }
+            } else if (inProgressMode
+                    && nowMillis <= occurrence.scheduledDateTime.getTime() + windowMillis) {
+                // the matching window of this due dose is still open: it can
+                // still be taken, so it is neither missed nor a confirmed take
+                if (dailyCount != null) {
+                    dailyCount.inProgress++;
+                    addDetail(dailyCount, medicineAdherence,
+                            occurrence.scheduledDateTime.getTime(), null,
+                            AdherenceReport.DetailStatus.IN_PROGRESS);
                 }
             } else {
                 medicineAdherence.missed++;
                 if (dailyCount != null) {
                     dailyCount.missed++;
+                    addDetail(dailyCount, medicineAdherence,
+                            occurrence.scheduledDateTime.getTime(), null,
+                            AdherenceReport.DetailStatus.MISSED);
                 }
             }
         }
@@ -262,10 +313,25 @@ public final class AdherenceCalculator {
             AdherenceReport.DailyCount dailyCount = dailyMap.get(startOfDayMillis(takenDateTime));
             if (dailyCount != null) {
                 dailyCount.extra++;
+                addDetail(dailyCount, medicineAdherence, 0L, takenMillis,
+                        AdherenceReport.DetailStatus.EXTRA);
             }
         }
         medicineAdherence.adherencePercent =
                 percent(medicineAdherence.taken, medicineAdherence.missed);
+    }
+
+    private static void addDetail(AdherenceReport.DailyCount dailyCount,
+                                  AdherenceReport.MedicineAdherence medicineAdherence,
+                                  long scheduledTimeMillis, Long takenTimeMillis,
+                                  AdherenceReport.DetailStatus status) {
+        AdherenceReport.DayMedicineDetail detail = new AdherenceReport.DayMedicineDetail();
+        detail.medicineId = medicineAdherence.medicineId;
+        detail.medicineName = medicineAdherence.medicineName;
+        detail.scheduledTimeMillis = scheduledTimeMillis;
+        detail.takenTimeMillis = takenTimeMillis;
+        detail.status = status;
+        dailyCount.details.add(detail);
     }
 
     private static int percent(int taken, int missed) {

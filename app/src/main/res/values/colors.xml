@@ -14,8 +14,20 @@
     <color name="daynight_gray_700_white">@color/gray_700</color>
     <color name="daynight_white_black">@color/white</color>
     <color name="daynight_black_white">@color/black</color>
-    <color name="adherence_taken">#4CAF50</color>
-    <color name="adherence_missed">#F44336</color>
+    <!-- Accessible semantic hues: white glyphs/text on these fills reach >=4.5:1. -->
+    <color name="adherence_taken">#2E7D32</color>
+    <color name="adherence_missed">#C62828</color>
+    <color name="adherence_partial">#BF360C</color>
+    <color name="adherence_extra">#1565C0</color>
+    <color name="adherence_neutral">#616161</color>
+    <color name="adherence_cell_empty">#E0E0E0</color>
+    <!-- Original bar-chart hues kept so the existing chart is visually unchanged. -->
+    <color name="adherence_bar_taken">#4CAF50</color>
+    <color name="adherence_bar_missed">#F44336</color>
+    <!-- Home Today-card status dots keep their original hues (no text on the
+         dot, so the darker accessible text hues are not needed there). -->
+    <color name="adherence_dot_taken">#4CAF50</color>
+    <color name="adherence_dot_missed">#F44336</color>
     <color name="today_done">#9E9E9E</color>
     <color name="dynamic_primary_variant">@color/m3_sys_color_dynamic_light_primary</color>
     <color name="dynamic_secondary_variant">@color/m3_sys_color_dynamic_light_secondary</color>
