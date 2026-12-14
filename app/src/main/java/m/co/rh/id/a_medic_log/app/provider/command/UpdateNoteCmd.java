@@ -2,7 +2,7 @@ package m.co.rh.id.a_medic_log.app.provider.command;
 
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
 import m.co.rh.id.aprovider.Provider;
 
 public class UpdateNoteCmd extends NewNoteCmd {

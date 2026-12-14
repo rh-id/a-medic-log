@@ -36,8 +36,8 @@ import m.co.rh.id.a_medic_log.base.entity.NoteTag;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
 import m.co.rh.id.a_medic_log.base.room.DbMigration;
 import m.co.rh.id.a_medic_log.base.room.converter.LinkedHashSetConverter;
-import m.co.rh.id.a_medic_log.base.state.MedicineState;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
+import m.co.rh.id.a_medic_log.base.model.MedicineState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
 
 @RunWith(AndroidJUnit4.class)
 public class NoteDaoTest {

@@ -52,10 +52,10 @@ import m.co.rh.id.a_medic_log.base.entity.NoteTag;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
 import m.co.rh.id.a_medic_log.base.provider.FileHelper;
 import m.co.rh.id.a_medic_log.base.repository.MedicineRepository;
-import m.co.rh.id.a_medic_log.base.state.MedicineState;
-import m.co.rh.id.a_medic_log.base.state.NoteAttachmentState;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
-import m.co.rh.id.a_medic_log.base.state.ProfileState;
+import m.co.rh.id.a_medic_log.base.model.MedicineState;
+import m.co.rh.id.a_medic_log.base.model.NoteAttachmentState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
+import m.co.rh.id.a_medic_log.base.model.ProfileState;
 import m.co.rh.id.alogger.ILogger;
 import m.co.rh.id.aprovider.Provider;
 

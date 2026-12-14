@@ -12,7 +12,7 @@ import io.reactivex.rxjava3.subjects.BehaviorSubject;
 import m.co.rh.id.a_medic_log.R;
 import m.co.rh.id.a_medic_log.base.entity.NoteAttachment;
 import m.co.rh.id.a_medic_log.base.repository.NoteRepository;
-import m.co.rh.id.a_medic_log.base.state.NoteAttachmentState;
+import m.co.rh.id.a_medic_log.base.model.NoteAttachmentState;
 import m.co.rh.id.aprovider.Provider;
 import m.co.rh.id.aprovider.ProviderValue;
 

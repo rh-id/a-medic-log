@@ -30,7 +30,7 @@ import m.co.rh.id.a_medic_log.app.ui.component.note.detail.NoteAttachmentSection
 import m.co.rh.id.a_medic_log.app.ui.component.note.detail.NoteTagSection;
 import m.co.rh.id.a_medic_log.app.util.SimpleTextWatcher;
 import m.co.rh.id.a_medic_log.base.repository.NoteRepository;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
 import m.co.rh.id.anavigator.NavRoute;
 import m.co.rh.id.anavigator.annotation.NavInject;
 import m.co.rh.id.anavigator.extension.dialog.ui.NavExtDialogConfig;

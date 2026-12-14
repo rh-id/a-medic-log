@@ -7,8 +7,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceCalculator;
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.util.AdherenceCalculator;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDoseOccurrenceDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;

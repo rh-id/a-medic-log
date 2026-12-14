@@ -15,9 +15,9 @@ import java.util.concurrent.TimeUnit;
 import m.co.rh.id.a_medic_log.app.workmanager.Tags;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
-import m.co.rh.id.a_medic_log.base.state.MedicineState;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
-import m.co.rh.id.a_medic_log.base.state.ProfileState;
+import m.co.rh.id.a_medic_log.base.model.MedicineState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
+import m.co.rh.id.a_medic_log.base.model.ProfileState;
 
 public class MedicineReminderEventHandlerTest {
 

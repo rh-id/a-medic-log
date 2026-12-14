@@ -41,7 +41,7 @@ import java.util.List;
 import m.co.rh.id.a_medic_log.ExportImportTestProviderModule;
 import m.co.rh.id.a_medic_log.app.provider.command.ExportArchiveCmd;
 import m.co.rh.id.a_medic_log.app.provider.component.MedicineReminderEventHandler;
-import m.co.rh.id.a_medic_log.app.provider.component.ProfileExportData;
+import m.co.rh.id.a_medic_log.app.model.ProfileExportData;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineReminderDao;
 import m.co.rh.id.a_medic_log.base.dao.NoteAttachmentDao;

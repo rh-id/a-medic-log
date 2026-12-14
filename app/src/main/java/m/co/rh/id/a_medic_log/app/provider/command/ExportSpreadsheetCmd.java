@@ -11,7 +11,7 @@ import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import m.co.rh.id.a_medic_log.app.provider.component.CsvArchiveExporter;
 import m.co.rh.id.a_medic_log.app.provider.component.ExcelExporter;
-import m.co.rh.id.a_medic_log.app.provider.component.ProfileExportData;
+import m.co.rh.id.a_medic_log.app.model.ProfileExportData;
 import m.co.rh.id.a_medic_log.app.provider.component.ProfileExportDataGenerator;
 import m.co.rh.id.a_medic_log.base.dao.ProfileDao;
 import m.co.rh.id.a_medic_log.base.entity.Profile;

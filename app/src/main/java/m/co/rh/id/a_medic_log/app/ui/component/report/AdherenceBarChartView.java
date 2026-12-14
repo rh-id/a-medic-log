@@ -17,7 +17,7 @@ import java.util.Date;
 import java.util.List;
 
 import m.co.rh.id.a_medic_log.R;
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
 
 /**
  * Dependency-free vertical bar chart, one bar per day.

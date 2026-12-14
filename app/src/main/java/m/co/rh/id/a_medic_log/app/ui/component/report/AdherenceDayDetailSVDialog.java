@@ -25,7 +25,7 @@ import java.util.Locale;
 import androidx.core.content.ContextCompat;
 
 import m.co.rh.id.a_medic_log.R;
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
 import m.co.rh.id.anavigator.NavRoute;
 import m.co.rh.id.anavigator.StatefulViewDialog;
 import m.co.rh.id.anavigator.component.RequireNavRoute;

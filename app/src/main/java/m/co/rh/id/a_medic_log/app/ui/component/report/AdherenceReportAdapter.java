@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 
 import m.co.rh.id.a_medic_log.R;
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
 
 public class AdherenceReportAdapter extends RecyclerView.Adapter<AdherenceReportAdapter.ItemViewHolder> {
     private final List<AdherenceReport.MedicineAdherence> mItems;

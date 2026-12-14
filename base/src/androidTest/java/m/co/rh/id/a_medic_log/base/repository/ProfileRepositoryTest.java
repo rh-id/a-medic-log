@@ -25,10 +25,10 @@ import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
 import m.co.rh.id.a_medic_log.base.entity.Note;
 import m.co.rh.id.a_medic_log.base.entity.NoteAttachment;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
-import m.co.rh.id.a_medic_log.base.state.MedicineState;
-import m.co.rh.id.a_medic_log.base.state.NoteAttachmentState;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
-import m.co.rh.id.a_medic_log.base.state.ProfileState;
+import m.co.rh.id.a_medic_log.base.model.MedicineState;
+import m.co.rh.id.a_medic_log.base.model.NoteAttachmentState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
+import m.co.rh.id.a_medic_log.base.model.ProfileState;
 import m.co.rh.id.aprovider.Provider;
 
 @RunWith(AndroidJUnit4.class)

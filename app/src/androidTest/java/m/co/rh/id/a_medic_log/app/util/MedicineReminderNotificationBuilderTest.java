@@ -1,4 +1,4 @@
-package m.co.rh.id.a_medic_log.app.provider.component;
+package m.co.rh.id.a_medic_log.app.util;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

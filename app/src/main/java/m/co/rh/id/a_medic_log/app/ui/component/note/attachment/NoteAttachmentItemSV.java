@@ -21,7 +21,7 @@ import m.co.rh.id.a_medic_log.app.provider.StatefulViewProvider;
 import m.co.rh.id.a_medic_log.app.rx.RxDisposer;
 import m.co.rh.id.a_medic_log.base.entity.NoteAttachmentFile;
 import m.co.rh.id.a_medic_log.base.provider.FileHelper;
-import m.co.rh.id.a_medic_log.base.state.NoteAttachmentState;
+import m.co.rh.id.a_medic_log.base.model.NoteAttachmentState;
 import m.co.rh.id.anavigator.StatefulView;
 import m.co.rh.id.anavigator.component.INavigator;
 import m.co.rh.id.anavigator.component.RequireComponent;

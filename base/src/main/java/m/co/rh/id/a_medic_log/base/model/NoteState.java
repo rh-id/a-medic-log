@@ -1,4 +1,4 @@
-package m.co.rh.id.a_medic_log.base.state;
+package m.co.rh.id.a_medic_log.base.model;
 
 import java.io.Serializable;
 import java.text.DateFormat;

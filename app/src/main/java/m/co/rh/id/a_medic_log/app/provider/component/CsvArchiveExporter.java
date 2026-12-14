@@ -10,6 +10,9 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+import m.co.rh.id.a_medic_log.app.model.PdfReportData;
+import m.co.rh.id.a_medic_log.app.model.ProfileExportData;
+import m.co.rh.id.a_medic_log.app.util.FormatUtils;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
 import m.co.rh.id.a_medic_log.base.entity.NoteTag;
@@ -68,7 +71,7 @@ public class CsvArchiveExporter {
         StringBuilder csv = new StringBuilder();
         appendCsvLine(csv, HEADER_NAME, exportData.getProfile().name);
         appendCsvLine(csv, HEADER_DESCRIPTION, exportData.getProfile().about);
-        appendCsvLine(csv, LABEL_GENERATED, ExportFormatUtils.formatIsoDateTime(new Date()));
+        appendCsvLine(csv, LABEL_GENERATED, FormatUtils.formatIsoDateTime(new Date()));
         writeCsvEntry(zipOutputStream, csv);
     }
 
@@ -79,7 +82,7 @@ public class CsvArchiveExporter {
         appendCsvLine(csv, HEADER_ENTRY_DATE, HEADER_CONTENT, HEADER_TAGS);
         for (ProfileExportData.NoteExportData noteExportData : exportData.getNotes()) {
             appendCsvLine(csv,
-                    ExportFormatUtils.formatIsoDateTime(noteExportData.getNote().entryDateTime),
+                    FormatUtils.formatIsoDateTime(noteExportData.getNote().entryDateTime),
                     noteExportData.getNote().content,
                     joinTags(noteExportData.getTags()));
         }
@@ -97,7 +100,7 @@ public class CsvArchiveExporter {
                 appendCsvLine(csv,
                         medicineExportData.getMedicine().name,
                         medicineExportData.getMedicine().description,
-                        ExportFormatUtils.formatIsoDateTime(noteExportData.getNote().entryDateTime),
+                        FormatUtils.formatIsoDateTime(noteExportData.getNote().entryDateTime),
                         joinReminders(medicineExportData.getReminders()),
                         medicineExportData.getMedicine().imageFileName);
             }
@@ -115,7 +118,7 @@ public class CsvArchiveExporter {
                 for (MedicineIntake medicineIntake : medicineExportData.getIntakes()) {
                     appendCsvLine(csv,
                             medicineExportData.getMedicine().name,
-                            ExportFormatUtils.formatIsoDateTime(medicineIntake.takenDateTime),
+                            FormatUtils.formatIsoDateTime(medicineIntake.takenDateTime),
                             medicineIntake.description);
                 }
             }
@@ -185,7 +188,7 @@ public class CsvArchiveExporter {
             if (stringBuilder.length() > 0) {
                 stringBuilder.append(REMINDER_SEPARATOR);
             }
-            stringBuilder.append(ExportFormatUtils.buildReminderSummary(medicineReminder));
+            stringBuilder.append(PdfReportData.buildReminderSummary(medicineReminder));
         }
         return stringBuilder.toString();
     }

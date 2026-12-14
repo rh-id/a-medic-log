@@ -64,7 +64,7 @@ import m.co.rh.id.a_medic_log.base.entity.NoteAttachmentFile;
 import m.co.rh.id.a_medic_log.base.entity.NoteTag;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
 import m.co.rh.id.a_medic_log.base.provider.FileHelper;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
 import m.co.rh.id.aprovider.Provider;
 
 @RunWith(AndroidJUnit4.class)

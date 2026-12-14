@@ -29,8 +29,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceCalculator;
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.PdfReportData;
+import m.co.rh.id.a_medic_log.app.util.AdherenceCalculator;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;

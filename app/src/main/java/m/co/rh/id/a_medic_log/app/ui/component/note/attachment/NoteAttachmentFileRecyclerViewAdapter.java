@@ -13,7 +13,7 @@ import java.util.List;
 
 import m.co.rh.id.a_medic_log.R;
 import m.co.rh.id.a_medic_log.base.entity.NoteAttachmentFile;
-import m.co.rh.id.a_medic_log.base.state.NoteAttachmentState;
+import m.co.rh.id.a_medic_log.base.model.NoteAttachmentState;
 import m.co.rh.id.anavigator.StatefulView;
 import m.co.rh.id.anavigator.component.INavigator;
 

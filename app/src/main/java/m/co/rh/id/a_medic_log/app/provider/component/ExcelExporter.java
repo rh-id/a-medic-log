@@ -17,6 +17,9 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
+import m.co.rh.id.a_medic_log.app.model.PdfReportData;
+import m.co.rh.id.a_medic_log.app.model.ProfileExportData;
+import m.co.rh.id.a_medic_log.app.util.FormatUtils;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
 import m.co.rh.id.a_medic_log.base.entity.NoteTag;
@@ -115,7 +118,7 @@ public class ExcelExporter {
         createCell(row, 1, exportData.getProfile().about, null);
         row = sheet.createRow(rowIndex);
         createCell(row, 0, LABEL_GENERATED, headerCellStyle);
-        createCell(row, 1, ExportFormatUtils.formatIsoDateTime(new Date()), null);
+        createCell(row, 1, FormatUtils.formatIsoDateTime(new Date()), null);
     }
 
     private static void writeNotesSheet(XSSFWorkbook workbook, CellStyle headerCellStyle,
@@ -128,7 +131,7 @@ public class ExcelExporter {
         int rowIndex = 1;
         for (ProfileExportData.NoteExportData noteExportData : exportData.getNotes()) {
             Row row = sheet.createRow(rowIndex++);
-            createCell(row, 0, ExportFormatUtils.formatIsoDateTime(
+            createCell(row, 0, FormatUtils.formatIsoDateTime(
                     noteExportData.getNote().entryDateTime), null);
             createCell(row, 1, noteExportData.getNote().content, null);
             createCell(row, 2, joinTags(noteExportData.getTags()), null);
@@ -151,7 +154,7 @@ public class ExcelExporter {
                 Row row = sheet.createRow(rowIndex++);
                 createCell(row, 0, medicineExportData.getMedicine().name, null);
                 createCell(row, 1, medicineExportData.getMedicine().description, null);
-                createCell(row, 2, ExportFormatUtils.formatIsoDateTime(
+                createCell(row, 2, FormatUtils.formatIsoDateTime(
                         noteExportData.getNote().entryDateTime), null);
                 createCell(row, 3, joinReminders(medicineExportData.getReminders()), null);
                 createCell(row, 4, medicineExportData.getMedicine().imageFileName, null);
@@ -172,7 +175,7 @@ public class ExcelExporter {
                 for (MedicineIntake medicineIntake : medicineExportData.getIntakes()) {
                     Row row = sheet.createRow(rowIndex++);
                     createCell(row, 0, medicineExportData.getMedicine().name, null);
-                    createCell(row, 1, ExportFormatUtils.formatIsoDateTime(
+                    createCell(row, 1, FormatUtils.formatIsoDateTime(
                             medicineIntake.takenDateTime), null);
                     createCell(row, 2, medicineIntake.description, null);
                 }
@@ -226,7 +229,7 @@ public class ExcelExporter {
             if (stringBuilder.length() > 0) {
                 stringBuilder.append(REMINDER_SEPARATOR);
             }
-            stringBuilder.append(ExportFormatUtils.buildReminderSummary(medicineReminder));
+            stringBuilder.append(PdfReportData.buildReminderSummary(medicineReminder));
         }
         return stringBuilder.toString();
     }

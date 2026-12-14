@@ -4,7 +4,7 @@ import io.reactivex.rxjava3.core.BackpressureStrategy;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.subjects.PublishSubject;
 import io.reactivex.rxjava3.subjects.Subject;
-import m.co.rh.id.a_medic_log.base.state.ProfileState;
+import m.co.rh.id.a_medic_log.base.model.ProfileState;
 
 public class ProfileChangeNotifier {
     private Subject<ProfileState> mAddedProfileSubject;

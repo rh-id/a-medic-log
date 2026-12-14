@@ -3,7 +3,7 @@ package m.co.rh.id.a_medic_log.app.provider.command;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
-import m.co.rh.id.a_medic_log.base.state.ProfileState;
+import m.co.rh.id.a_medic_log.base.model.ProfileState;
 import m.co.rh.id.aprovider.Provider;
 
 public class UpdateProfileCmd extends NewProfileCmd {

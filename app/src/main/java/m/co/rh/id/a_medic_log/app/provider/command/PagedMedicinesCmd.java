@@ -11,6 +11,7 @@ import java.util.concurrent.ExecutorService;
 import io.reactivex.rxjava3.core.BackpressureStrategy;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.subjects.BehaviorSubject;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
 import m.co.rh.id.a_medic_log.app.model.MedicineRow;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;

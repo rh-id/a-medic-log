@@ -21,7 +21,7 @@ import m.co.rh.id.a_medic_log.app.rx.RxDisposer;
 import m.co.rh.id.a_medic_log.app.rx.RxUtils;
 import m.co.rh.id.a_medic_log.app.ui.page.NoteTagDetailSVDialog;
 import m.co.rh.id.a_medic_log.base.entity.NoteTag;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
 import m.co.rh.id.alogger.ILogger;
 import m.co.rh.id.anavigator.component.INavigator;
 import m.co.rh.id.aprovider.Provider;

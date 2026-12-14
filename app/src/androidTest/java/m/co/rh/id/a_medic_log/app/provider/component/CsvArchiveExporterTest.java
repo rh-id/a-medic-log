@@ -28,7 +28,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 import m.co.rh.id.a_medic_log.app.provider.component.CsvArchiveExporter;
-import m.co.rh.id.a_medic_log.app.provider.component.ProfileExportData;
+import m.co.rh.id.a_medic_log.app.model.ProfileExportData;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;

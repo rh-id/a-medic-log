@@ -27,8 +27,8 @@ import m.co.rh.id.a_medic_log.app.ui.component.note.attachment.NoteAttachmentRec
 import m.co.rh.id.a_medic_log.app.ui.page.NoteAttachmentDetailPage;
 import m.co.rh.id.a_medic_log.app.util.UiUtils;
 import m.co.rh.id.a_medic_log.base.repository.NoteRepository;
-import m.co.rh.id.a_medic_log.base.state.NoteAttachmentState;
-import m.co.rh.id.a_medic_log.base.state.NoteState;
+import m.co.rh.id.a_medic_log.base.model.NoteAttachmentState;
+import m.co.rh.id.a_medic_log.base.model.NoteState;
 import m.co.rh.id.alogger.ILogger;
 import m.co.rh.id.anavigator.StatefulView;
 import m.co.rh.id.anavigator.component.INavigator;

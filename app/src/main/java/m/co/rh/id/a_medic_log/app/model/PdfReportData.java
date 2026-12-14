@@ -1,9 +1,14 @@
-package m.co.rh.id.a_medic_log.app.provider.component;
+package m.co.rh.id.a_medic_log.app.model;
 
+import java.text.DateFormatSymbols;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.provider.component.PdfReportExporter;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
@@ -92,6 +97,46 @@ public class PdfReportData {
     }
 
     /**
+     * Build a single line human readable summary of a medicine reminder,
+     * ex: "Mon,Tue 08:00 — take 1 pill"
+     *
+     * @param medicineReminder the reminder to summarize
+     * @return reminder summary string
+     */
+    public static String buildReminderSummary(MedicineReminder medicineReminder) {
+        if (medicineReminder == null) {
+            return "";
+        }
+        StringBuilder stringBuilder = new StringBuilder();
+        LinkedHashSet<Integer> reminderDays = medicineReminder.reminderDays;
+        if (reminderDays != null && !reminderDays.isEmpty()) {
+            String[] shortWeekDays = DateFormatSymbols.getInstance().getShortWeekdays();
+            boolean firstDay = true;
+            for (Integer dayOfWeek : reminderDays) {
+                if (dayOfWeek == null || dayOfWeek < Calendar.SUNDAY || dayOfWeek > Calendar.SATURDAY) {
+                    continue;
+                }
+                if (!firstDay) {
+                    stringBuilder.append(",");
+                }
+                stringBuilder.append(shortWeekDays[dayOfWeek]);
+                firstDay = false;
+            }
+            if (!firstDay) {
+                stringBuilder.append(" ");
+            }
+        }
+        if (medicineReminder.startDateTime != null) {
+            stringBuilder.append(new SimpleDateFormat("HH:mm", Locale.getDefault())
+                    .format(medicineReminder.startDateTime));
+        }
+        if (medicineReminder.message != null && !medicineReminder.message.isEmpty()) {
+            stringBuilder.append(" — ").append(medicineReminder.message);
+        }
+        return stringBuilder.toString();
+    }
+
+    /**
      * Build a single line schedule summary of a medicine from its ENABLED
      * reminders, ex: "Mon,Tue 08:00 — take 1 pill; Wed 20:00 — take 2 pills".
      *
@@ -115,7 +160,7 @@ public class PdfReportData {
             if (stringBuilder.length() > 0) {
                 stringBuilder.append(REMINDER_SEPARATOR);
             }
-            stringBuilder.append(ExportFormatUtils.buildReminderSummary(medicineReminder));
+            stringBuilder.append(buildReminderSummary(medicineReminder));
         }
         if (stringBuilder.length() == 0) {
             return null;

@@ -1,4 +1,4 @@
-package m.co.rh.id.a_medic_log.app.provider.command;
+package m.co.rh.id.a_medic_log.app.model;
 
 import java.io.Serializable;
 import java.util.Date;

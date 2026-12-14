@@ -12,7 +12,7 @@ import java.util.List;
 
 import m.co.rh.id.a_medic_log.R;
 import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
-import m.co.rh.id.a_medic_log.base.state.MedicineState;
+import m.co.rh.id.a_medic_log.base.model.MedicineState;
 import m.co.rh.id.anavigator.StatefulView;
 import m.co.rh.id.anavigator.component.INavigator;
 

@@ -25,7 +25,7 @@ import java.util.zip.ZipInputStream;
 
 import m.co.rh.id.a_medic_log.ExportImportTestUtils;
 import m.co.rh.id.a_medic_log.app.provider.component.ExcelExporter;
-import m.co.rh.id.a_medic_log.app.provider.component.ProfileExportData;
+import m.co.rh.id.a_medic_log.app.model.ProfileExportData;
 import m.co.rh.id.a_medic_log.base.entity.Note;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
 import m.co.rh.id.aprovider.Provider;

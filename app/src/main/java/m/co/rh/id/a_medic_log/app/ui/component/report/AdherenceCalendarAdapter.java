@@ -23,7 +23,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import m.co.rh.id.a_medic_log.R;
-import m.co.rh.id.a_medic_log.app.provider.command.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
 
 /**
  * Backs a 7-column GridLayoutManager with one full-span weekday header plus

@@ -1,4 +1,4 @@
-package m.co.rh.id.a_medic_log.app.provider.command;
+package m.co.rh.id.a_medic_log.app.util;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
 import m.co.rh.id.a_medic_log.base.entity.MedicineDoseOccurrence;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;

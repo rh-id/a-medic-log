@@ -37,7 +37,7 @@ import m.co.rh.id.a_medic_log.app.ui.page.common.CreateFileSVDialog;
 import m.co.rh.id.a_medic_log.app.util.SimpleTextWatcher;
 import m.co.rh.id.a_medic_log.base.entity.NoteAttachmentFile;
 import m.co.rh.id.a_medic_log.base.provider.FileHelper;
-import m.co.rh.id.a_medic_log.base.state.NoteAttachmentState;
+import m.co.rh.id.a_medic_log.base.model.NoteAttachmentState;
 import m.co.rh.id.alogger.ILogger;
 import m.co.rh.id.anavigator.NavRoute;
 import m.co.rh.id.anavigator.annotation.NavInject;

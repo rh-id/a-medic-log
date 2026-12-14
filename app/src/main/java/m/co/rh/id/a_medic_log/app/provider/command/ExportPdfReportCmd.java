@@ -13,9 +13,11 @@ import java.util.concurrent.ExecutorService;
 
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.PdfReportData;
 import m.co.rh.id.a_medic_log.app.provider.component.AdherenceReportGenerator;
-import m.co.rh.id.a_medic_log.app.provider.component.PdfReportData;
 import m.co.rh.id.a_medic_log.app.provider.component.PdfReportExporter;
+import m.co.rh.id.a_medic_log.app.util.AdherenceCalculator;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineReminderDao;

@@ -3,6 +3,7 @@ package m.co.rh.id.a_medic_log.app.provider.component;
 import java.util.ArrayList;
 import java.util.List;
 
+import m.co.rh.id.a_medic_log.app.model.ProfileExportData;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineReminderDao;

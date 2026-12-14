@@ -29,7 +29,9 @@ import java.util.Date;
 import java.util.List;
 
 import m.co.rh.id.a_medic_log.ExportImportTestProviderModule;
-import m.co.rh.id.a_medic_log.app.provider.component.PdfReportData;
+import m.co.rh.id.a_medic_log.app.model.AdherenceReport;
+import m.co.rh.id.a_medic_log.app.model.PdfReportData;
+import m.co.rh.id.a_medic_log.app.util.AdherenceCalculator;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineReminderDao;

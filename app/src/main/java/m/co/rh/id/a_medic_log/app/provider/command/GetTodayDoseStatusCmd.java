@@ -9,6 +9,9 @@ import java.util.concurrent.ExecutorService;
 
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import m.co.rh.id.a_medic_log.app.model.TodayStatus;
+import m.co.rh.id.a_medic_log.app.util.AdherenceCalculator;
+import m.co.rh.id.a_medic_log.app.util.TodayCalculator;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDoseOccurrenceDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;

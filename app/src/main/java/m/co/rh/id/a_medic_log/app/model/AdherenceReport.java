@@ -1,9 +1,10 @@
-package m.co.rh.id.a_medic_log.app.provider.command;
+package m.co.rh.id.a_medic_log.app.model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import m.co.rh.id.a_medic_log.app.util.AdherenceCalculator;
 
 /**
  * Computed adherence report for a date range.
