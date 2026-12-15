@@ -105,7 +105,12 @@ public class ProfileItemSV extends StatefulView<Activity> implements RequireComp
                 mProfileSubject.observeOn(AndroidSchedulers.mainThread())
                         .subscribe(profile -> {
                             textName.setText(profile.name);
-                            textAbout.setText(profile.about);
+                            if (profile.about == null || profile.about.isEmpty()) {
+                                textAbout.setVisibility(View.GONE);
+                            } else {
+                                textAbout.setVisibility(View.VISIBLE);
+                                textAbout.setText(profile.about);
+                            }
                         }));
         return rootLayout;
     }
