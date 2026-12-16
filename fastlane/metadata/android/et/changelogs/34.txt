@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Uued funktsioonid:
+* Järgimise kalender: järgimise lehel kuvatakse nüüd kuuvaadet päevamärkidega — puuduta päeva, et näha selle päeva annuste üksikasju. Liikumine eelmise/järgmise noolte, kuu valija või tänase päeva otsetee abil
+* Viivakoodi skannimine raviminime otsimiseks (valikuline): skanni ravimipakendi viivakood kaameraga, loe viivakood galeriifotolt või sisesta kood käsitsi, et otsida ravimi nimi NLM RxNormist (USA ravimid) ja eeltäita nimi enne salvestamist ülevaatamiseks. Sisselülitamiseks kasuta seadet "Otsi ravimi nimesid võrgus", vaikimisi on see välja lülitatud
+
+Parandused:
+* Profiilirida kuvatakse nüüd vertikaalselt keskel, kui tekst "Info" on tühi, selle asemel et nimi hõljuks tühja koha kohal

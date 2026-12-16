@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Nova funcziuns:
+* Calenderi d'observanza: la pagina d'observanza mussa uss in inclus mensil cun ina marca per di — cliccar sin in di per vesair ils details da las dosas da quel di. Navigaziun cun las frischas enavant/enavos, la tscherna dal mais u la scursanida vers oz
+* Scannar il barcode cun tscherca dal num dal medicament (facultativ): scannar il barcode dal pack dal medicament cun la camera, leger in barcode dad ina foto dalla galleria u tschiffer il code a maun per tscherchar il num dal medicament via NLM RxNorm (medicaments dals US) e preemplir il num per controllar avant memorisar. Activà cun il botun "Tscherca nums da medicaments online" en las opziuns, deactivà da standard
+
+Correcturas:
+* La lingia dal profil è uss centrada verticalmain cur ch'il text "Davart" è vid, empè che il nom svola sur in lieu vid

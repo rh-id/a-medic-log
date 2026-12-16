@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Nouveautés :
+* Calendrier d'observance : la page Observance affiche désormais une grille mensuelle avec un marqueur par jour — touchez un jour pour voir le détail des doses de ce jour. Navigation avec les flèches précédent/suivant, le sélecteur de mois ou le raccourci Aujourd'hui
+* Scan de code-barres avec recherche du nom du médicament (activation volontaire) : scannez le code-barres du médicament avec l'appareil photo, décodez un code-barres depuis une photo de la galerie ou saisissez le code manuellement pour rechercher le nom du médicament via NLM RxNorm (médicaments américains) et préremplir le nom à vérifier avant l'enregistrement. Activé par l'interrupteur "Rechercher des noms de médicaments en ligne" dans les paramètres, désactivé par défaut
+
+Corrections :
+* La ligne de profil est désormais centrée verticalement lorsque le texte À propos est vide, au lieu de laisser le nom flotter au-dessus d'un emplacement vide

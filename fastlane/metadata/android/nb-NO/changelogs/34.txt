@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Nyheter:
+* Etterlevelseskalender: etterlevelsessiden viser nå en månedsoversikt med ett merke per dag — trykk på en dag for å se dosedetaljene for dagen. Naviger med forrige/neste-pilene, månedsvelgeren eller «i dag»-snarveien
+* Strekkodeskanning med legemiddelnavn-oppslag (velges selv): skann strekkoden på medisinpakken med kameraet, les en strekkode fra et bilde i galleriet, eller skriv inn koden manuelt for å slå opp legemiddelnavnet via NLM RxNorm (amerikanske legemidler) og forhåndsutfylle navnet til gjennomgang før lagring. Slås på med bryteren "Slå opp legemiddelnavn på nettet" i innstillingene, av som standard
+
+Feilrettinger:
+* Profillinjen er nå sentrert loddrett når Om-teksten er tom, i stedet for at navnet flyter over en tom plass

@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Fitur Baru:
+* Kalender kepatuhan: halaman Kepatuhan kini menampilkan kisi bulanan dengan penanda per hari — ketuk sebuah hari untuk melihat detail dosis hari tersebut. Navigasi dengan panah sebelumnya/berikutnya, pemilih bulan, atau pintasan hari ini
+* Pindai barcode dengan pencarian nama obat (opsional): pindai barcode kemasan obat dengan kamera, baca barcode dari foto galeri, atau masukkan kode secara manual untuk mencari nama obat melalui NLM RxNorm (obat AS) dan mengisi nama terlebih dahulu untuk ditinjau sebelum disimpan. Diaktifkan melalui sakelar "Cari nama obat secara daring" di Pengaturan, mati secara bawaan
+
+Perbaikan:
+* Baris profil kini dipusatkan secara vertikal saat teks Tentang kosong, bukan nama yang melayang di atas slot kosong

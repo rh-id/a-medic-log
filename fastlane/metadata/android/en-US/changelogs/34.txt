@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Features:
+* Adherence calendar: the Adherence page now shows a month grid with a marker per day — tap a day to see the dose details of that day. Navigate with the previous/next arrows, the month picker or the today shortcut
+* Barcode scan with drug-name lookup (opt-in): scan the medicine package barcode with the camera, decode a barcode from a gallery photo or enter the code manually to look up the drug name via NLM RxNorm (US medicines) and pre-fill the name for review before saving. Enabled by the "Look up drug names online" switch in Settings, off by default
+
+Fixes:
+* The profile row is now centered vertically when the About text is empty instead of the name floating above a blank slot

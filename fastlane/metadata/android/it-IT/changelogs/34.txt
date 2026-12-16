@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Novità:
+* Calendario dell'aderenza: la pagina Aderenza ora mostra una griglia mensile con un indicatore per ogni giorno — tocca un giorno per vedere i dettagli delle dosi di quel giorno. Navigazione con le frecce precedente/successivo, il selettore del mese o la scorciatoia per tornare a oggi
+* Scansione del codice a barre con ricerca del nome del medicinale (facoltativa): scansiona il codice a barre della confezione con la fotocamera, leggi un codice a barre da una foto della galleria o inserisci il codice manualmente per cercare il nome del medicinale tramite NLM RxNorm (medicinali statunitensi) e precompilare il nome da verificare prima di salvare. Attivata dall'interruttore "Cerca i nomi dei medicinali online" nelle impostazioni, disattivata per impostazione predefinita
+
+Correzioni:
+* La riga del profilo ora è centrata verticalmente quando il testo Informazioni è vuoto, invece di mostrare il nome sospeso sopra uno spazio vuoto

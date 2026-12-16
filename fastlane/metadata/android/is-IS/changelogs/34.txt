@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Nýjungar:
+* Eftirfylgnidagatal: eftirfylgnisíðan sýnir nú mánaðarnet með merki fyrir hvern dag — ýttu á dag til að sjá upplýsingar um skammta dagsins. Flakk með fyrri/næsta örunum, mánaðarvali eða flýtileiðinni til dagsins í dag
+* Skannun strikamerkja og leit að lyfjaheiti (sjálfvalið): skannaðu strikamerki lyfjapakkans með myndavélinni, lestu strikamerki af ljósmynd úr myndasafninu eða sláðu númerið inn handvirkt til að leita að lyfjaheiti í gegnum NLM RxNorm (bandarísk lyf) og fylla nafnið fyrirfram til yfirlesu áður en það er vistað. Virkjað með rofanum "Leita að lyfjaheiti á netinu" í stillingum, slökkt sjálfgefið
+
+Villuleiðréttingar:
+* Lína sniðsins er nú lóðrétt miðjuð þegar reiturinn "Um" er tómur í stað þess að nafnið fljóti yfir tómu rýminu

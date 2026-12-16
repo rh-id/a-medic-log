@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Neuheiten:
+* Therapietreue-Kalender: die Therapietreue-Seite zeigt nun eine Monatsübersicht mit einer Markierung pro Tag — tippe auf einen Tag, um die Dosen-Details dieses Tages zu sehen. Navigation mit Vor-/Zurück-Pfeilen, Monatsauswahl oder Heute-Schaltfläche
+* Barcode-Scan mit Arzneimittelnamen-Suche (optional): den Barcode der Medikamentenpackung mit der Kamera scannen, einen Barcode aus einem Galerie-Foto entziffern oder den Code manuell eingeben, um den Arzneimittelnamen über NLM RxNorm (US-Medikamente) zu ermitteln und den Namen vor dem Speichern zur Überprüfung vorab einzutragen. Aktiviert über den Schalter "Arzneimittelnamen online nachschlagen" in den Einstellungen, standardmäßig aus
+
+Fehlerbehebungen:
+* Die Profilzeile wird nun vertikal zentriert, wenn das Feld "Über" leer ist, statt dass der Name über einem leeren Platz schwebt

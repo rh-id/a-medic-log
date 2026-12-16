@@ -1,0 +1,8 @@
+Release 2.6.0+34
+
+Nytt:
+* Etterlevnadskalender: etterlevnadssida viser no ein månadsoversikt med eitt merke per dag — trykk på ein dag for å sjå dosedetaljane for dagen. Naviger med førre/neste-pilane, månadsveljaren eller «i dag»-snarvegen
+* Strekkodeskanning med oppslag av lækjemiddelnamn (sjølvvald): skann strekkoden på medisinpakka med kameraet, les ein strekkode frå eit bilete i galleriet, eller skriv inn koden manuelt for å slå opp lækjemiddelnamnet via NLM RxNorm (amerikanske lækjemiddel) og førehandsutfylle namnet til gjennomgang før lagring. Slås på med brytaren "Slå opp lækjemiddelnamn på nettet" i innstillingane, av som standard
+
+Feilrettingar:
+* Profilinja er no sentrert loddrett når Om-teksten er tom, i staden for at namnet flyt over ein tom plass
