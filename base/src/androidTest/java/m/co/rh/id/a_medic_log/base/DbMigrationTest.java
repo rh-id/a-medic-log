@@ -120,4 +120,27 @@ public class DbMigrationTest {
         imageCursor.close();
         migrated.close();
     }
+
+    @Test
+    public void migrate7To8() throws IOException {
+        // Create version 7 of the database.
+        SupportSQLiteDatabase db = helper.createDatabase(TEST_DB, 7);
+        db.close();
+
+        // Run the 7 to 8 migration, Room validates the resulting schema.
+        SupportSQLiteDatabase migrated = helper.runMigrationsAndValidate(TEST_DB, 8, true,
+                DbMigration.MIGRATION_7_8);
+        // a lookup result can be written through the new table and read back
+        migrated.execSQL("INSERT INTO `drug_lookup_cache` (`ndc11`, `name`, `strength`, " +
+                "`last_looked_up_date_time`) VALUES ('00093714698', " +
+                "'amoxicillin 500 MG Oral Capsule', '500 MG', 3000)");
+        Cursor cursor = migrated.query("SELECT `name`, `strength`, `last_looked_up_date_time` " +
+                "FROM `drug_lookup_cache` WHERE `ndc11` = '00093714698'");
+        assertTrue(cursor.moveToFirst());
+        assertEquals("amoxicillin 500 MG Oral Capsule", cursor.getString(0));
+        assertEquals("500 MG", cursor.getString(1));
+        assertEquals(3000, cursor.getLong(2));
+        cursor.close();
+        migrated.close();
+    }
 }

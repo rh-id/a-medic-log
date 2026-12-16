@@ -19,6 +19,7 @@ import m.co.rh.id.a_medic_log.app.provider.component.AppLockManager;
 import m.co.rh.id.a_medic_log.app.provider.component.AppNotificationHandler;
 import m.co.rh.id.a_medic_log.app.provider.component.AppSharedPreferences;
 import m.co.rh.id.a_medic_log.app.provider.component.CsvArchiveExporter;
+import m.co.rh.id.a_medic_log.app.provider.component.DrugLookupService;
 import m.co.rh.id.a_medic_log.app.provider.component.ExcelExporter;
 import m.co.rh.id.a_medic_log.app.provider.component.FileCleanUpTask;
 import m.co.rh.id.a_medic_log.app.provider.component.MedicineReminderAlarmScheduler;
@@ -53,6 +54,7 @@ import m.co.rh.id.a_medic_log.app.ui.page.PrnQuickLogPickerSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.page.ProfileDetailPage;
 import m.co.rh.id.a_medic_log.app.ui.page.ProfileSelectPage;
 import m.co.rh.id.a_medic_log.app.ui.page.ProfilesPage;
+import m.co.rh.id.a_medic_log.app.ui.page.ScanMedicineCodePage;
 import m.co.rh.id.a_medic_log.app.ui.page.SettingsPage;
 import m.co.rh.id.a_medic_log.app.ui.page.SplashPage;
 import m.co.rh.id.a_medic_log.app.ui.page.common.CreateFileSVDialog;
@@ -108,6 +110,7 @@ public class AppProviderModule implements ProviderModule {
         providerRegistry.registerLazy(PdfReportExporter.class, () -> new PdfReportExporter(provider));
         providerRegistry.registerLazy(AdherenceReportGenerator.class, () -> new AdherenceReportGenerator(provider));
         providerRegistry.registerLazy(ProfileExportDataGenerator.class, () -> new ProfileExportDataGenerator(provider));
+        providerRegistry.registerLazy(DrugLookupService.class, () -> new DrugLookupService(provider));
 
         providerRegistry.registerAsync(MedicineReminderEventHandler.class, () -> new MedicineReminderEventHandler(provider));
         // it is safer to register navigator last in case it needs dependency from all above, provider can be passed here
@@ -132,6 +135,7 @@ public class AppProviderModule implements ProviderModule {
         navMap.put(Routes.NOTE_TAG_DETAIL_DIALOG, (args, activity) -> new NoteTagDetailSVDialog());
         navMap.put(Routes.NOTE_ATTACHMENT_DETAIL_PAGE, (args, activity) -> new NoteAttachmentDetailPage());
         navMap.put(Routes.MEDICINE_DETAIL_PAGE, (args, activity) -> new MedicineDetailPage());
+        navMap.put(Routes.SCAN_MEDICINE_CODE_PAGE, (args, activity) -> new ScanMedicineCodePage());
         navMap.put(Routes.MEDICINE_REMINDER_DETAIL_PAGE, (args, activity) -> new MedicineReminderDetailPage());
         navMap.put(Routes.MEDICINE_INTAKES_PAGE, (args, activity) -> new MedicineIntakeListPage());
         navMap.put(Routes.MEDICINES_PAGE, (args, activity) -> new MedicinesPage());

@@ -25,6 +25,10 @@ a-logger = "v0.0.4"
 rx-utils = "v0.0.3"
 concurrent-utils = "v0.0.4"
 desugar-jdk-libs = "2.1.5"
+# 1.5.x requires minSdk 23, this app supports minSdk 21, so the newest
+# minSdk-21-compatible stable line is pinned here
+camerax = "1.4.2"
+zxing-core = "3.5.3"
 
 [libraries]
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
@@ -56,6 +60,11 @@ a-logger = { group = "com.github.rh-id", name = "a-logger", version.ref = "a-log
 rx-utils = { group = "com.github.rh-id", name = "rx-utils", version.ref = "rx-utils" }
 concurrent-utils = { group = "com.github.rh-id", name = "concurrent-utils", version.ref = "concurrent-utils" }
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
+androidx-camera-core = { group = "androidx.camera", name = "camera-core", version.ref = "camerax" }
+androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "camerax" }
+androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "camerax" }
+androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camerax" }
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing-core" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -406,6 +406,12 @@
   license: The Apache Software License, Version 2.0
   licenseUrl: http://www.apache.org/licenses/LICENSE-2.0.txt
   url: https://github.com/material-components/material-components-android
+- artifact: com.google.auto.value:auto-value-annotations:+
+  name: AutoValue Annotations
+  copyrightHolder: Google LLC
+  license: The Apache Software License, Version 2.0
+  licenseUrl: http://www.apache.org/licenses/LICENSE-2.0.txt
+  url: https://github.com/google/auto
 - artifact: com.google.errorprone:error_prone_annotations:+
   name: error_prone_annotations
   copyrightHolder: The Error Prone Authors
@@ -417,6 +423,12 @@
   copyrightHolder: The Guava Authors
   license: The Apache Software License, Version 2.0
   licenseUrl: http://www.apache.org/licenses/LICENSE-2.0.txt
+- artifact: com.google.zxing:core:+
+  name: ZXing Core
+  copyrightHolder: ZXing Authors
+  license: The Apache Software License, Version 2.0
+  licenseUrl: http://www.apache.org/licenses/LICENSE-2.0.txt
+  url: https://github.com/zxing/zxing
 - artifact: com.squareup.curtains:curtains:+
   name: curtains
   copyrightHolder: Square Inc

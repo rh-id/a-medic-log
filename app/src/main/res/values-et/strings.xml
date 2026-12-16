@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Eemalda pilt</string>
     <string name="confirm_remove_medicine_image">Eemalda ravimi pilt?</string>
     <string name="cd_medicine_image">Ravimi pilt</string>
+    <string name="button_scan_barcode">Skanni viivakood</string>
+    <string name="title_scan_medicine_code">Skanni ravimikoodi</string>
+    <string name="scan_hint">Suuna kaamera ravimipakendi viivakoodile</string>
+    <string name="scan_torch">Lamp</string>
+    <string name="scan_manual_code_hint">Viivakoodi number (NDC või pakendikood)</string>
+    <string name="scan_manual_entry_submit">Kasuta koodi</string>
+    <string name="scan_manual_code_is_required">Sisesta viivakoodi number</string>
+    <string name="scan_camera_permission_denied">Viivakoodide skannimiseks on vaja kaamera luba. Koodi saad sisestada ka allpool.</string>
+    <string name="scan_camera_unavailable">Kaamera ei ole saadaval. Koodi saad sisestada ka allpool.</string>
+    <string name="settings_drug_lookup">Ravimi nime otsing</string>
+    <string name="settings_drug_lookup_online">Otsi ravimi nimesid võrgus</string>
+    <string name="settings_drug_lookup_summary">Ravimipakendi viivakoodi skannimisel otsitakse pakendikoodile vastet ravimi nimeks võrguteenusest NLM RxNorm aadressil https://rxnav.nlm.nih.gov (ainult USA ravimid). Päringud saadetakse ainult skannimise ajal, ükski muu rakenduse osa ei lähe võrku.</string>
+    <string name="scan_lookup_gate_title">Ravimi nime otsing on välja lülitatud</string>
+    <string name="scan_lookup_gate_message">Viivakoodi skannimisel saab pakendikoodist leida ravimi nime võrguteenusest NLM RxNorm aadressil https://rxnav.nlm.nih.gov (ainult USA ravimid). Päringud saadetakse ainult skannimisel. Lülita otsing seadetes sisse?</string>
+    <string name="title_drug_lookup">Ravimi nime otsing</string>
+    <string name="lookup_progress">Otsin ravimi nime…</string>
+    <string name="lookup_error_offline">Interneti-ühendus puudub. Loo ühendus ja proovi uuesti või sisesta ravimi nimi käsitsi.</string>
+    <string name="lookup_error_unknown">Selle koodi jaoks ei leitud ravimi nime. Sisesta ravimi nimi käsitsi.</string>
+    <string name="lookup_error_unmappable">See kood ei ole USA ravimipakendi kood. Sisesta ravimi nimi käsitsi.</string>
+    <string name="lookup_error_error">Ravimi nime otsing nurjus. Sisesta ravimi nimi käsitsi või proovi uuesti.</string>
+    <string name="scan_pick_image">Vali pilt</string>
+    <string name="scan_image_no_barcode">Sellel pildil ei leitud vöötkoodi. Proovi teist pilti või sisesta kood käsitsi.</string>
 </resources>

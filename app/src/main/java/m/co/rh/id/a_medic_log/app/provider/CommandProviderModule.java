@@ -14,6 +14,7 @@ import m.co.rh.id.a_medic_log.app.provider.command.ExportSpreadsheetCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.GetAdherenceReportCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.GetTodayDoseStatusCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.ImportArchiveCmd;
+import m.co.rh.id.a_medic_log.app.provider.command.LookupDrugCodeCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.NewMedicineCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.NewMedicineIntakeCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.NewMedicineReminderCmd;
@@ -76,5 +77,6 @@ public class CommandProviderModule implements ProviderModule {
         providerRegistry.registerLazy(ImportArchiveCmd.class, () -> new ImportArchiveCmd(provider));
         providerRegistry.registerLazy(ExportSpreadsheetCmd.class, () -> new ExportSpreadsheetCmd(provider));
         providerRegistry.registerLazy(ExportPdfReportCmd.class, () -> new ExportPdfReportCmd(provider));
+        providerRegistry.registerLazy(LookupDrugCodeCmd.class, () -> new LookupDrugCodeCmd(provider));
     }
 }

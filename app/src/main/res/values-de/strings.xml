@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Bild entfernen</string>
     <string name="confirm_remove_medicine_image">Medikamentenbild entfernen?</string>
     <string name="cd_medicine_image">Medikamentenbild</string>
+    <string name="button_scan_barcode">Barcode scannen</string>
+    <string name="title_scan_medicine_code">Medikamentencode scannen</string>
+    <string name="scan_hint">Richten Sie die Kamera auf den Barcode der Medikamentenpackung</string>
+    <string name="scan_torch">Blitz</string>
+    <string name="scan_manual_code_hint">Barcode-Nummer (NDC- oder Packungscode)</string>
+    <string name="scan_manual_entry_submit">Code übernehmen</string>
+    <string name="scan_manual_code_is_required">Geben Sie die Barcode-Nummer ein</string>
+    <string name="scan_camera_permission_denied">Die Kameraberechtigung wird benötigt, um Barcodes zu scannen. Sie können den Code stattdessen unten eingeben.</string>
+    <string name="scan_camera_unavailable">Die Kamera ist nicht verfügbar. Sie können den Code stattdessen unten eingeben.</string>
+    <string name="settings_drug_lookup">Arzneimittelsuche</string>
+    <string name="settings_drug_lookup_online">Arzneimittelnamen online nachschlagen</string>
+    <string name="settings_drug_lookup_summary">Beim Scannen des Barcodes einer Medikamentenpackung wird der Packungscode über den Online-Dienst NLM RxNorm unter https://rxnav.nlm.nih.gov dem Arzneimittelnamen zugeordnet (nur US-Medikamente). Anfragen werden nur während des Scannens gesendet, nichts anderes in der App geht online.</string>
+    <string name="scan_lookup_gate_title">Arzneimittelsuche ist aus</string>
+    <string name="scan_lookup_gate_message">Beim Scannen eines Barcodes kann der Arzneimittelname aus dem Packungscode über den Online-Dienst NLM RxNorm unter https://rxnav.nlm.nih.gov ermittelt werden (nur US-Medikamente). Anfragen werden nur beim Scannen gesendet. Die Arzneimittelsuche in den Einstellungen einschalten?</string>
+    <string name="title_drug_lookup">Arzneimittelsuche</string>
+    <string name="lookup_progress">Arzneimittelname wird nachgeschlagen…</string>
+    <string name="lookup_error_offline">Keine Internetverbindung. Stellen Sie eine Verbindung her und versuchen Sie es erneut, oder geben Sie den Arzneimittelnamen manuell ein.</string>
+    <string name="lookup_error_unknown">Kein Arzneimittelname für diesen Code gefunden. Geben Sie den Arzneimittelnamen manuell ein.</string>
+    <string name="lookup_error_unmappable">Dieser Code ist kein US-Medikamentenpackungscode. Geben Sie den Arzneimittelnamen manuell ein.</string>
+    <string name="lookup_error_error">Die Arzneimittelsuche ist fehlgeschlagen. Geben Sie den Arzneimittelnamen manuell ein, oder versuchen Sie es erneut.</string>
+    <string name="scan_pick_image">Bild auswählen</string>
+    <string name="scan_image_no_barcode">Kein Barcode in diesem Bild gefunden. Versuche ein anderes Bild oder gib den Code manuell ein.</string>
 </resources>

@@ -6,6 +6,20 @@
         tools:overrideLibrary="m.co.rh.id.apoi_spreadsheet" />
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- INTERNET serves only the opt-in online drug-name lookup: when the
+         user enables it in Settings and taps "Scan barcode", the scanned
+         package code is matched against the NLM RxNorm service (US medicines).
+         No other feature of the app goes online. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- CAMERA serves only the barcode scanner on the medicine form; the
+         scan page falls back to manual code entry when the permission is
+         denied or the camera is unavailable -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- the camera is optional hardware (ChromeOS/large screens), without
+         it the scan page falls back to manual code entry -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <!-- exact alarm scheduling for medicine reminders:
          USE_EXACT_ALARM covers API 33+ (granted at install),
          SCHEDULE_EXACT_ALARM covers API 31-32 (user-revocable),

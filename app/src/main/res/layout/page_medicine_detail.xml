@@ -54,13 +54,11 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_add_medicine_image"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/menu_add_medicine_image"
-                    android:textColor="@color/daynight_black_white"
-                    app:icon="@drawable/ic_add_photo_alt_black"
-                    app:iconTint="@color/daynight_black_white" />
+                    app:icon="@drawable/ic_add_photo_alt_black" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_remove_medicine_image"
@@ -73,6 +71,21 @@
                     app:iconTint="@color/red" />
             </LinearLayout>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_scan_code"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/text_margin"
+                android:text="@string/button_scan_barcode"
+                android:visibility="gone"
+                app:icon="@drawable/ic_barcode_black"
+                app:iconGravity="textStart"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/container_medicine_image_actions" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/form_name"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -82,7 +95,7 @@
                 android:hint="@string/form_name"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/container_medicine_image_actions">
+                app:layout_constraintTop_toBottomOf="@id/button_scan_code">
 
                 <AutoCompleteTextView
                     android:id="@+id/input_text_name"

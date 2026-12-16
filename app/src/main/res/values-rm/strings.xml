@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Allontanar il maletg</string>
     <string name="confirm_remove_medicine_image">Allontanar il maletg dal medicament?</string>
     <string name="cd_medicine_image">Maletg dal medicament</string>
+    <string name="button_scan_barcode">Scannar il barcode</string>
+    <string name="title_scan_medicine_code">Scannar il code dal medicament</string>
+    <string name="scan_hint">Dirigir la camera al barcode sin il pachet dal medicament</string>
+    <string name="scan_torch">Lampa</string>
+    <string name="scan_manual_code_hint">Numer dal barcode (code NDC u code dal pachet)</string>
+    <string name="scan_manual_entry_submit">Duvrar il code</string>
+    <string name="scan_manual_code_is_required">Endatar il numer dal barcode</string>
+    <string name="scan_camera_permission_denied">La permissiun da camera è necessaria per scannar barcodes. En empè da quai pudess ti endatar il code sutvart.</string>
+    <string name="scan_camera_unavailable">La camera n\'è betg disponibla. En empè da quai pudess ti endatar il code sutvart.</string>
+    <string name="settings_drug_lookup">Tscherca dal num dal medicament</string>
+    <string name="settings_drug_lookup_online">Tscherca nums da medicaments online</string>
+    <string name="settings_drug_lookup_summary">Tar il scannar dal barcode dal pachet dal medicament vegn il code dal pachet cumpareglià cun il num dal medicament per il servetsch online NLM RxNorm sin https://rxnav.nlm.nih.gov (mo medicaments dals USA). Richiestas vegnan trasmessas mo durant il scannar, nagut auter da l\'app va online.</string>
+    <string name="scan_lookup_gate_title">La tscherca dal num dal medicament è deactivada</string>
+    <string name="scan_lookup_gate_message">Il scannar dal barcode pudess endatar il num dal medicament or dal code dal pachet per il servetsch online NLM RxNorm sin https://rxnav.nlm.nih.gov (mo medicaments dals USA). Richiestas vegnan trasmessas mo tar il scannar. Activar la tscherca en las opziuns?</string>
+    <string name="title_drug_lookup">Tscherca dal num dal medicament</string>
+    <string name="lookup_progress">Tscherchond il num dal medicament…</string>
+    <string name="lookup_error_offline">Nagina connexiun d\'internet. Conectar e repetir, u endatar il num dal medicament manualmain.</string>
+    <string name="lookup_error_unknown">Nagin num dal medicament chattà per quest code. Endatar il num dal medicament manualmain.</string>
+    <string name="lookup_error_unmappable">Quest code n\'è betg in code d\'in pachet da medicament dals USA. Endatar il num dal medicament manualmain.</string>
+    <string name="lookup_error_error">La tscherca dal num dal medicament ha fallì. Endatar il num dal medicament manualmain, u repetir.</string>
+    <string name="scan_pick_image">Tschernar ina immagine</string>
+    <string name="scan_image_no_barcode">Chattà nagin code da barra in questa immagine. Emprova in\'autra immagine u endata il code a maivel.</string>
 </resources>

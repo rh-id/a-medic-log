@@ -5,7 +5,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 public class DbMigration {
     public static Migration[] getAll() {
-        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7};
+        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8};
     }
 
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
@@ -176,6 +176,19 @@ public class DbMigration {
         @Override
         public void migrate(SupportSQLiteDatabase database) {
             database.execSQL("ALTER TABLE `medicine` ADD COLUMN `image_file_name` TEXT");
+        }
+    };
+
+    public static final Migration MIGRATION_7_8 = new Migration(7, 8) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE IF NOT EXISTS " +
+                    "`drug_lookup_cache` " +
+                    "(`ndc11` TEXT NOT NULL, " +
+                    "`name` TEXT, " +
+                    "`strength` TEXT, " +
+                    "`last_looked_up_date_time` INTEGER, " +
+                    "PRIMARY KEY(`ndc11`))");
         }
     };
 }

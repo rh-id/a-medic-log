@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Supprimer l\'image</string>
     <string name="confirm_remove_medicine_image">Supprimer l\'image du médicament ?</string>
     <string name="cd_medicine_image">Image du médicament</string>
+    <string name="button_scan_barcode">Scanner le code-barres</string>
+    <string name="title_scan_medicine_code">Scanner le code du médicament</string>
+    <string name="scan_hint">Visez le code-barres du paquet de médicaments avec l\'appareil photo</string>
+    <string name="scan_torch">Lampe torche</string>
+    <string name="scan_manual_code_hint">Numéro de code-barres (code NDC ou de paquet)</string>
+    <string name="scan_manual_entry_submit">Utiliser le code</string>
+    <string name="scan_manual_code_is_required">Saisissez le numéro de code-barres</string>
+    <string name="scan_camera_permission_denied">L\'autorisation d\'accès à l\'appareil photo est nécessaire pour scanner des codes-barres. Vous pouvez saisir le code ci-dessous à la place.</string>
+    <string name="scan_camera_unavailable">L\'appareil photo n\'est pas disponible. Vous pouvez saisir le code ci-dessous à la place.</string>
+    <string name="settings_drug_lookup">Recherche de nom de médicament</string>
+    <string name="settings_drug_lookup_online">Rechercher des noms de médicaments en ligne</string>
+    <string name="settings_drug_lookup_summary">Lors du scan du code-barres d\'un paquet de médicament, le code du paquet est associé au nom du médicament via le service en ligne NLM RxNorm sur https://rxnav.nlm.nih.gov (médicaments américains uniquement). Les requêtes ne sont envoyées que pendant le scan, rien d\'autre dans l\'application ne va en ligne.</string>
+    <string name="scan_lookup_gate_title">La recherche de nom de médicament est désactivée</string>
+    <string name="scan_lookup_gate_message">Le scan de code-barres peut remplir le nom du médicament à partir du code du paquet via le service en ligne NLM RxNorm sur https://rxnav.nlm.nih.gov (médicaments américains uniquement). Les requêtes ne sont envoyées que lors du scan. Activer la recherche dans les paramètres ?</string>
+    <string name="title_drug_lookup">Recherche de nom de médicament</string>
+    <string name="lookup_progress">Recherche du nom du médicament…</string>
+    <string name="lookup_error_offline">Aucune connexion Internet. Connectez-vous et réessayez, ou saisissez le nom du médicament manuellement.</string>
+    <string name="lookup_error_unknown">Aucun nom de médicament trouvé pour ce code. Saisissez le nom du médicament manuellement.</string>
+    <string name="lookup_error_unmappable">Ce code n\'est pas un code de paquet d\'un médicament américain. Saisissez le nom du médicament manuellement.</string>
+    <string name="lookup_error_error">La recherche de nom de médicament a échoué. Saisissez le nom du médicament manuellement, ou réessayez.</string>
+    <string name="scan_pick_image">Choisir une image</string>
+    <string name="scan_image_no_barcode">Aucun code-barres trouvé dans cette image. Essayez une autre image ou saisissez le code manuellement.</string>
 </resources>

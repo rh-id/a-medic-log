@@ -32,10 +32,13 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 import m.co.rh.id.a_medic_log.R;
 import m.co.rh.id.a_medic_log.app.constants.Routes;
 import m.co.rh.id.a_medic_log.app.provider.command.DeleteMedicineReminderCmd;
+import m.co.rh.id.a_medic_log.app.provider.command.LookupDrugCodeCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.NewMedicineCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.QueryMedicineCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.UpdateMedicineCmd;
 import m.co.rh.id.a_medic_log.app.provider.command.UpdateMedicineReminderCmd;
+import m.co.rh.id.a_medic_log.app.provider.component.AppSharedPreferences;
+import m.co.rh.id.a_medic_log.app.provider.component.DrugLookupService;
 import m.co.rh.id.a_medic_log.app.provider.component.NotificationPermissionGate;
 import m.co.rh.id.a_medic_log.app.provider.notifier.MedicineReminderChangeNotifier;
 import m.co.rh.id.a_medic_log.app.ui.component.AppBarSV;
@@ -52,6 +55,7 @@ import m.co.rh.id.a_medic_log.base.provider.FileHelper;
 import m.co.rh.id.a_medic_log.base.model.MedicineState;
 import m.co.rh.id.anavigator.NavRoute;
 import m.co.rh.id.anavigator.annotation.NavInject;
+import m.co.rh.id.anavigator.extension.dialog.ui.NavExtDialogConfig;
 import m.co.rh.id.aprovider.Provider;
 
 public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenuItemClickListener, MedicineReminderItemSV.OnEditClick, MedicineReminderItemSV.OnEnableSwitchClick, MedicineReminderItemSV.OnDeleteClick, View.OnClickListener {
@@ -64,11 +68,16 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
     private transient UpdateMedicineReminderCmd mUpdateMedicineReminderCmd;
     private transient DeleteMedicineReminderCmd mDeleteMedicineReminderCmd;
     private transient NotificationPermissionGate mNotificationPermissionGate;
+    private transient LookupDrugCodeCmd mLookupDrugCodeCmd;
+    private transient NavExtDialogConfig mNavExtDialogConfig;
+    private transient String mProgressRoute;
+    private transient AppSharedPreferences mAppSharedPreferences;
     private transient MedicineReminderRecyclerViewAdapter mMedicineReminderRecyclerViewAdapter;
     private transient Function<String, Single<LinkedHashSet<String>>> mSuggestionQuery;
     private transient ImageView mImageViewMedicineImage;
     private transient Button mButtonAddMedicineImage;
     private transient Button mButtonRemoveMedicineImage;
+    private transient Button mButtonScanCode;
     private transient ArrayList<String> mSupersededImageFileNames;
 
     @NavInject
@@ -78,6 +87,10 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
 
     private transient TextWatcher mNameTextWatcher;
     private transient TextWatcher mDescriptionTextWatcher;
+
+    public MedicineDetailPage() {
+        mAppBarSv = new AppBarSV(R.menu.page_medicine_detail);
+    }
 
     @Override
     protected void onProvideComponent(Provider provider) {
@@ -94,11 +107,12 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
         mUpdateMedicineReminderCmd = mSvProvider.get(UpdateMedicineReminderCmd.class);
         mDeleteMedicineReminderCmd = mSvProvider.get(DeleteMedicineReminderCmd.class);
         mNotificationPermissionGate = mSvProvider.get(NotificationPermissionGate.class);
+        mLookupDrugCodeCmd = mSvProvider.get(LookupDrugCodeCmd.class);
+        mNavExtDialogConfig = mSvProvider.get(NavExtDialogConfig.class);
+        mProgressRoute = mNavExtDialogConfig.route_progressDialog();
+        mAppSharedPreferences = mSvProvider.get(AppSharedPreferences.class);
         if (mSupersededImageFileNames == null) {
             mSupersededImageFileNames = new ArrayList<>();
-        }
-        if (mAppBarSv == null) {
-            mAppBarSv = new AppBarSV(R.menu.page_medicine_detail);
         }
         if (isUpdate) {
             mAppBarSv.setTitle(mNavigator.getActivity()
@@ -143,6 +157,13 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
         mImageViewMedicineImage = medicineImage;
         mButtonAddMedicineImage = addMedicineImageButton;
         mButtonRemoveMedicineImage = removeMedicineImageButton;
+        Button scanCodeButton = rootLayout.findViewById(R.id.button_scan_code);
+        // the scanner serves the create flow only
+        if (!isUpdate()) {
+            scanCodeButton.setVisibility(View.VISIBLE);
+        }
+        scanCodeButton.setOnClickListener(this);
+        mButtonScanCode = scanCodeButton;
         Button addMedicineReminderButton = rootLayout.findViewById(R.id.button_add_medicine_reminder);
         addMedicineReminderButton.setOnClickListener(this);
         RecyclerView medicineReminderRecyclerView = rootLayout.findViewById(R.id.recyclerView_medicine_reminder);
@@ -208,6 +229,10 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
         mImageViewMedicineImage = null;
         mButtonAddMedicineImage = null;
         mButtonRemoveMedicineImage = null;
+        mButtonScanCode = null;
+        mLookupDrugCodeCmd = null;
+        mNavExtDialogConfig = null;
+        mProgressRoute = null;
         mSupersededImageFileNames = null;
         mNameTextWatcher = null;
         mDescriptionTextWatcher = null;
@@ -284,6 +309,103 @@ public class MedicineDetailPage extends BaseDetailPage implements Toolbar.OnMenu
                 mNavigator.push(Routes.COMMON_IMAGEVIEW,
                         ImageViewPage.Args.withFile(mFileHelper.getMedicineImage(imageFileName)));
             }
+        } else if (id == R.id.button_scan_code) {
+            handleScanBarcodeClick();
+        }
+    }
+
+    private void handleScanBarcodeClick() {
+        if (!mAppSharedPreferences.isOnlineLookupEnabled()) {
+            // the lookup is opt-in: explain what it does, the settings page
+            // owns the switch
+            Context context = mSvProvider.getContext();
+            UiUtils.showConfirmDialog(mNavigator,
+                    context.getString(R.string.scan_lookup_gate_title),
+                    context.getString(R.string.scan_lookup_gate_message),
+                    () -> mNavigator.push(Routes.SETTINGS_PAGE));
+            return;
+        }
+        // the pop callback is serialized with the route stack while the scan
+        // page shows, so it only captures this StatefulView
+        mNavigator.push(Routes.SCAN_MEDICINE_CODE_PAGE,
+                (navigator, navRoute, activity, currentView) -> {
+                    ScanMedicineCodePage.Result result = ScanMedicineCodePage.Result.of(navRoute);
+                    if (result != null) {
+                        lookupDrugCode(result.getCode());
+                    }
+                });
+    }
+
+    private void lookupDrugCode(String code) {
+        Activity activity = mNavigator.getActivity();
+        mNavigator.push(mProgressRoute, mNavExtDialogConfig.args_progressDialog(
+                activity.getString(R.string.title_drug_lookup),
+                activity.getString(R.string.lookup_progress)));
+        mRxDisposer.add("MedicineDetailPage.lookupDrugCode",
+                mLookupDrugCodeCmd.execute(code)
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribe((lookupResult, throwable) -> {
+                            popProgressDialog();
+                            if (throwable != null) {
+                                RxUtils.logError(mLogger, TAG, throwable);
+                                return;
+                            }
+                            onDrugLookedUp(lookupResult);
+                        }));
+    }
+
+    private void onDrugLookedUp(DrugLookupService.LookupResult lookupResult) {
+        if (lookupResult.isFound()) {
+            // prefill the form, the user's normal edit-then-save flow stays
+            // the confirm step
+            String name = lookupResult.getName();
+            mMedicineState.setMedicineName(name);
+            String description = name;
+            String strength = lookupResult.getStrength();
+            if (strength != null && !description.contains(strength)) {
+                description = description + " " + strength;
+            }
+            mMedicineState.setMedicineDescription(description);
+            // the setters mutate the current Medicine silently, an explicit
+            // emit is needed for the form fields bound to getMedicineFlow()
+            // to pick the prefill up; re-fired TextWatchers write identical
+            // values back, no loop
+            mMedicineState.updateMedicine(mMedicineState.getMedicine());
+            return;
+        }
+        Context context = mSvProvider.getContext();
+        String message;
+        switch (lookupResult.getKind()) {
+            case OFFLINE:
+                message = context.getString(R.string.lookup_error_offline);
+                break;
+            case UNKNOWN:
+                message = context.getString(R.string.lookup_error_unknown);
+                break;
+            case UNMAPPABLE:
+                message = context.getString(R.string.lookup_error_unmappable);
+                break;
+            case DISABLED:
+            case ERROR:
+            default:
+                message = context.getString(R.string.lookup_error_error);
+                break;
+        }
+        mNavigator.push(mNavExtDialogConfig.route_messageDialog(),
+                mNavExtDialogConfig.args_messageDialog(
+                        context.getString(R.string.title_confirm), message));
+    }
+
+    /**
+     * Pops the progress dialog only when it is still the current route, so a
+     * late completion never pops an unrelated route (e.g. after the lookup
+     * was abandoned by leaving the page)
+     */
+    private void popProgressDialog() {
+        NavRoute currentRoute = mNavigator.getCurrentRoute();
+        if (currentRoute != null
+                && mProgressRoute.equals(currentRoute.getRouteName())) {
+            mNavigator.pop();
         }
     }
 

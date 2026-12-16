@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Fjarlægja mynd</string>
     <string name="confirm_remove_medicine_image">Fjarlægja lyfjamynd?</string>
     <string name="cd_medicine_image">Lyfjamynd</string>
+    <string name="button_scan_barcode">Skanna strikamerki</string>
+    <string name="title_scan_medicine_code">Skanna lyfjakóðann</string>
+    <string name="scan_hint">Beindu myndavélinni að strikamerkinu á lyfjapakkningunni</string>
+    <string name="scan_torch">Ljós</string>
+    <string name="scan_manual_code_hint">Strikamerkjanúmer (NDC eða pakningarkóði)</string>
+    <string name="scan_manual_entry_submit">Nota kóðann</string>
+    <string name="scan_manual_code_is_required">Settu inn strikamerkjanúmerið</string>
+    <string name="scan_camera_permission_denied">Heimild fyrir myndavél er nauðsynleg til að skanna strikamerki. Þú getur slegið kóðann inn hér að neðan í staðinn.</string>
+    <string name="scan_camera_unavailable">Myndavél er ekki tiltæk. Þú getur slegið kóðann inn hér að neðan í staðinn.</string>
+    <string name="settings_drug_lookup">Leit að lyfjaheiti</string>
+    <string name="settings_drug_lookup_online">Leita að lyfjaheiti á netinu</string>
+    <string name="settings_drug_lookup_summary">Við skönnun á strikamerki lyfjapakkningar er pakningarkóðanum parað við lyfjaheitið með netþjónustunni NLM RxNorm á https://rxnav.nlm.nih.gov (aðeins bandarísk lyf). Beiðnir eru aðeins sendar á meðan skönnun stendur, ekkert annað í forritinu fer á netið.</string>
+    <string name="scan_lookup_gate_title">Leit að lyfjaheiti er óvirk</string>
+    <string name="scan_lookup_gate_message">Strikamerkjaskönnun getur fyllt út lyfjaheitið úr pakningarkóðanum með netþjónustunni NLM RxNorm á https://rxnav.nlm.nih.gov (aðeins bandarísk lyf). Beiðnir eru aðeins sendar þegar skönnun fer fram. Kveiktu á leitinni í stillingum?</string>
+    <string name="title_drug_lookup">Leit að lyfjaheiti</string>
+    <string name="lookup_progress">Leita að lyfjaheiti…</string>
+    <string name="lookup_error_offline">Engin nettenging. Tengdu þig og reyndu aftur, eða settu lyfjaheitið inn handvirkt.</string>
+    <string name="lookup_error_unknown">Ekkert lyfjaheiti fannst fyrir þennan kóða. Settu lyfjaheitið inn handvirkt.</string>
+    <string name="lookup_error_unmappable">Þessi kóði er ekki kóði bandarískrar lyfjapakkningar. Settu lyfjaheitið inn handvirkt.</string>
+    <string name="lookup_error_error">Leitin að lyfjaheitinu mistókst. Settu lyfjaheitið inn handvirkt, eða reyndu aftur.</string>
+    <string name="scan_pick_image">Veldu mynd</string>
+    <string name="scan_image_no_barcode">Enginn strikamerki fannst í þessari mynd. Reyndu aðra mynd eða sláðu inn kóðann handvirkt.</string>
 </resources>

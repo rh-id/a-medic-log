@@ -58,6 +58,10 @@ public class MedicineReminderDetailPage extends BaseDetailPage implements Toolba
     private transient TextWatcher mMessageTextWatcher;
     private transient Function<String, Single<LinkedHashSet<String>>> mSuggestionMessageQuery;
 
+    public MedicineReminderDetailPage() {
+        mAppBarSv = new AppBarSV(R.menu.page_medicine_reminder_detail);
+    }
+
     @Override
     protected void onProvideComponent(Provider provider) {
         boolean isUpdate = isUpdate();
@@ -68,9 +72,6 @@ public class MedicineReminderDetailPage extends BaseDetailPage implements Toolba
         }
         mQueryMedicineCmd = mSvProvider.get(QueryMedicineCmd.class);
         mNotificationPermissionGate = mSvProvider.get(NotificationPermissionGate.class);
-        if (mAppBarSv == null) {
-            mAppBarSv = new AppBarSV(R.menu.page_medicine_reminder_detail);
-        }
         if (isUpdate) {
             mAppBarSv.setTitle(mNavigator.getActivity()
                     .getString(R.string.title_update_medicine_reminder));

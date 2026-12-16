@@ -276,4 +276,26 @@
     <string name="menu_remove_medicine_image">Remove image</string>
     <string name="confirm_remove_medicine_image">Remove medicine image?</string>
     <string name="cd_medicine_image">Medicine image</string>
+    <string name="button_scan_barcode">Scan barcode</string>
+    <string name="title_scan_medicine_code">Scan Medicine Code</string>
+    <string name="scan_hint">Point the camera at the barcode on the medicine package</string>
+    <string name="scan_torch">Torch</string>
+    <string name="scan_manual_code_hint">Barcode number (NDC or package code)</string>
+    <string name="scan_manual_entry_submit">Use code</string>
+    <string name="scan_manual_code_is_required">Enter the barcode number</string>
+    <string name="scan_camera_permission_denied">Camera permission is needed to scan barcodes. You can enter the code below instead.</string>
+    <string name="scan_camera_unavailable">Camera is not available. You can enter the code below instead.</string>
+    <string name="settings_drug_lookup">Drug name lookup</string>
+    <string name="settings_drug_lookup_online">Look up drug names online</string>
+    <string name="settings_drug_lookup_summary">When scanning a medicine package barcode, the package code is matched to the drug name using the online NLM RxNorm service at https://rxnav.nlm.nih.gov (US medicines only). Requests are sent only while the scan runs, nothing else in the app goes online.</string>
+    <string name="scan_lookup_gate_title">Drug name lookup is off</string>
+    <string name="scan_lookup_gate_message">Barcode scanning can fill in the medicine name from the package code using the online NLM RxNorm service at https://rxnav.nlm.nih.gov (US medicines only). Requests are sent only when the scan runs. Turn the lookup on in Settings?</string>
+    <string name="title_drug_lookup">Drug Name Lookup</string>
+    <string name="lookup_progress">Looking up the drug name…</string>
+    <string name="lookup_error_offline">No internet connection. Connect and try again, or enter the medicine name manually.</string>
+    <string name="lookup_error_unknown">No drug name found for this code. Enter the medicine name manually.</string>
+    <string name="lookup_error_unmappable">This code is not a US medicine package code. Enter the medicine name manually.</string>
+    <string name="lookup_error_error">The drug name lookup failed. Enter the medicine name manually, or try again.</string>
+    <string name="scan_pick_image">Pick image</string>
+    <string name="scan_image_no_barcode">No barcode found in this image. Try another image or enter the code manually.</string>
 </resources>

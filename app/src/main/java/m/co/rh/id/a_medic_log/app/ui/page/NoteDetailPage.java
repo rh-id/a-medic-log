@@ -60,6 +60,7 @@ public class NoteDetailPage extends BaseDetailPage implements Toolbar.OnMenuItem
         mNoteTagShow = new SerialBehaviorSubject<>(false);
         mMedicineListShow = new SerialBehaviorSubject<>(false);
         mAttachmentShow = new SerialBehaviorSubject<>(false);
+        mAppBarSv = new AppBarSV(R.menu.page_note_detail);
     }
 
     @Override
@@ -94,9 +95,6 @@ public class NoteDetailPage extends BaseDetailPage implements Toolbar.OnMenuItem
             } else {
                 mNoteState.setNoteProfileId(getProfileId());
             }
-        }
-        if (mAppBarSv == null) {
-            mAppBarSv = new AppBarSV(R.menu.page_note_detail);
         }
         if (isUpdate) {
             mAppBarSv.setTitle(mNavigator.getActivity()

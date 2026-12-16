@@ -58,6 +58,10 @@ public class NoteAttachmentDetailPage extends BaseDetailPage implements Toolbar.
     private transient TextWatcher mNameTextWatcher;
     private transient NoteAttachmentFileRecyclerViewAdapter mNoteAttachmentFileRecyclerViewAdapter;
 
+    public NoteAttachmentDetailPage() {
+        mAppBarSV = new AppBarSV(R.menu.page_note_attachment_detail);
+    }
+
     @Override
     protected void onProvideComponent(Provider provider) {
         mExecutorService = mSvProvider.get(ExecutorService.class);
@@ -69,9 +73,6 @@ public class NoteAttachmentDetailPage extends BaseDetailPage implements Toolbar.
             mNewNoteAttachmentCmd = mSvProvider.get(UpdateNoteAttachmentCmd.class);
         } else {
             mNewNoteAttachmentCmd = mSvProvider.get(NewNoteAttachmentCmd.class);
-        }
-        if (mAppBarSV == null) {
-            mAppBarSV = new AppBarSV(R.menu.page_note_attachment_detail);
         }
         if (mNoteAttachmentState == null) {
             if (isUpdate) {

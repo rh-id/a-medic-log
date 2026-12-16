@@ -19,6 +19,7 @@ public class AppSharedPreferences {
     private static final boolean DEFAULT_MEDICINE_REMINDER_ALARM_MIGRATED = false;
     private static final boolean DEFAULT_DOSE_OCCURRENCE_BACKFILLED = false;
     private static final long DEFAULT_COMPANION_APP_PROMO_DISMISSED_AT = 0L; // epoch millis, 0 means never dismissed
+    private static final boolean DEFAULT_ONLINE_LOOKUP_ENABLED = false; // opt-in, US medicines only
     private ProviderValue<ExecutorService> mExecutorService;
     private ProviderValue<Handler> mHandler;
     private SharedPreferences mSharedPreferences;
@@ -43,6 +44,9 @@ public class AppSharedPreferences {
 
     private long mCompanionAppPromoDismissedAt;
     private String mCompanionAppPromoDismissedAtKey;
+
+    private boolean mOnlineLookupEnabled;
+    private String mOnlineLookupEnabledKey;
 
     public AppSharedPreferences(Provider provider) {
         mExecutorService = provider.lazyGet(ExecutorService.class);
@@ -96,6 +100,11 @@ public class AppSharedPreferences {
                 + ".companionAppPromoDismissedAt";
         mCompanionAppPromoDismissedAt = mSharedPreferences.getLong(
                 mCompanionAppPromoDismissedAtKey, DEFAULT_COMPANION_APP_PROMO_DISMISSED_AT);
+
+        mOnlineLookupEnabledKey = SHARED_PREFERENCES_NAME
+                + ".onlineLookupEnabled";
+        mOnlineLookupEnabled = mSharedPreferences.getBoolean(
+                mOnlineLookupEnabledKey, DEFAULT_ONLINE_LOOKUP_ENABLED);
     }
 
     private void selectedTheme(int setting) {
@@ -203,5 +212,20 @@ public class AppSharedPreferences {
 
     public long getCompanionAppPromoDismissedAt() {
         return mCompanionAppPromoDismissedAt;
+    }
+
+    private void onlineLookupEnabled(boolean enabled) {
+        mOnlineLookupEnabled = enabled;
+        mExecutorService.get().execute(() ->
+                mSharedPreferences.edit().putBoolean(mOnlineLookupEnabledKey, enabled)
+                        .commit());
+    }
+
+    public void setOnlineLookupEnabled(boolean enabled) {
+        onlineLookupEnabled(enabled);
+    }
+
+    public boolean isOnlineLookupEnabled() {
+        return mOnlineLookupEnabled;
     }
 }

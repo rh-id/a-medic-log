@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Fjern bilete</string>
     <string name="confirm_remove_medicine_image">Fjerne legemiddelbiletet?</string>
     <string name="cd_medicine_image">Legemiddelbilete</string>
+    <string name="button_scan_barcode">Skann strekkode</string>
+    <string name="title_scan_medicine_code">Skann lækjemiddelkode</string>
+    <string name="scan_hint">Rett kameraet mot strekkoden på lækjemiddelpakninga</string>
+    <string name="scan_torch">Lommelegg</string>
+    <string name="scan_manual_code_hint">Strekkodenummer (NDC- eller pakningskode)</string>
+    <string name="scan_manual_entry_submit">Bruk koden</string>
+    <string name="scan_manual_code_is_required">Skriv inn strekkodenummeret</string>
+    <string name="scan_camera_permission_denied">Kameratillating er naudsynt for å skanna strekkoder. Du kan skriva inn koden nedanfor i staden.</string>
+    <string name="scan_camera_unavailable">Kameraet er ikkje tilgjengeleg. Du kan skriva inn koden nedanfor i staden.</string>
+    <string name="settings_drug_lookup">Søk etter lækjemiddelnamn</string>
+    <string name="settings_drug_lookup_online">Slå opp lækjemiddelnamn på nettet</string>
+    <string name="settings_drug_lookup_summary">Når du skannar strekkoden på ei lækjemiddelpakning, vert pakningskoden matcha mot lækjemiddelnamnet via nettjenesta NLM RxNorm på https://rxnav.nlm.nih.gov (berre amerikanske lækjemiddel). Førespurnader vert berre sende medan skanninga pågår, ingenting anna i appen går på nettet.</string>
+    <string name="scan_lookup_gate_title">Søk etter lækjemiddelnamn er av</string>
+    <string name="scan_lookup_gate_message">Strekkodeskanning kan fylla inn lækjemiddelnamnet frå pakningskoden via nettjenesta NLM RxNorm på https://rxnav.nlm.nih.gov (berre amerikanske lækjemiddel). Førespurnader vert berre sende når skanninga køyrer. Slå på søket i innstillingane?</string>
+    <string name="title_drug_lookup">Søk etter lækjemiddelnamn</string>
+    <string name="lookup_progress">Slår opp lækjemiddelnamn…</string>
+    <string name="lookup_error_offline">Ingen internetttilkopling. Kopla til og prøv igjen, eller skriv inn lækjemiddelnamnet manuelt.</string>
+    <string name="lookup_error_unknown">Fann inkje lækjemiddelnamn for denne koden. Skriv inn lækjemiddelnamnet manuelt.</string>
+    <string name="lookup_error_unmappable">Denne koden er ikkje ein amerikansk lækjemiddelpakningskode. Skriv inn lækjemiddelnamnet manuelt.</string>
+    <string name="lookup_error_error">Søket etter lækjemiddelnamnet mislykkast. Skriv inn lækjemiddelnamnet manuelt, eller prøv igjen.</string>
+    <string name="scan_pick_image">Vel bilete</string>
+    <string name="scan_image_no_barcode">Ingen strekkode funne i dette biletet. Prøv eit anna bilete eller oppgi koden manuelt.</string>
 </resources>

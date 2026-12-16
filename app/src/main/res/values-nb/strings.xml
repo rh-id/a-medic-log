@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Fjern bilde</string>
     <string name="confirm_remove_medicine_image">Fjerne legemiddelbildet?</string>
     <string name="cd_medicine_image">Legemiddelbilde</string>
+    <string name="button_scan_barcode">Skann strekkode</string>
+    <string name="title_scan_medicine_code">Skann legemiddelkode</string>
+    <string name="scan_hint">Rett kameraet mot strekkoden på legemiddelpakningen</string>
+    <string name="scan_torch">Lommelykt</string>
+    <string name="scan_manual_code_hint">Strekkodenummer (NDC- eller pakningskode)</string>
+    <string name="scan_manual_entry_submit">Bruk koden</string>
+    <string name="scan_manual_code_is_required">Skriv inn strekkodenummeret</string>
+    <string name="scan_camera_permission_denied">Kameratillatelse er nødvendig for å skanne strekkoder. Du kan skrive inn koden nedenfor i stedet.</string>
+    <string name="scan_camera_unavailable">Kameraet er ikke tilgjengelig. Du kan skrive inn koden nedenfor i stedet.</string>
+    <string name="settings_drug_lookup">Søk etter legemiddelnavn</string>
+    <string name="settings_drug_lookup_online">Slå opp legemiddelnavn på nettet</string>
+    <string name="settings_drug_lookup_summary">Når du skanner strekkoden på en legemiddelpakning, matches pakningskoden mot legemiddelnavnet via nettjenesten NLM RxNorm på https://rxnav.nlm.nih.gov (kun amerikanske legemidler). Forespørsler sendes bare mens skanningen pågår, ingenting annet i appen går på nett.</string>
+    <string name="scan_lookup_gate_title">Søk etter legemiddelnavn er av</string>
+    <string name="scan_lookup_gate_message">Strekkodeskanning kan fylle inn legemiddelnavnet fra pakningskoden via nettjenesten NLM RxNorm på https://rxnav.nlm.nih.gov (kun amerikanske legemidler). Forespørsler sendes bare når skanningen kjører. Slå på søket i innstillingene?</string>
+    <string name="title_drug_lookup">Søk etter legemiddelnavn</string>
+    <string name="lookup_progress">Slår opp legemiddelnavn…</string>
+    <string name="lookup_error_offline">Ingen internettforbindelse. Koble til og prøv igjen, eller skriv inn legemiddelnavnet manuelt.</string>
+    <string name="lookup_error_unknown">Fant ikke noe legemiddelnavn for denne koden. Skriv inn legemiddelnavnet manuelt.</string>
+    <string name="lookup_error_unmappable">Denne koden er ikke en amerikansk legemiddelpakningskode. Skriv inn legemiddelnavnet manuelt.</string>
+    <string name="lookup_error_error">Søket etter legemiddelnavnet mislyktes. Skriv inn legemiddelnavnet manuelt, eller prøv igjen.</string>
+    <string name="scan_pick_image">Velg bilde</string>
+    <string name="scan_image_no_barcode">Ingen strekkode funnet i dette bildet. Prøv et annet bilde eller oppgi koden manuelt.</string>
 </resources>

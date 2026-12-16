@@ -64,6 +64,7 @@ import m.co.rh.id.a_medic_log.app.provider.component.MedicineReminderEventHandle
 import m.co.rh.id.a_medic_log.app.provider.notifier.NoteChangeNotifier;
 import m.co.rh.id.a_medic_log.base.AppDatabase;
 import m.co.rh.id.a_medic_log.base.dao.AndroidNotificationDao;
+import m.co.rh.id.a_medic_log.base.dao.DrugLookupCacheDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDoseOccurrenceDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;
@@ -1193,6 +1194,11 @@ public class ImportArchiveCmdTest {
         @Override
         public AndroidNotificationDao androidNotificationDao() {
             return mDelegate.androidNotificationDao();
+        }
+
+        @Override
+        public DrugLookupCacheDao drugLookupCacheDao() {
+            return mDelegate.drugLookupCacheDao();
         }
     }
 }

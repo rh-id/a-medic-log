@@ -4,6 +4,7 @@ import androidx.room.Room;
 
 import m.co.rh.id.a_medic_log.base.AppDatabase;
 import m.co.rh.id.a_medic_log.base.dao.AndroidNotificationDao;
+import m.co.rh.id.a_medic_log.base.dao.DrugLookupCacheDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDoseOccurrenceDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;
@@ -68,6 +69,8 @@ public class DatabaseProviderModule implements ProviderModule {
                 .medicineIntakeDao());
         providerRegistry.registerAsync(MedicineDoseOccurrenceDao.class, () -> provider.get(AppDatabase.class)
                 .medicineDoseOccurrenceDao());
+        providerRegistry.registerAsync(DrugLookupCacheDao.class, () -> provider.get(AppDatabase.class)
+                .drugLookupCacheDao());
         providerRegistry.registerLazy(AndroidNotificationRepository.class, () ->
                 new AndroidNotificationRepository(provider));
         providerRegistry.registerLazy(NoteRepository.class, () ->

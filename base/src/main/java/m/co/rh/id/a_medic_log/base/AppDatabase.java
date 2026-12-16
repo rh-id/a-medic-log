@@ -5,6 +5,7 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
 import m.co.rh.id.a_medic_log.base.dao.AndroidNotificationDao;
+import m.co.rh.id.a_medic_log.base.dao.DrugLookupCacheDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDoseOccurrenceDao;
 import m.co.rh.id.a_medic_log.base.dao.MedicineIntakeDao;
@@ -15,6 +16,7 @@ import m.co.rh.id.a_medic_log.base.dao.NoteDao;
 import m.co.rh.id.a_medic_log.base.dao.NoteTagDao;
 import m.co.rh.id.a_medic_log.base.dao.ProfileDao;
 import m.co.rh.id.a_medic_log.base.entity.AndroidNotification;
+import m.co.rh.id.a_medic_log.base.entity.DrugLookupCache;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
 import m.co.rh.id.a_medic_log.base.entity.MedicineDoseOccurrence;
 import m.co.rh.id.a_medic_log.base.entity.MedicineIntake;
@@ -28,8 +30,8 @@ import m.co.rh.id.a_medic_log.base.room.converter.LinkedHashSetConverter;
 
 @Database(entities = {Profile.class, Note.class, NoteTag.class, NoteAttachment.class,
         NoteAttachmentFile.class, Medicine.class, MedicineReminder.class, MedicineIntake.class
-        , AndroidNotification.class, MedicineDoseOccurrence.class},
-        version = 7)
+        , AndroidNotification.class, MedicineDoseOccurrence.class, DrugLookupCache.class},
+        version = 8)
 @TypeConverters({LinkedHashSetConverter.class})
 public abstract class AppDatabase extends RoomDatabase {
 
@@ -52,4 +54,6 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract MedicineDao medicineDao();
 
     public abstract AndroidNotificationDao androidNotificationDao();
+
+    public abstract DrugLookupCacheDao drugLookupCacheDao();
 }

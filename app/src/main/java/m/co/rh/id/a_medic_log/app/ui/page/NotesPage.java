@@ -31,6 +31,10 @@ public class NotesPage extends StatefulView<Activity> implements RequireNavigato
     @NavInject
     private NoteListSV mNoteListSV;
 
+    public NotesPage() {
+        mAppBarSV = new AppBarSV(R.menu.page_notes);
+    }
+
     @Override
     public void provideNavigator(INavigator navigator) {
         mNavigator = navigator;
@@ -44,9 +48,6 @@ public class NotesPage extends StatefulView<Activity> implements RequireNavigato
     @Override
     public void provideComponent(Provider provider) {
         Activity activity = mNavigator.getActivity();
-        if (mAppBarSV == null) {
-            mAppBarSV = new AppBarSV(R.menu.page_notes);
-        }
         mAppBarSV.setTitle(activity.getString(R.string.title_notes));
         mAppBarSV.setMenuItemListener(this);
         if (mNoteListSV == null) {

@@ -270,4 +270,26 @@
     <string name="menu_remove_medicine_image">Hapus gambar</string>
     <string name="confirm_remove_medicine_image">Hapus gambar obat?</string>
     <string name="cd_medicine_image">Gambar obat</string>
+    <string name="button_scan_barcode">Pindai barcode</string>
+    <string name="title_scan_medicine_code">Pindai kode obat</string>
+    <string name="scan_hint">Arahkan kamera ke barcode pada kemasan obat</string>
+    <string name="scan_torch">Lampu kilat</string>
+    <string name="scan_manual_code_hint">Nomor barcode (kode NDC atau kemasan)</string>
+    <string name="scan_manual_entry_submit">Pakai kode</string>
+    <string name="scan_manual_code_is_required">Masukkan nomor barcode</string>
+    <string name="scan_camera_permission_denied">Izin kamera diperlukan untuk memindai barcode. Kamu bisa memasukkan kodenya di bawah sebagai gantinya.</string>
+    <string name="scan_camera_unavailable">Kamera tidak tersedia. Kamu bisa memasukkan kodenya di bawah sebagai gantinya.</string>
+    <string name="settings_drug_lookup">Pencarian nama obat</string>
+    <string name="settings_drug_lookup_online">Cari nama obat secara daring</string>
+    <string name="settings_drug_lookup_summary">Saat memindai barcode kemasan obat, kode kemasan dicocokkan dengan nama obat menggunakan layanan daring NLM RxNorm di https://rxnav.nlm.nih.gov (hanya obat AS). Permintaan hanya dikirim selama pemindaian berlangsung, tidak ada bagian lain dari aplikasi yang daring.</string>
+    <string name="scan_lookup_gate_title">Pencarian nama obat nonaktif</string>
+    <string name="scan_lookup_gate_message">Pemindaian barcode bisa mengisi nama obat dari kode kemasan menggunakan layanan daring NLM RxNorm di https://rxnav.nlm.nih.gov (hanya obat AS). Permintaan hanya dikirim saat pemindaian berlangsung. Aktifkan pencarian di Pengaturan?</string>
+    <string name="title_drug_lookup">Pencarian Nama Obat</string>
+    <string name="lookup_progress">Mencari nama obat…</string>
+    <string name="lookup_error_offline">Tidak ada koneksi internet. Sambungkan dan coba lagi, atau masukkan nama obat secara manual.</string>
+    <string name="lookup_error_unknown">Tidak ada nama obat yang ditemukan untuk kode ini. Masukkan nama obat secara manual.</string>
+    <string name="lookup_error_unmappable">Kode ini bukan kode kemasan obat AS. Masukkan nama obat secara manual.</string>
+    <string name="lookup_error_error">Pencarian nama obat gagal. Masukkan nama obat secara manual, atau coba lagi.</string>
+    <string name="scan_pick_image">Pilih gambar</string>
+    <string name="scan_image_no_barcode">Tidak ada barcode di gambar ini. Coba gambar lain atau masukkan kode secara manual.</string>
 </resources>

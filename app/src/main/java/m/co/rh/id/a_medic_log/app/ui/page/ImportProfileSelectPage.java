@@ -49,8 +49,7 @@ public class ImportProfileSelectPage extends StatefulView<Activity> implements R
     private final ArrayList<ImportArchiveCmd.FileProfile> mFileProfiles;
 
     public ImportProfileSelectPage() {
-        mFileProfiles = new ArrayList<>();
-        mAppBarSV = new AppBarSV();
+        this(null);
     }
 
     public ImportProfileSelectPage(Args args) {

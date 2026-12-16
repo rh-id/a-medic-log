@@ -275,4 +275,26 @@
     <string name="menu_remove_medicine_image">Rimuovi immagine</string>
     <string name="confirm_remove_medicine_image">Rimuovere l\'immagine del medicinale?</string>
     <string name="cd_medicine_image">Immagine del medicinale</string>
+    <string name="button_scan_barcode">Scansiona il codice a barre</string>
+    <string name="title_scan_medicine_code">Scansiona il codice del medicinale</string>
+    <string name="scan_hint">Inquadra il codice a barre sulla confezione del medicinale con la fotocamera</string>
+    <string name="scan_torch">Torcia</string>
+    <string name="scan_manual_code_hint">Numero del codice a barre (codice NDC o di confezione)</string>
+    <string name="scan_manual_entry_submit">Usa il codice</string>
+    <string name="scan_manual_code_is_required">Inserisci il numero del codice a barre</string>
+    <string name="scan_camera_permission_denied">Il permesso della fotocamera è necessario per scansionare i codici a barre. Puoi inserire il codice qui sotto in alternativa.</string>
+    <string name="scan_camera_unavailable">La fotocamera non è disponibile. Puoi inserire il codice qui sotto in alternativa.</string>
+    <string name="settings_drug_lookup">Ricerca del nome del medicinale</string>
+    <string name="settings_drug_lookup_online">Cerca i nomi dei medicinali online</string>
+    <string name="settings_drug_lookup_summary">Durante la scansione del codice a barre di una confezione di medicinale, il codice della confezione viene abbinato al nome del medicinale tramite il servizio online NLM RxNorm su https://rxnav.nlm.nih.gov (solo medicinali statunitensi). Le richieste vengono inviate solo durante la scansione, nessun\'altra parte dell\'app va online.</string>
+    <string name="scan_lookup_gate_title">La ricerca del nome del medicinale è disattivata</string>
+    <string name="scan_lookup_gate_message">La scansione del codice a barre può compilare il nome del medicinale dal codice della confezione tramite il servizio online NLM RxNorm su https://rxnav.nlm.nih.gov (solo medicinali statunitensi). Le richieste vengono inviate solo durante la scansione. Attivare la ricerca nelle impostazioni?</string>
+    <string name="title_drug_lookup">Ricerca del nome del medicinale</string>
+    <string name="lookup_progress">Ricerca del nome del medicinale in corso…</string>
+    <string name="lookup_error_offline">Nessuna connessione a Internet. Connettiti e riprova, oppure inserisci il nome del medicinale manualmente.</string>
+    <string name="lookup_error_unknown">Nessun nome di medicinale trovato per questo codice. Inserisci il nome del medicinale manualmente.</string>
+    <string name="lookup_error_unmappable">Questo codice non è un codice di confezione di un medicinale statunitense. Inserisci il nome del medicinale manualmente.</string>
+    <string name="lookup_error_error">La ricerca del nome del medicinale non è riuscita. Inserisci il nome del medicinale manualmente, oppure riprova.</string>
+    <string name="scan_pick_image">Scegli immagine</string>
+    <string name="scan_image_no_barcode">Nessun codice a barre trovato in questa immagine. Prova con un\'altra immagine o inserisci il codice manualmente.</string>
 </resources>

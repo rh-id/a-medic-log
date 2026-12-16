@@ -15,6 +15,7 @@ public class Routes {
     public static final String NOTE_TAG_DETAIL_DIALOG = "/noteTags/detailDialog";
     public static final String NOTE_ATTACHMENT_DETAIL_PAGE = "/noteAttachment/detail";
     public static final String MEDICINE_DETAIL_PAGE = "/medicines/detail";
+    public static final String SCAN_MEDICINE_CODE_PAGE = "/medicines/scanCode";
     public static final String MEDICINE_REMINDER_DETAIL_PAGE = "/medicines/reminders/detail";
     public static final String MEDICINE_INTAKES_PAGE = "/medicineIntakes";
     public static final String MEDICINES_PAGE = "/medicines";
