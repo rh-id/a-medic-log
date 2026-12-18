@@ -1,8 +1,10 @@
 package m.co.rh.id.a_medic_log.app.ui.page;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -11,6 +13,8 @@ import android.view.ViewGroup;
 import android.widget.Button;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import java.text.SimpleDateFormat;
@@ -44,6 +48,7 @@ import m.co.rh.id.a_medic_log.app.util.UiUtils;
 import m.co.rh.id.a_medic_log.base.dao.MedicineDao;
 import m.co.rh.id.a_medic_log.base.dao.NoteDao;
 import m.co.rh.id.a_medic_log.base.entity.Medicine;
+import m.co.rh.id.a_medic_log.base.entity.MedicineReminder;
 import m.co.rh.id.a_medic_log.base.entity.Note;
 import m.co.rh.id.a_medic_log.base.entity.Profile;
 import m.co.rh.id.alogger.ILogger;
@@ -257,7 +262,78 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
                                                 NoteDetailPage.Args.forUpdate(medicine.noteId));
                                     });
                         }));
+        mRxDisposer.add("createView_onDisableReminderConfirm",
+                mAppNotificationHandler.getDisableReminderConfirmFlow()
+                        // same gate as the reminder navigation above: a push
+                        // over the progress dialog would strand it
+                        .flatMap(medicineReminder -> mReminderNavigationGate.getSubject()
+                                .toFlowable(BackpressureStrategy.BUFFER)
+                                .filter(Boolean.TRUE::equals)
+                                .take(1)
+                                .map(ignored -> medicineReminder))
+                        .observeOn(Schedulers.from(mExecutorService))
+                        .subscribe(medicineReminder -> {
+                            Medicine medicine = mMedicineDao
+                                    .findMedicineById(medicineReminder.medicineId);
+                            if (medicine == null) {
+                                // cascade-deleted since the confirm tap:
+                                // nothing left to confirm, skip silently
+                                return;
+                            }
+                            mHandler
+                                    .post(() -> {
+                                        // runs strictly after the synchronous LockDialog
+                                        // dismiss: onUnlocked (drains stashed intents into
+                                        // processNotification) fires BEFORE dismiss()
+                                        mNavigator.push(Routes.DISABLE_REMINDER_CONFIRM_DIALOG,
+                                                DisableReminderConfirmSVDialog.Args.with(medicine.name),
+                                                (navigator, navRoute, activity1, currentView) -> {
+                                                    DisableReminderConfirmSVDialog.Result result =
+                                                            DisableReminderConfirmSVDialog.Result.of(navRoute);
+                                                    if (result != null && result.isConfirmed()) {
+                                                        mAppNotificationHandler
+                                                                .disableMedicineReminderById(medicineReminder.id);
+                                                    } else {
+                                                        // cancel (or a result lost to process
+                                                        // death): re-post so the alert is not
+                                                        // silently eaten. The pop callback runs on
+                                                        // the main thread, postMedicineReminder
+                                                        // does blocking Room I/O (no
+                                                        // allowMainThreadQueries): hop to the
+                                                        // shared executor like the confirm branch.
+                                                        // areNotificationsEnabled(), not a bare
+                                                        // POST_NOTIFICATIONS check: that is always
+                                                        // DENIED below API 33
+                                                        if (shouldRepostCancelledReminder(
+                                                                NotificationManagerCompat.from(activity1)
+                                                                        .areNotificationsEnabled()
+                                                                        && (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                                                                        || ContextCompat.checkSelfPermission(activity1, Manifest.permission.POST_NOTIFICATIONS)
+                                                                        == PackageManager.PERMISSION_GRANTED),
+                                                                medicineReminder)) {
+                                                            mExecutorService.execute(() ->
+                                                                    mAppNotificationHandler
+                                                                            .postMedicineReminder(medicineReminder));
+                                                        }
+                                                    }
+                                                });
+                                    });
+                        }));
         return view;
+    }
+
+    /** Whether the cancel side must re-post. Only an explicit {@code FALSE}
+     * reminderEnabled counts as disabled (mirrors
+     * MedicineReminderAlarmReceiver). notificationsEnabled must come from
+     * areNotificationsEnabled(), not a POST_NOTIFICATIONS check, which is
+     * always DENIED below API 33 (same gate as
+     * NotificationPermissionGate.isPermissionGranted). */
+    static boolean shouldRepostCancelledReminder(boolean notificationsEnabled,
+                                                 MedicineReminder medicineReminder) {
+        if (!notificationsEnabled || medicineReminder == null) {
+            return false;
+        }
+        return !Boolean.FALSE.equals(medicineReminder.reminderEnabled);
     }
 
     @Override

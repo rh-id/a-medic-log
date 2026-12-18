@@ -58,6 +58,8 @@
     <string name="success_updating_note">Note mise à jour</string>
     <string name="error_failed_to_update_note">Échec de la mise à jour de la note</string>
     <string name="notification_title_medicine_reminder">%s, %s</string>
+    <string name="notification_title_disable_reminder">Désactiver le rappel</string>
+    <string name="notification_text_disable_reminder">Touchez pour désactiver le rappel %s</string>
     <string name="notification_channel_name_medicine_reminder">Rappel de médicament</string>
     <string name="notification_channel_description_medicine_reminder">Vous rappelle de prendre vos médicaments</string>
     <string name="take_medicine">Prendre</string>
@@ -79,6 +81,7 @@
     <string name="success_updating_medicine_reminder">Rappel de médicament mis à jour</string>
     <string name="success_adding_medicine_reminder">Rappel de médicament ajouté</string>
     <string name="confirm_delete_medicine_reminder">Supprimer le rappel \"%s\" ?</string>
+    <string name="confirm_disable_reminder_generic">Désactiver ce rappel ?</string>
     <string name="success_deleting_medicine_reminder">Rappel de médicament supprimé</string>
     <string name="title_medicine_intake_list">Liste des prises de médicament</string>
     <string name="title_view_note">Voir la note</string>

@@ -179,6 +179,9 @@ public class MainActivity extends AppCompatActivity {
         boolean lockRequired = isLockRequired();
         mLockBackCallback.setEnabled(lockRequired);
         if (lockRequired) {
+            // fresh instances born while locked (notification tap, new
+            // process) have not paused yet, so onPause's addFlags missed
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
             // keep the recents snapshot blanked while locked, the authenticated
             // callback clears the flag once the app is unlocked
             if (!mAuthHandler.isPresenting()) {

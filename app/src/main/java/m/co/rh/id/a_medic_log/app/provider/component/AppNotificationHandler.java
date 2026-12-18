@@ -1,13 +1,16 @@
 package m.co.rh.id.a_medic_log.app.provider.component;
 
+import android.Manifest;
 import android.app.Notification;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 
 import androidx.annotation.RequiresPermission;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 import androidx.work.Data;
 import androidx.work.ExistingWorkPolicy;
 import androidx.work.OneTimeWorkRequest;
@@ -66,7 +69,10 @@ public class AppNotificationHandler {
     private final ProviderValue<FileHelper> mFileHelper;
     private final MedicineReminderNotificationBuilder mNotificationBuilder;
     private final ReentrantLock mLock;
+    // same payload, different consumers: plain tap navigates to
+    // NoteDetailPage, disable-confirm tap pushes the confirm dialog
     private QueueSubject<MedicineReminder> mMedicineReminderSubject;
+    private QueueSubject<MedicineReminder> mDisableReminderConfirmSubject;
 
     public AppNotificationHandler(Provider provider) {
         mAppContext = provider.getContext().getApplicationContext();
@@ -85,6 +91,7 @@ public class AppNotificationHandler {
         mNotificationBuilder = new MedicineReminderNotificationBuilder(mAppContext);
         mLock = new ReentrantLock();
         mMedicineReminderSubject = new QueueSubject<>();
+        mDisableReminderConfirmSubject = new QueueSubject<>();
     }
     @RequiresPermission("android.permission.POST_NOTIFICATIONS")
     public void postMedicineReminder(MedicineReminder medicineReminder) {
@@ -193,16 +200,21 @@ public class AppNotificationHandler {
         try {
             AndroidNotification androidNotification = mAndroidNotificationRepo.get().findByGroupTagAndRefId(MedicineReminderNotificationBuilder.GROUP_KEY_MEDICINE_REMINDER, medicineReminder.id);
             if (androidNotification != null) {
-                NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(mAppContext);
-                notificationManagerCompat.cancel(androidNotification.groupKey,
-                        androidNotification.requestId);
-                mAndroidNotificationRepo.get().deleteNotification(androidNotification);
+                cancelNotificationSync(androidNotification);
             }
         } catch (Exception e) {
             mLogger.get().d(TAG, "Failed to cancel notification: " + e.getMessage(), e);
         } finally {
             mLock.unlock();
         }
+    }
+
+    /** Cancels and deletes an already-looked-up {@link AndroidNotification} row. The caller must hold {@link #mLock}. */
+    private void cancelNotificationSync(AndroidNotification androidNotification) {
+        NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(mAppContext);
+        notificationManagerCompat.cancel(androidNotification.groupKey,
+                androidNotification.requestId);
+        mAndroidNotificationRepo.get().deleteNotification(androidNotification);
     }
 
     public void takeMedicine(Intent intent) {
@@ -282,7 +294,11 @@ public class AppNotificationHandler {
         }
     }
 
-    public void processNotification(Intent intent) {
+    /** Defer path of the disable receiver while locked (no data mutation
+     * without auth): posts a follow-up carrying the ORIGINAL requestId plus
+     * {@link MedicineReminderNotificationBuilder#KEY_BOOL_DISABLE_CONFIRM}.
+     * No row is inserted; the original reminder row stays the source of truth. */
+    public void postDisableReminderConfirmNotification(Intent intent) {
         Serializable serializable = intent.getSerializableExtra(MedicineReminderNotificationBuilder.KEY_INT_REQUEST_ID);
         if (serializable instanceof Integer) {
             mExecutorService.get().execute(() -> {
@@ -292,8 +308,85 @@ public class AppNotificationHandler {
                             mAndroidNotificationRepo.get().findByRequestId((int) serializable);
                     if (androidNotification != null && androidNotification.groupKey.equals(MedicineReminderNotificationBuilder.GROUP_KEY_MEDICINE_REMINDER)) {
                         MedicineReminder medicineReminder = mMedicineReminderDao.get().findMedicineReminderById(androidNotification.refId);
-                        mMedicineReminderSubject.onNext(medicineReminder);
-                        cancelNotificationSync(medicineReminder);
+                        if (medicineReminder == null) {
+                            // reminder deleted since the disable tap: orphaned
+                            // row, nothing left to confirm
+                            cancelNotificationSync(androidNotification);
+                            return;
+                        }
+                        if (ContextCompat.checkSelfPermission(mAppContext, Manifest.permission.POST_NOTIFICATIONS)
+                                != PackageManager.PERMISSION_GRANTED) {
+                            // notifications revoked: follow-up cannot be shown,
+                            // clean up the orphaned row
+                            cancelNotificationSync(androidNotification);
+                            return;
+                        }
+                        Medicine medicine = mMedicineDao.get().findMedicineById(medicineReminder.medicineId);
+                        mNotificationBuilder.createMedicineReminderNotificationChannel();
+                        String title = mAppContext.getString(R.string.notification_title_disable_reminder);
+                        String content = mAppContext.getString(R.string.notification_text_disable_reminder, medicine.name);
+                        Notification notification = mNotificationBuilder
+                                .buildDisableConfirmNotification(title, content, (int) serializable);
+                        NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(mAppContext);
+                        notificationManagerCompat.notify(
+                                MedicineReminderNotificationBuilder.disableConfirmNotificationId((int) serializable),
+                                notification);
+                    }
+                } catch (Exception e) {
+                    mLogger.get().d(TAG, "Failed to post disable reminder confirm notification: " + e.getMessage(), e);
+                } finally {
+                    mLock.unlock();
+                }
+            });
+        }
+    }
+
+    /** Reminder-id keyed variant of {@link #disableMedicineReminder(Intent)}
+     * for the confirm-dialog side: the follow-up row was already consumed by
+     * {@link #processNotification(Intent)}, so only the reminder state is
+     * persisted and its alarm/snooze work cancelled. */
+    public void disableMedicineReminderById(long medicineReminderId) {
+        mExecutorService.get().execute(() -> {
+            mLock.lock();
+            try {
+                MedicineReminder medicineReminder = mMedicineReminderDao.get().findMedicineReminderById(medicineReminderId);
+                if (medicineReminder == null) {
+                    // the reminder was deleted while the confirm dialog was open
+                    return;
+                }
+                medicineReminder.reminderEnabled = false;
+                medicineReminder = mUpdateMedicineReminderCmd.get().execute(medicineReminder).blockingGet();
+                mMedicineReminderEventHandler.get()
+                        .cancelMedicineReminderNotificationWork(Collections.singletonList(medicineReminder));
+                mWorkManager.get().cancelUniqueWork(Tags.SNOOZE_TAG + medicineReminder.id);
+            } catch (Exception e) {
+                mLogger.get().d(TAG, "Failed to disable medicine reminder by id: " + e.getMessage(), e);
+            } finally {
+                mLock.unlock();
+            }
+        });
+    }
+
+    public void processNotification(Intent intent) {
+        Serializable serializable = intent.getSerializableExtra(MedicineReminderNotificationBuilder.KEY_INT_REQUEST_ID);
+        if (serializable instanceof Integer) {
+            // the confirm follow-up reuses the reminder's requestId plus the
+            // marker: its tap must not take the plain navigation branch
+            boolean disableConfirm = intent.getBooleanExtra(
+                    MedicineReminderNotificationBuilder.KEY_BOOL_DISABLE_CONFIRM, false);
+            mExecutorService.get().execute(() -> {
+                mLock.lock();
+                try {
+                    AndroidNotification androidNotification =
+                            mAndroidNotificationRepo.get().findByRequestId((int) serializable);
+                    if (androidNotification != null && androidNotification.groupKey.equals(MedicineReminderNotificationBuilder.GROUP_KEY_MEDICINE_REMINDER)) {
+                        if (disableConfirm) {
+                            handleDisableConfirmTap(androidNotification);
+                        } else {
+                            MedicineReminder medicineReminder = mMedicineReminderDao.get().findMedicineReminderById(androidNotification.refId);
+                            mMedicineReminderSubject.onNext(medicineReminder);
+                            cancelNotificationSync(medicineReminder);
+                        }
                     }
                 } catch (Exception e) {
                     mLogger.get().d(TAG, "Failed to process notification: " + e.getMessage(), e);
@@ -304,8 +397,29 @@ public class AppNotificationHandler {
         }
     }
 
+    /** Confirm branch of {@link #processNotification(Intent)}: emits the
+     * reminder on {@link #mDisableReminderConfirmSubject} for HomePage to
+     * push the dialog. A deleted reminder is never emitted, it is cleaned up
+     * instead (onNext(null) would NPE the subscriber). */
+    private void handleDisableConfirmTap(AndroidNotification androidNotification) {
+        MedicineReminder medicineReminder = mMedicineReminderDao.get().findMedicineReminderById(androidNotification.refId);
+        if (medicineReminder == null) {
+            cancelNotificationSync(androidNotification);
+            return;
+        }
+        // the follow-up was auto-cancelled by the tap itself; this consumes
+        // the ORIGINAL reminder notification's row
+        cancelNotificationSync(androidNotification);
+        mDisableReminderConfirmSubject.onNext(medicineReminder);
+    }
+
     public Flowable<MedicineReminder> getMedicineReminderFlow() {
         return Flowable.fromObservable(mMedicineReminderSubject, BackpressureStrategy.BUFFER)
+                .subscribeOn(Schedulers.from(mExecutorService.get()));
+    }
+
+    public Flowable<MedicineReminder> getDisableReminderConfirmFlow() {
+        return Flowable.fromObservable(mDisableReminderConfirmSubject, BackpressureStrategy.BUFFER)
                 .subscribeOn(Schedulers.from(mExecutorService.get()));
     }
 }

@@ -58,6 +58,8 @@
     <string name="success_updating_note">Nota actualisada</string>
     <string name="error_failed_to_update_note">Betg reussì actualisar nota</string>
     <string name="notification_title_medicine_reminder">%s, %s</string>
+    <string name="notification_title_disable_reminder">Deactivar erinner</string>
+    <string name="notification_text_disable_reminder">Tutga per deactivar l\'erinner %s</string>
     <string name="notification_channel_name_medicine_reminder">Erinner da medikaments</string>
     <string name="notification_channel_description_medicine_reminder">Te regorda da tes medikaments</string>
     <string name="take_medicine">Prender</string>
@@ -79,6 +81,7 @@
     <string name="success_updating_medicine_reminder">Erinner da medikaments actualisà</string>
     <string name="success_adding_medicine_reminder">Erinner da medikaments agiuntà</string>
     <string name="confirm_delete_medicine_reminder">Stizzar erinner \"%s\" ?</string>
+    <string name="confirm_disable_reminder_generic">Deactivar questa erinner ?</string>
     <string name="success_deleting_medicine_reminder">Erinner da medikaments stizzà</string>
     <string name="title_medicine_intake_list">Glista da prenda da medikaments</string>
     <string name="title_view_note">Mussar la Nota</string>

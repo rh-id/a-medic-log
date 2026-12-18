@@ -25,8 +25,16 @@ public class MedicineReminderNotificationBuilder {
 
     public static final String GROUP_KEY_MEDICINE_REMINDER = "GROUP_KEY_MEDICINE_REMINDER";
     public static final String KEY_INT_REQUEST_ID = "KEY_INT_REQUEST_ID";
+    /** Marker extra on the disable-confirm follow-up's content intent: routes
+     * its tap into processNotification's confirm branch instead of the plain
+     * reminder navigation. */
+    public static final String KEY_BOOL_DISABLE_CONFIRM = "KEY_BOOL_DISABLE_CONFIRM";
     private static final String CHANNEL_ID_MEDICINE_REMINDER = "CHANNEL_ID_MEDICINE_REMINDER";
     private static final int LARGE_ICON_MAX_SIZE = 128;
+    /** Offset so the follow-up's notification id (and PendingIntent request
+     * code) never collides with a reminder notification's requestId, a
+     * persistent counter starting at 0. */
+    public static final int DISABLE_CONFIRM_NOTIFICATION_ID_OFFSET = 1_000_000;
 
     private final Context mAppContext;
 
@@ -86,7 +94,10 @@ public class MedicineReminderNotificationBuilder {
                 .setContentIntent(pendingIntent)
                 .setDeleteIntent(deletePendingIntent)
                 .setGroup(GROUP_KEY_MEDICINE_REMINDER)
-                .setAutoCancel(false);
+                .setAutoCancel(false)
+                // product decision: medicine content stays hidden on the
+                // lockscreen/AOD for all users, regardless of app lock
+                .setVisibility(NotificationCompat.VISIBILITY_SECRET);
         if (imageBitmap != null) {
             builder.setLargeIcon(createSquareLargeIcon(imageBitmap));
             NotificationCompat.BigPictureStyle bigPictureStyle = new NotificationCompat.BigPictureStyle()
@@ -114,6 +125,45 @@ public class MedicineReminderNotificationBuilder {
                 intentFlag);
         builder.addAction(R.drawable.ic_snooze_black, mAppContext.getString(R.string.snooze), pendingIntentSnooze);
         return builder.build();
+    }
+
+    /** Follow-up notification shown when Disable is tapped while the app lock
+     * is engaged; auto-cancels on tap. Its content intent carries the
+     * ORIGINAL requestId plus {@link #KEY_BOOL_DISABLE_CONFIRM} so the tap
+     * lands in processNotification's confirm branch once unlocked. */
+    public Notification buildDisableConfirmNotification(String title, String content, int requestId) {
+        int intentFlag = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            intentFlag = PendingIntent.FLAG_IMMUTABLE;
+        }
+        int confirmNotificationId = disableConfirmNotificationId(requestId);
+        Intent intent = new Intent(mAppContext, MainActivity.class);
+        intent.putExtra(KEY_INT_REQUEST_ID, requestId);
+        intent.putExtra(KEY_BOOL_DISABLE_CONFIRM, true);
+        // distinct request code or PendingIntent.getActivity would match the
+        // reminder's own content intent (extras are not in Intent.filterEquals)
+        PendingIntent pendingIntent = PendingIntent.getActivity(mAppContext, confirmNotificationId,
+                intent, intentFlag);
+        return new NotificationCompat.Builder(mAppContext, CHANNEL_ID_MEDICINE_REMINDER)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setColorized(true)
+                .setColor(mAppContext.getResources().getColor(R.color.indigo_500))
+                .setContentTitle(title)
+                .setContentText(content)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true)
+                // same product decision as the reminder notification above, the
+                // medicine name must not show on the device lockscreen/AOD
+                .setVisibility(NotificationCompat.VISIBILITY_SECRET)
+                .build();
+    }
+
+    /** Notification id (and content-intent request code) of the follow-up for
+     * a reminder with the given requestId; every post/cancel site must use
+     * this so ids never drift apart. */
+    public static int disableConfirmNotificationId(int requestId) {
+        return requestId + DISABLE_CONFIRM_NOTIFICATION_ID_OFFSET;
     }
 
     /**

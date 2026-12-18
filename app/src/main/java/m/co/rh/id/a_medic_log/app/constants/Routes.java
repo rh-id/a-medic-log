@@ -28,6 +28,7 @@ public class Routes {
     public static final String COMMON_PDF_RANGE_DIALOG = "/common/pdfRangeDialog";
     public static final String PRN_QUICK_LOG_CONFIRM_DIALOG = "/prnQuickLog/confirmDialog";
     public static final String PRN_QUICK_LOG_PICKER_DIALOG = "/prnQuickLog/pickerDialog";
+    public static final String DISABLE_REMINDER_CONFIRM_DIALOG = "/disableReminder/confirmDialog";
 
     private Routes() {
     }

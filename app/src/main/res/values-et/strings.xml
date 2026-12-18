@@ -58,6 +58,8 @@
     <string name="success_updating_note">Märkus uuendatud</string>
     <string name="error_failed_to_update_note">Märkuse uuendamine ebaõnnestus</string>
     <string name="notification_title_medicine_reminder">%s, %s</string>
+    <string name="notification_title_disable_reminder">Keela meeldetuletus</string>
+    <string name="notification_text_disable_reminder">Puuduta, et keelata meeldetuletus %s</string>
     <string name="notification_channel_name_medicine_reminder">Ravimi meeldetuletus</string>
     <string name="notification_channel_description_medicine_reminder">Meenutab teile ravimeid</string>
     <string name="take_medicine">Võta</string>
@@ -79,6 +81,7 @@
     <string name="success_updating_medicine_reminder">Ravimi meeldetuletus uuendatud</string>
     <string name="success_adding_medicine_reminder">Ravimi meeldetuletus lisatud</string>
     <string name="confirm_delete_medicine_reminder">Kustuta meeldetuletus \"%s\" ?</string>
+    <string name="confirm_disable_reminder_generic">Keela see meeldetuletus ?</string>
     <string name="success_deleting_medicine_reminder">Ravimi meeldetuletus kustutatud</string>
     <string name="title_medicine_intake_list">Ravimi võtmiste nimekiri</string>
     <string name="title_view_note">Vaata märkust</string>

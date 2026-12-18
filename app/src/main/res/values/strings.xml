@@ -60,6 +60,8 @@
     <string name="success_updating_note">Note updated</string>
     <string name="error_failed_to_update_note">Failed updating note</string>
     <string name="notification_title_medicine_reminder">%s, %s</string>
+    <string name="notification_title_disable_reminder">Disable reminder</string>
+    <string name="notification_text_disable_reminder">Tap to disable reminder %s</string>
     <string name="notification_channel_name_medicine_reminder">Medicine Reminder</string>
     <string name="notification_channel_description_medicine_reminder">Remind you of your medicine</string>
     <string name="notification_permission_rationale">Medicine reminders show up as notifications. The app would like to ask for the notification permission so reminders can reach you.</string>
@@ -82,6 +84,7 @@
     <string name="success_updating_medicine_reminder">Medicine reminder updated</string>
     <string name="success_adding_medicine_reminder">Medicine reminder added</string>
     <string name="confirm_delete_medicine_reminder">Delete reminder \"%s\" ?</string>
+    <string name="confirm_disable_reminder_generic">Disable this reminder ?</string>
     <string name="success_deleting_medicine_reminder">Medicine reminder deleted</string>
     <string name="title_medicine_intake_list">Medicine Intake List</string>
     <string name="title_view_note">View note</string>

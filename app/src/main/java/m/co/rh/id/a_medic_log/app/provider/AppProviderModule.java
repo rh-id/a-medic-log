@@ -37,6 +37,7 @@ import m.co.rh.id.a_medic_log.app.provider.notifier.ProfileChangeNotifier;
 import m.co.rh.id.a_medic_log.app.ui.component.report.AdherenceDayDetailSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.component.report.AdherenceMonthPickerSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.page.AdherencePage;
+import m.co.rh.id.a_medic_log.app.ui.page.DisableReminderConfirmSVDialog;
 import m.co.rh.id.a_medic_log.app.ui.page.DonationsPage;
 import m.co.rh.id.a_medic_log.app.ui.page.HomePage;
 import m.co.rh.id.a_medic_log.app.ui.page.ImportProfileSelectPage;
@@ -150,6 +151,7 @@ public class AppProviderModule implements ProviderModule {
         navMap.put(Routes.COMMON_PDF_RANGE_DIALOG, (args, activity) -> new PdfReportRangeSVDialog());
         navMap.put(Routes.PRN_QUICK_LOG_CONFIRM_DIALOG, (args, activity) -> new PrnQuickLogConfirmSVDialog());
         navMap.put(Routes.PRN_QUICK_LOG_PICKER_DIALOG, (args, activity) -> new PrnQuickLogPickerSVDialog());
+        navMap.put(Routes.DISABLE_REMINDER_CONFIRM_DIALOG, (args, activity) -> new DisableReminderConfirmSVDialog());
         navMap.putAll(provider.get(NavExtDialogConfig.class).getNavMap());
         NavConfiguration.Builder<Activity, StatefulView> navBuilder =
                 new NavConfiguration.Builder(Routes.SPLASH_PAGE, navMap);

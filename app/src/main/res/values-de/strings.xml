@@ -58,6 +58,8 @@
     <string name="success_updating_note">Notiz aktualisiert</string>
     <string name="error_failed_to_update_note">Fehler beim Aktualisieren der Notiz</string>
     <string name="notification_title_medicine_reminder">%s, %s</string>
+    <string name="notification_title_disable_reminder">Erinnerung deaktivieren</string>
+    <string name="notification_text_disable_reminder">Zum Deaktivieren der Erinnerung %s tippen</string>
     <string name="notification_channel_name_medicine_reminder">Medikamentenerinnerung</string>
     <string name="notification_channel_description_medicine_reminder">Erinnert Sie an Ihre Medikamente</string>
     <string name="take_medicine">Einnehmen</string>
@@ -79,6 +81,7 @@
     <string name="success_updating_medicine_reminder">Medikamentenerinnerung aktualisiert</string>
     <string name="success_adding_medicine_reminder">Medikamentenerinnerung hinzugefügt</string>
     <string name="confirm_delete_medicine_reminder">Erinnerung \"%s\" löschen?</string>
+    <string name="confirm_disable_reminder_generic">Diese Erinnerung deaktivieren?</string>
     <string name="success_deleting_medicine_reminder">Medikamentenerinnerung gelöscht</string>
     <string name="title_medicine_intake_list">Liste der Medikamenteneinnahmen</string>
     <string name="title_view_note">Notiz ansehen</string>

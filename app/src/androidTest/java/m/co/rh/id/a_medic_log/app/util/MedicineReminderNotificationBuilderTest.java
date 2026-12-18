@@ -112,6 +112,14 @@ public class MedicineReminderNotificationBuilderTest {
         assertNull(notification.extras.getString(Notification.EXTRA_TEMPLATE));
     }
 
+    @Test
+    public void buildNotification_hidesContentFromDeviceLockscreen() {
+        Notification notification = mBuilder.buildMedicineReminderNotification(
+                "Profile - Medicine", "Take 1 tablet", 104, null);
+
+        assertEquals(NotificationCompat.VISIBILITY_SECRET, notification.visibility);
+    }
+
     /**
      * Extracts the collapsed large icon bitmap across API 21-36: API 23+ stores
      * an {@link Icon} on {@link Notification#getLargeIcon()}, while API 21-22
